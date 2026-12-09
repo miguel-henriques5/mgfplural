@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="pt-PT" data-raiz="../../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Proteína nos alimentos · MGF no Plural</title>
+<meta name="description" content="Escolhe os alimentos de que o utente gosta e obtém a lista com os gramas de proteína por 100 g de cada um, segundo a Tabela da Composição de Alimentos do INSA, pronta a imprimir ou copiar.">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#F6F7F4">
+<link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/ferramenta.css">
+<style>
+/* Proteína nos alimentos: só o que as classes mgf- não cobrem. */
+.pr-controlos { margin: 0; }
+.pr-so { align-self: flex-start; }
+.pr-ir { display: none; font-weight: 700; color: var(--cor-verde); }
+.pr-grupo[hidden] { display: none; }
+.pr-grupo .mgf-cartao-corpo { gap: 4px; }
+.pr-grupo .mgf-opcao[hidden] { display: none; }
+.pr-valores { display: block; font-size: 14px; font-weight: 400; color: var(--cor-texto-3); line-height: 1.4; margin-top: 1px; }
+.pr-grupo .mgf-opcao-texto { display: block; }
+.pr-utente { font-size: 16px; margin: 0 0 4px; }
+.pr-utente[hidden], .mgf-tabela-caixa[hidden] { display: none; }
+.pr-tabela th[colspan] { background: var(--cor-papel); font-size: 14px; text-transform: none; }
+.pr-tabela td:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pr-tabela td small { display: block; font-size: 13px; color: var(--cor-texto-3); white-space: normal; }
+.pr-valor { display: block; }
+.pr-valor strong { font-size: 16px; }
+#pr-notas .mgf-nota { margin: 0 0 8px; }
+
+@media (max-width: 900px) {
+  .pr-ir { display: inline-block; }
+}
+
+@media print {
+  .mgf-bancada > .mgf-comandos, .mgf-titulo-escala p { display: none !important; }
+  .pr-tabela { font-size: 12px; }
+  .pr-tabela th, .pr-tabela td { padding: 4px 8px; }
+  .pr-tabela tr { break-inside: avoid; }
+  .pr-valor strong { font-size: 12px; }
+  .mgf-nota { font-size: 11px; padding: 6px 8px; }
+}
+</style>
+</head>
+<body data-ferramenta="proteina-nos-alimentos" data-titulo="Proteína nos alimentos" data-impressao="doente">
+<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+<header class="topo"><div class="contentor">
+<a class="logo" href="../../../index.html"><svg viewBox="-3 -3 378 262" aria-hidden="true" focusable="false"><path d="M5.2 86.6L10.8 63.4Q16.0 42.0 30.2 25.2L33.8 20.8Q48.0 4.0 70.0 2.9L108.0 1.1Q130.0 0.0 150.9 7.0L157.1 9.0Q178.0 16.0 186.0 36.5L198.0 67.5Q206.0 88.0 209.0 103.0L209.0 103.0Q212.0 118.0 204.9 138.8L203.1 144.2Q196.0 165.0 177.8 177.3L168.2 183.7Q150.0 196.0 128.9 202.1L126.1 202.9Q105.0 209.0 88.5 203.0L88.5 203.0Q72.0 197.0 54.0 184.3L26.0 164.7Q8.0 152.0 4.1 130.4L3.9 129.6Q0.0 108.0 5.2 86.6Z" fill="none" stroke="#0F6E64" stroke-width="13" stroke-linejoin="round"/><path d="M56.9 112.7L61.1 102.3Q70.0 80.0 86.6 62.7L103.4 45.3Q120.0 28.0 143.8 25.3L166.2 22.7Q190.0 20.0 210.6 32.3L249.4 55.7Q270.0 68.0 277.9 90.7L280.1 97.3Q288.0 120.0 284.1 143.7L279.9 168.3Q276.0 192.0 264.9 213.3L263.1 216.7Q252.0 238.0 228.3 241.9L173.7 251.1Q150.0 255.0 127.6 246.4L117.4 242.6Q95.0 234.0 82.3 213.6L67.7 190.4Q55.0 170.0 51.5 152.5L51.5 152.5Q48.0 135.0 56.9 112.7Z" fill="#DE9B2C"/><path d="M169.0 97.5L169.0 97.5Q175.0 75.0 194.2 60.6L195.8 59.4Q215.0 45.0 238.2 38.7L246.8 36.3Q270.0 30.0 292.2 39.2L307.8 45.8Q330.0 55.0 344.9 73.8L357.1 89.2Q372.0 108.0 368.2 131.7L365.8 146.3Q362.0 170.0 349.0 190.2L335.0 211.8Q322.0 232.0 298.4 236.5L293.6 237.5Q270.0 242.0 247.0 235.3L245.0 234.7Q222.0 228.0 201.8 215.1L198.2 212.9Q178.0 200.0 173.0 182.5L173.0 182.5Q168.0 165.0 165.5 142.5L165.5 142.5Q163.0 120.0 169.0 97.5Z" fill="none" stroke="#13201E" stroke-width="13" stroke-linejoin="round"/></svg><span class="logo-texto"><span>mgf no </span><b>plural</b></span><span class="so-leitor"> — página inicial</span></a>
+<nav class="nav-principal" aria-label="Principal">
+<details class="menu-ferramentas ativo"><summary>Ferramentas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="menu-painel"><div class="menu-painel-interior"><div><a class="menu-area-titulo" href="../../../ferramentas/recursos-medicos/index.html"><img src="../../../assets/img/icones/medico.svg" alt="">Recursos médicos →</a><div class="menu-grupos"><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/escalas-e-calculadoras/index.html"><img src="../../../assets/img/icones/escala.svg" alt="">Escalas e calculadoras</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/escalas-e-calculadoras/planificacao-vigilancia-gravidez.html">Planificação da vigilância da gravidez</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/escalas-e-calculadoras/escalas-cardiovasculares.html">Escalas cardiovasculares</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/escalas-e-calculadoras/escalas-doencas-respiratorias.html">Escalas de doenças respiratórias</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/escalas-e-calculadoras/escalas-saude-mental.html">Escalas de saúde mental</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/escalas-e-calculadoras/escalas-urologia-nefrologia.html">Escalas de urologia e nefrologia</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/escalas-e-calculadoras/goodwin-modificada.html">Tabela de Goodwin modificada</a></div><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/ferramentas-de-prescricao/index.html"><img src="../../../assets/img/icones/comprimidos.svg" alt="">Ferramentas de prescrição</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/ferramentas-de-prescricao/guia-antibioterapia.html">Guia de antibioterapia</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/ferramentas-de-prescricao/apoio-a-prescricao.html">Apoio à prescrição</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/ferramentas-de-prescricao/doses-pediatricas.html">Doses pediátricas</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/ferramentas-de-prescricao/farmacos-na-gravidez.html">Fármacos na gravidez</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/ferramentas-de-prescricao/guia-terapeutico.html">Guia terapêutico</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/ferramentas-de-prescricao/proteina-nos-alimentos.html">Proteína nos alimentos</a></div><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/interpretar-exames/index.html"><img src="../../../assets/img/icones/analises.svg" alt="">Interpretar exames</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/interpretar-analises.html">Análises clínicas</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/ecg-e-holter.html">ECG e Holter</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/espirometria.html">Espirometria</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/audiograma-e-timpanograma.html">Audiograma e timpanograma</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/ecocardiograma.html">Ecocardiograma</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/ecografia-renal-vesical-urofluxometria.html">Ecografia renal e vesical e urofluxometria</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/tc-cerebral-e-coluna.html">TC cerebral e da coluna</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/calculadora-ampa.html">Calculadora AMPA</a></div><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/programas-e-valencias/index.html"><img src="../../../assets/img/icones/programas.svg" alt="">Programas e valências</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/programas-e-valencias/saude-infantil.html" target="_blank" rel="noopener">Saúde infantil e juvenil ↗</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/programas-e-valencias/vigilancia-gravidez.html" target="_blank" rel="noopener">Vigilância da gravidez ↗</a></div><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/cabulas/index.html"><img src="../../../assets/img/icones/folheto.svg" alt="">Cábulas</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/cabulas/menopausa.html">Menopausa</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/cabulas/osteoporose.html">Osteoporose</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/cabulas/exame-musculoesqueletico.html" target="_blank" rel="noopener">Exame musculoesquelético ↗</a></div><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/canivete/index.html"><img src="../../../assets/img/icones/checklist.svg" alt="">Canivete</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/canivete/pesquisa-icpc2.html">Pesquisa de códigos ICPC-2</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/canivete/consulta-resultados-exames.html">Consulta rápida de resultados</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/canivete/formulario-referenciacao.html">Formulário de referenciação</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/canivete/construir-horario.html">Construir horário</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/canivete/combinar-listas.html">Combinar listas de Excel</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/canivete/agregados-um-medico.html">Agregados com mais de um médico</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/canivete/formularios-seguranca-social.html">Formulários da Segurança Social</a></div><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/registo-e-vigilancia/index.html"><img src="../../../assets/img/icones/nota-soap.svg" alt="">Registo e vigilância</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/registo-e-vigilancia/nota-soap.html" target="_blank" rel="noopener">Nota SOAP ↗</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/registo-e-vigilancia/vigilancia-mgf.html" target="_blank" rel="noopener">Vigilância MGF ↗</a></div><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/recursos-externos/index.html"><img src="../../../assets/img/icones/sites.svg" alt="">Recursos externos</a><a class="menu-ligacao" href="https://www.pocusmgf.com/" target="_blank" rel="noopener noreferrer">POCUS MGF ↗</a></div></div></div><div class="menu-lateral"><span class="etiqueta-mono">Outras áreas</span><a class="menu-outra-area" href="../../../ferramentas/recursos-de-enfermagem/index.html"><img src="../../../assets/img/icones/enfermagem.svg" alt=""><span>Recursos de enfermagem</span></a><a class="menu-outra-area" href="../../../ferramentas/documentacao/index.html"><img src="../../../assets/img/icones/pasta.svg" alt=""><span>Documentação</span></a><a class="menu-outra-area" href="../../../ferramentas/mapa-de-recursos/index.html"><img src="../../../assets/img/icones/mapa.svg" alt=""><span>Mapa de recursos</span></a><a class="menu-outra-area" href="../../../ferramentas/plataforma-de-indicadores/index.html"><img src="../../../assets/img/icones/indicadores.svg" alt=""><span>Plataforma de indicadores</span></a></div></div></div></details>
+<a href="../../../acerca.html#contribuir">Contribuir</a>
+<a href="../../../acerca.html">Acerca</a>
+<a class="botao-escuro" href="../../../acerca.html#offline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><polyline points="7 10 12 15 17 10"/><path d="M4 19h16"/></svg>Usar offline</a>
+</nav>
+</div></header>
+<div class="contentor ferramenta-pagina pagina-tom-ambar">
+<nav class="migalhas-ferramenta" aria-label="Estás aqui">
+<ol class="migalhas">
+<li><a href="../../../index.html">Início</a></li>
+<li><a href="../index.html">Recursos médicos</a></li>
+<li><details class="grupo-menu"><summary>Ferramentas de prescrição <span>· 6</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+<div class="grupo-menu-painel"><a class="grupo-menu-titulo" href="index.html"><img src="../../../assets/img/icones/comprimidos.svg" alt="">Ferramentas de prescrição</a>
+<ul><li><a href="guia-antibioterapia.html">Guia de antibioterapia</a></li><li><a href="apoio-a-prescricao.html">Apoio à prescrição</a></li><li><a href="doses-pediatricas.html">Doses pediátricas</a></li><li><a href="farmacos-na-gravidez.html">Fármacos na gravidez</a></li><li><a href="guia-terapeutico.html">Guia terapêutico</a></li><li><a href="proteina-nos-alimentos.html" aria-current="page">Proteína nos alimentos</a></li></ul></div></details></li>
+</ol>
+</nav>
+<header class="ficha" id="conteudo">
+<img class="ficha-ilustracao" src="../../../assets/img/icones/nutricao.svg" alt="">
+<div class="ficha-titulo">
+<h1>Proteína nos alimentos</h1>
+<p class="ficha-meta">Proteína por 100 g dos alimentos preferidos · <strong>Carolina Damas Pereira</strong> · v1.0 · 6 dez 2026</p>
+</div>
+<div class="ficha-acoes">
+<a class="botao" href="../../../descarregar/proteina-nos-alimentos.html" download="proteina-nos-alimentos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><polyline points="7 10 12 15 17 10"/><path d="M4 19h16"/></svg>Descarregar</a>
+<a class="botao" href="mailto:mgfplural@gmail.com?subject=Feedback%3A%20Prote%C3%ADna%20nos%20alimentos%20%28v1.0%29&body=Ferramenta%3A%20Prote%C3%ADna%20nos%20alimentos%20%28v1.0%29%0A%0AO%20que%20encontrei%20ou%20sugiro%3A%0A%0A%0APor%20favor%2C%20n%C3%A3o%20incluas%20dados%20que%20identifiquem%20doentes."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Feedback</a>
+</div>
+</header>
+<div class="area-ferramenta corpo-bancada">
+<main class="mgf-ferramenta" id="ferramenta">
+
+  <div class="mgf-titulo-escala">
+    <h2>Proteína nos alimentos</h2>
+    <p>Apoio ao aconselhamento alimentar. Seleciona os alimentos de acordo com a indicação clínica e as preferências do utente e consulta o respetivo teor em proteína (g por 100 g de porção edível), com base na Tabela da Composição de Alimentos do INSA.</p>
+  </div>
+
+  <div class="mgf-bancada">
+  <div class="mgf-comandos">
+    <div class="mgf-guia-controlos pr-controlos">
+      <label class="mgf-pesquisa" for="pr-pesquisa"><span class="mgf-so-leitor">Pesquisar alimento</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="pr-pesquisa" placeholder="Pesquisar alimento (ex.: frango, feijão)" autocomplete="off">
+      </label>
+      <div class="mgf-campos">
+        <label class="mgf-campo" for="pr-grupo">Grupo de alimentos
+          <select id="pr-grupo"><option value="">Todos os grupos</option></select>
+        </label>
+        <label class="mgf-campo" for="pr-nome">Nome do utente (opcional)
+          <input type="text" id="pr-nome" autocomplete="off" spellcheck="false" placeholder="Só aparece na impressão">
+        </label>
+      </div>
+      <label class="mgf-opcao pr-so"><input type="checkbox" id="pr-so-escolhidos"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Mostrar só os alimentos escolhidos</span></label>
+      <a class="pr-ir" href="#pr-resposta">Ver a lista do utente (<span id="pr-ir-n">0</span>)</a>
+    </div>
+    <div id="pr-lista"></div>
+    <p class="mgf-vazio" id="pr-vazio" hidden>Nenhum alimento corresponde à pesquisa.</p>
+  <p class="aviso-clinico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Apoia, não substitui, o juízo clínico.</p>
+</div>
+
+  <div class="mgf-resposta" id="pr-resposta">
+  <div class="mgf-resultado">
+    <div class="mgf-resultado-topo">
+      <h3>Alimentos</h3>
+      <div class="mgf-pontuacao" id="pr-total" aria-live="polite">0<small>alimentos</small></div>
+    </div>
+    <div class="mgf-resultado-corpo">
+      <p class="pr-utente" id="pr-utente" hidden></p>
+      <div class="mgf-tabela-caixa" id="pr-tabela-caixa" hidden>
+        <table class="mgf-tabela pr-tabela">
+          <caption class="mgf-so-leitor">Alimentos escolhidos e proteína por 100 g</caption>
+          <thead><tr><th scope="col">Alimento</th><th scope="col">Proteína (g por 100 g do alimento)</th></tr></thead>
+          <tbody id="pr-escolhidos"></tbody>
+        </table>
+      </div>
+      <p class="mgf-espera">Ainda não escolheste nenhum alimento.</p>
+      <div id="pr-notas"></div>
+      <p class="mgf-nota pr-fonte">Valores em gramas de proteína por 100 g de alimento (parte edível). Fonte: Tabela da Composição de Alimentos, INSA, versão 7.1 (2026).</p>
+    </div>
+  </div>
+  <div class="mgf-botoes">
+    <button type="button" class="mgf-botao mgf-botao-principal" data-acao="imprimir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span>Imprimir lista</span></button>
+    <button type="button" class="mgf-botao" data-acao="copiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copiar lista</span></button>
+    <button type="button" class="mgf-botao" data-acao="limpar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Limpar</span></button>
+  </div>
+  </div>
+  </div>
+
+</main>
+</div>
+<footer class="ferramenta-pe">
+<section class="bibliografia" aria-labelledby="bib-titulo"><h2 id="bib-titulo">Bibliografia</h2><ol><li>Instituto Nacional de Saúde Doutor Ricardo Jorge, I. P. (INSA). Tabela da Composição de Alimentos (Base de Dados da Composição de Alimentos), versão 7.1. Lisboa: INSA; 2026. Disponível em: https://portfir.insa.min-saude.pt/</li></ol><p>Criado por Carolina Damas Pereira · v1.0 · revisto a 6 dez 2026</p></section>
+<div class="feedback">
+<strong>Encontraste um erro? Escreve-nos e corrigimos juntos.</strong>
+<div class="feedback-linha"><a href="mailto:mgfplural@gmail.com?subject=Feedback%3A%20Prote%C3%ADna%20nos%20alimentos%20%28v1.0%29&body=Ferramenta%3A%20Prote%C3%ADna%20nos%20alimentos%20%28v1.0%29%0A%0AO%20que%20encontrei%20ou%20sugiro%3A%0A%0A%0APor%20favor%2C%20n%C3%A3o%20incluas%20dados%20que%20identifiquem%20doentes.">Enviar feedback por email</a> · <span class="mono">mgfplural@gmail.com</span> <button type="button" class="botao-texto" data-copiar="mgfplural@gmail.com">Copiar endereço</button></div>
+</div>
+</footer>
+<nav class="anterior-seguinte" aria-label="Outras ferramentas do grupo"><a href="guia-terapeutico.html">← Guia terapêutico</a></nav>
+</div>
+<footer class="rodape"><div class="contentor">
+<div class="rodape-linha">
+<div class="rodape-contacto">
+<a class="logo" href="../../../index.html"><svg viewBox="-3 -3 378 262" aria-hidden="true" focusable="false"><path d="M5.2 86.6L10.8 63.4Q16.0 42.0 30.2 25.2L33.8 20.8Q48.0 4.0 70.0 2.9L108.0 1.1Q130.0 0.0 150.9 7.0L157.1 9.0Q178.0 16.0 186.0 36.5L198.0 67.5Q206.0 88.0 209.0 103.0L209.0 103.0Q212.0 118.0 204.9 138.8L203.1 144.2Q196.0 165.0 177.8 177.3L168.2 183.7Q150.0 196.0 128.9 202.1L126.1 202.9Q105.0 209.0 88.5 203.0L88.5 203.0Q72.0 197.0 54.0 184.3L26.0 164.7Q8.0 152.0 4.1 130.4L3.9 129.6Q0.0 108.0 5.2 86.6Z" fill="none" stroke="#8FCFC0" stroke-width="13" stroke-linejoin="round"/><path d="M56.9 112.7L61.1 102.3Q70.0 80.0 86.6 62.7L103.4 45.3Q120.0 28.0 143.8 25.3L166.2 22.7Q190.0 20.0 210.6 32.3L249.4 55.7Q270.0 68.0 277.9 90.7L280.1 97.3Q288.0 120.0 284.1 143.7L279.9 168.3Q276.0 192.0 264.9 213.3L263.1 216.7Q252.0 238.0 228.3 241.9L173.7 251.1Q150.0 255.0 127.6 246.4L117.4 242.6Q95.0 234.0 82.3 213.6L67.7 190.4Q55.0 170.0 51.5 152.5L51.5 152.5Q48.0 135.0 56.9 112.7Z" fill="#DE9B2C"/><path d="M169.0 97.5L169.0 97.5Q175.0 75.0 194.2 60.6L195.8 59.4Q215.0 45.0 238.2 38.7L246.8 36.3Q270.0 30.0 292.2 39.2L307.8 45.8Q330.0 55.0 344.9 73.8L357.1 89.2Q372.0 108.0 368.2 131.7L365.8 146.3Q362.0 170.0 349.0 190.2L335.0 211.8Q322.0 232.0 298.4 236.5L293.6 237.5Q270.0 242.0 247.0 235.3L245.0 234.7Q222.0 228.0 201.8 215.1L198.2 212.9Q178.0 200.0 173.0 182.5L173.0 182.5Q168.0 165.0 165.5 142.5L165.5 142.5Q163.0 120.0 169.0 97.5Z" fill="none" stroke="#F6F7F4" stroke-width="13" stroke-linejoin="round"/></svg><span class="logo-texto"><span>mgf no </span><b>plural</b></span><span class="so-leitor"> — página inicial</span></a>
+<span>Miguel Cachinho Henriques<br>Médico de Família na USF Conde da Lousã, ULS Amadora-Sintra</span>
+<a href="mailto:mgfplural@gmail.com">mgfplural@gmail.com</a>
+</div>
+<nav aria-label="Rodapé">
+<a href="../../../acerca.html">Acerca</a>
+<a href="../../../acerca.html#contribuir">Contribuir</a>
+<a href="../../../acerca.html#escalas">Escalas não incluídas</a>
+<a href="../../../acerca.html#offline">Usar offline</a>
+<a href="../../../acerca.html#privacidade">Privacidade</a>
+<a href="https://github.com/miguel-henriques5/mgfplural">Código no GitHub</a>
+</nav>
+</div>
+<div class="rodape-fim">
+<span class="rodape-aviso">As ferramentas apoiam, não substituem, o juízo clínico. O que escreves nelas não sai do teu computador; mesmo assim, não escrevas dados que identifiquem doentes, porque o computador e o browser podem ser usados por outras pessoas.</span>
+<span class="mono">licença MIT · site v1.0 · 2026-12-09</span>
+</div>
+</div></footer>
+<script src="../../../assets/js/catalogo.js"></script>
+<script src="../../../assets/js/site.js"></script>
+<script src="../../../assets/js/pwa.js"></script>
+<script src="../../../assets/js/ferramenta.js"></script>
+<script>
+(function () {
+  "use strict";
+  /* Proteína nos alimentos — Tabela da Composição de Alimentos do INSA, v7.1 (2026).
+     Valores em g de proteína por 100 g de alimento (parte edível).
+     Não guarda nem envia dados: tudo fica nesta página. */
+  var GRUPOS = [{"nome": "Carne", "cols": ["Cozido", "Grelhado", "Estufado"], "itens": [{"nome": "Frango, peito", "vals": [{"v": 34.5, "nota": ""}, null, {"v": 36.6, "nota": ""}]}, {"nome": "Frango, perna", "vals": [{"v": 31.5, "nota": ""}, null, {"v": 32.9, "nota": ""}]}, {"nome": "Codorniz", "vals": [null, {"v": 24.5, "nota": ""}, {"v": 25.6, "nota": "com azeite"}]}, {"nome": "Vaca", "vals": [{"v": 33.7, "nota": ""}, null, {"v": 31.5, "nota": ""}]}, {"nome": "Vaca, bife (acém, alcatra, lombo)", "vals": [null, {"v": 26.4, "nota": ""}, null]}, {"nome": "Vaca, espetada", "vals": [null, {"v": 23.5, "nota": ""}, null]}, {"nome": "Vaca, picanha", "vals": [null, {"v": 21.7, "nota": ""}, null]}, {"nome": "Vitela, peito", "vals": [{"v": 24.8, "nota": ""}, null, {"v": 26.0, "nota": ""}]}, {"nome": "Vitela, costeleta", "vals": [null, {"v": 25.2, "nota": ""}, null]}, {"nome": "Vitela, lombo", "vals": [null, {"v": 25.0, "nota": ""}, null]}, {"nome": "Vitela, fígado", "vals": [null, {"v": 25.7, "nota": ""}, null]}, {"nome": "Porco, lombo", "vals": [null, {"v": 29.1, "nota": ""}, null]}, {"nome": "Porco, perna", "vals": [null, {"v": 27.5, "nota": ""}, {"v": 28.6, "nota": ""}]}, {"nome": "Porco, entrecosto", "vals": [{"v": 26.9, "nota": ""}, {"v": 26.8, "nota": ""}, {"v": 26.6, "nota": ""}]}, {"nome": "Porco, costeleta", "vals": [null, {"v": 27.0, "nota": ""}, {"v": 26.9, "nota": ""}]}, {"nome": "Porco, bife", "vals": [null, {"v": 16.7, "nota": ""}, null]}, {"nome": "Porco, espetada", "vals": [null, {"v": 13.6, "nota": ""}, null]}, {"nome": "Porco, fígado", "vals": [null, {"v": 26.3, "nota": ""}, null]}, {"nome": "Borrego, perna ou costeleta", "vals": [{"v": 26.5, "nota": ""}, {"v": 25.7, "nota": ""}, {"v": 25.5, "nota": ""}]}, {"nome": "Cabrito, peito", "vals": [null, {"v": 26.5, "nota": ""}, {"v": 28.4, "nota": ""}]}, {"nome": "Cabrito, costeleta", "vals": [null, {"v": 30.9, "nota": ""}, null]}, {"nome": "Carneiro, pá", "vals": [{"v": 27.6, "nota": ""}, null, {"v": 27.6, "nota": ""}]}, {"nome": "Carneiro, perna", "vals": [null, null, {"v": 25.6, "nota": ""}]}, {"nome": "Carneiro, peito", "vals": [{"v": 23.3, "nota": ""}, null, null]}], "notas": ["*Na carne, o estufado é sempre \"sem molho\", exceto na codorniz."]}, {"nome": "Outras carnes", "cols": ["g/100 g"], "itens": [{"nome": "Pato, assado", "vals": [{"v": 36.2, "nota": ""}]}, {"nome": "Porco, lombo assado", "vals": [{"v": 32.7, "nota": ""}]}, {"nome": "Vaca, lombo assado", "vals": [{"v": 29.2, "nota": ""}]}, {"nome": "Peru, peito, assado", "vals": [{"v": 28.9, "nota": ""}]}, {"nome": "Hambúrguer de porco, grelhado", "vals": [{"v": 27.8, "nota": ""}]}, {"nome": "Hambúrguer de vaca, grelhado", "vals": [{"v": 27.3, "nota": ""}]}, {"nome": "Coelho, estufado", "vals": [{"v": 26.6, "nota": ""}]}, {"nome": "Vitela, lombo assado", "vals": [{"v": 25.1, "nota": ""}]}, {"nome": "Cavalo, lombo ou pá, assado", "vals": [{"v": 24.2, "nota": ""}]}, {"nome": "Peru, peito, estufado", "vals": [{"v": 23.1, "nota": ""}]}, {"nome": "Almôndegas de vaca e porco", "vals": [{"v": 19.2, "nota": ""}]}], "notas": []}, {"nome": "Enchidos e charcutaria", "cols": ["Cozido", "Grelhado", "Tal como se come"], "itens": [{"nome": "Chouriço de porco", "vals": [{"v": 24.8, "nota": ""}, {"v": 31.6, "nota": ""}, null]}, {"nome": "Paio de lombo", "vals": [null, null, {"v": 29.2, "nota": ""}]}, {"nome": "Presunto", "vals": [null, null, {"v": 25.0, "nota": ""}]}, {"nome": "Bacon", "vals": [null, {"v": 22.2, "nota": ""}, null]}, {"nome": "Mortadela", "vals": [null, null, {"v": 18.3, "nota": ""}]}, {"nome": "Toucinho entremeado", "vals": [{"v": 16.7, "nota": ""}, {"v": 16.1, "nota": ""}, null]}, {"nome": "Fiambre de perna", "vals": [null, null, {"v": 16.5, "nota": ""}]}, {"nome": "Fiambre de peru", "vals": [null, null, {"v": 13.8, "nota": ""}]}, {"nome": "Fiambre de frango", "vals": [null, null, {"v": 13.7, "nota": ""}]}, {"nome": "Salsicha tipo Frankfurt", "vals": [null, {"v": 12.0, "nota": ""}, null]}, {"nome": "Chouriço de sangue", "vals": [{"v": 11.2, "nota": ""}, null, null]}, {"nome": "Alheira", "vals": [{"v": 8.3, "nota": ""}, {"v": 8.1, "nota": ""}, null]}, {"nome": "Farinheira", "vals": [{"v": 4.8, "nota": ""}, null, null]}], "notas": []}, {"nome": "Peixe", "cols": ["Cozido", "Grelhado", "Estufado"], "itens": [{"nome": "Abrótea", "vals": [{"v": 19.4, "nota": ""}, null, null]}, {"nome": "Atum fresco", "vals": [null, {"v": 28.4, "nota": ""}, {"v": 23.1, "nota": "com azeite e vinho"}]}, {"nome": "Bacalhau (salgado, demolhado)", "vals": [{"v": 26.2, "nota": ""}, {"v": 30.2, "nota": ""}, null]}, {"nome": "Bacalhau fresco", "vals": [{"v": 19.1, "nota": ""}, null, null]}, {"nome": "Cantarilho", "vals": [{"v": 19.3, "nota": ""}, null, null]}, {"nome": "Carapau", "vals": [null, {"v": 26.3, "nota": ""}, null]}, {"nome": "Cavala", "vals": [{"v": 20.5, "nota": ""}, {"v": 18.5, "nota": ""}, null]}, {"nome": "Cherne", "vals": [{"v": 18.9, "nota": ""}, {"v": 24.1, "nota": ""}, null]}, {"nome": "Chicharro", "vals": [{"v": 21.1, "nota": ""}, {"v": 26.3, "nota": ""}, null]}, {"nome": "Corvina", "vals": [{"v": 20.7, "nota": ""}, null, null]}, {"nome": "Dourada", "vals": [{"v": 20.8, "nota": ""}, {"v": 22.3, "nota": ""}, null]}, {"nome": "Espadarte", "vals": [null, {"v": 21.3, "nota": ""}, {"v": 17.1, "nota": "com azeite e vinho"}]}, {"nome": "Garoupa", "vals": [{"v": 20.8, "nota": ""}, {"v": 25.9, "nota": ""}, null]}, {"nome": "Goraz", "vals": [{"v": 19.2, "nota": ""}, {"v": 22.4, "nota": ""}, null]}, {"nome": "Imperador", "vals": [{"v": 19.9, "nota": ""}, {"v": 23.0, "nota": ""}, null]}, {"nome": "Linguado", "vals": [null, {"v": 23.1, "nota": ""}, null]}, {"nome": "Maruca", "vals": [{"v": 17.9, "nota": ""}, null, null]}, {"nome": "Pargo legítimo", "vals": [{"v": 19.8, "nota": ""}, null, null]}, {"nome": "Pargo mulato", "vals": [{"v": 19.0, "nota": ""}, null, null]}, {"nome": "Peixe-espada-branco", "vals": [null, {"v": 20.2, "nota": ""}, null]}, {"nome": "Peixe-espada-preto", "vals": [null, {"v": 20.5, "nota": ""}, null]}, {"nome": "Pescada (valor médio)", "vals": [{"v": 19.2, "nota": ""}, null, null]}, {"nome": "Pescada europeia", "vals": [{"v": 20.1, "nota": ""}, null, null]}, {"nome": "Pescada do Chile", "vals": [{"v": 19.5, "nota": ""}, null, null]}, {"nome": "Pescada da África do Sul", "vals": [{"v": 18.9, "nota": ""}, null, null]}, {"nome": "Robalo", "vals": [{"v": 21.0, "nota": ""}, {"v": 23.0, "nota": ""}, null]}, {"nome": "Salmão", "vals": [{"v": 20.7, "nota": ""}, {"v": 23.8, "nota": ""}, null]}, {"nome": "Sarda", "vals": [{"v": 19.7, "nota": ""}, {"v": 22.5, "nota": ""}, null]}, {"nome": "Sardinha gorda", "vals": [null, {"v": 25.0, "nota": ""}, null]}, {"nome": "Sardinha meio gorda", "vals": [null, {"v": 25.9, "nota": ""}, null]}, {"nome": "Solha", "vals": [null, {"v": 21.9, "nota": ""}, null]}, {"nome": "Tamboril", "vals": [null, {"v": 21.4, "nota": ""}, null]}, {"nome": "Truta arco-íris", "vals": [null, {"v": 21.3, "nota": ""}, null]}], "notas": []}, {"nome": "Conservas de peixe (escorridas)", "cols": ["g/100 g"], "itens": [{"nome": "Sardinha em azeite", "vals": [{"v": 26.3, "nota": ""}]}, {"nome": "Anchova em óleo", "vals": [{"v": 25.2, "nota": ""}]}, {"nome": "Atum em óleo", "vals": [{"v": 24.3, "nota": ""}]}, {"nome": "Cavala em azeite", "vals": [{"v": 24.0, "nota": ""}]}, {"nome": "Sardinha em água", "vals": [{"v": 22.0, "nota": ""}]}], "notas": []}, {"nome": "Marisco e moluscos", "cols": ["Cozido", "Grelhado"], "itens": [{"nome": "Lula", "vals": [null, {"v": 32.5, "nota": ""}]}, {"nome": "Choco", "vals": [null, {"v": 25.8, "nota": ""}]}, {"nome": "Amêijoa", "vals": [{"v": 23.4, "nota": ""}, null]}, {"nome": "Polvo", "vals": [{"v": 22.7, "nota": ""}, null]}, {"nome": "Camarão", "vals": [{"v": 22.6, "nota": "sem sal: 20,2"}, null]}, {"nome": "Lagostim", "vals": [{"v": 21.2, "nota": ""}, null]}, {"nome": "Berbigão", "vals": [{"v": 21.0, "nota": ""}, null]}, {"nome": "Lagosta", "vals": [{"v": 20.6, "nota": ""}, null]}, {"nome": "Sapateira (crua)", "vals": [{"v": 19.5, "nota": ""}, null]}, {"nome": "Mexilhão", "vals": [{"v": 16.8, "nota": ""}, null]}], "notas": ["A sapateira ficou na coluna \"Cozido\", mas na TCA o valor é para sapateira crua."]}, {"nome": "Ovo", "cols": ["g/100 g"], "itens": [{"nome": "Ovo", "vals": [{"v": 13.0, "nota": ""}]}], "notas": []}, {"nome": "Leguminosas", "cols": ["Seco, cru", "Cozido"], "itens": [{"nome": "Soja", "vals": [{"v": 32.8, "nota": ""}, {"v": 12.5, "nota": ""}]}, {"nome": "Tremoço", "vals": [null, {"v": 16.0, "nota": ""}]}, {"nome": "Lentilhas", "vals": [{"v": 25.2, "nota": ""}, {"v": 9.1, "nota": ""}]}, {"nome": "Feijão-frade", "vals": [{"v": 21.4, "nota": ""}, {"v": 8.8, "nota": ""}]}, {"nome": "Favas secas", "vals": [{"v": 25.8, "nota": ""}, {"v": 7.9, "nota": ""}]}, {"nome": "Ervilhas secas", "vals": [{"v": 22.7, "nota": ""}, {"v": 6.9, "nota": ""}]}, {"nome": "Grão-de-bico", "vals": [{"v": 19.4, "nota": ""}, {"v": 6.8, "nota": ""}]}, {"nome": "Feijão branco", "vals": [{"v": 21.3, "nota": ""}, {"v": 6.5, "nota": ""}]}, {"nome": "Feijão preto", "vals": [{"v": 22.4, "nota": ""}, {"v": 6.5, "nota": ""}]}, {"nome": "Feijão manteiga", "vals": [{"v": 24.0, "nota": ""}, {"v": 6.4, "nota": ""}]}, {"nome": "Feijão encarnado", "vals": [{"v": 21.5, "nota": ""}, {"v": 6.2, "nota": ""}]}, {"nome": "Feijão catarino", "vals": [{"v": 20.3, "nota": ""}, {"v": 6.0, "nota": ""}]}, {"nome": "Favas frescas", "vals": [{"v": 7.4, "nota": ""}, {"v": 7.7, "nota": ""}]}, {"nome": "Ervilhas frescas", "vals": [{"v": 6.4, "nota": ""}, {"v": 6.2, "nota": ""}]}], "notas": []}, {"nome": "Proteínas vegetarianas", "cols": ["g/100 g"], "itens": [{"nome": "Proteína texturizada de soja (seca)", "vals": [{"v": 53.0, "nota": ""}]}, {"nome": "Seitan", "vals": [{"v": 25.0, "nota": ""}]}, {"nome": "Salsicha de soja", "vals": [{"v": 13.5, "nota": ""}]}, {"nome": "Miso", "vals": [{"v": 11.9, "nota": ""}]}, {"nome": "Tofu", "vals": [{"v": 8.5, "nota": ""}]}, {"nome": "Bebida de soja", "vals": [{"v": 3.0, "nota": ""}]}, {"nome": "Iogurte de soja", "vals": [{"v": 3.0, "nota": ""}]}, {"nome": "Bebida de aveia", "vals": [{"v": 0.6, "nota": ""}]}, {"nome": "Bebida de amêndoa", "vals": [{"v": 0.4, "nota": ""}]}], "notas": []}, {"nome": "Leite e iogurtes", "cols": ["g/100 g"], "itens": [{"nome": "Leite", "vals": [{"v": 3.4, "nota": ""}]}, {"nome": "Leite enriquecido em proteína", "vals": [{"v": 8.0, "nota": ""}]}, {"nome": "Iogurte natural", "vals": [{"v": 4.6, "nota": ""}]}, {"nome": "Iogurte grego natural", "vals": [{"v": 5.3, "nota": ""}]}, {"nome": "Iogurte enriquecido em proteína", "vals": [{"v": 9.0, "nota": ""}]}, {"nome": "Kefir", "vals": [{"v": 3.4, "nota": ""}]}], "notas": []}, {"nome": "Queijos", "cols": ["g/100 g"], "itens": [{"nome": "Queijo Parmesão", "vals": [{"v": 37.7, "nota": ""}]}, {"nome": "Queijo Emmental", "vals": [{"v": 28.9, "nota": ""}]}, {"nome": "Queijo de vaca curado", "vals": [{"v": 27.1, "nota": ""}]}, {"nome": "Queijo São Jorge", "vals": [{"v": 26.6, "nota": ""}]}, {"nome": "Queijo Cheddar", "vals": [{"v": 25.4, "nota": ""}]}, {"nome": "Queijo Gouda", "vals": [{"v": 25.3, "nota": ""}]}, {"nome": "Queijo Serra da Estrela", "vals": [{"v": 23.8, "nota": ""}]}, {"nome": "Queijo de ovelha curado", "vals": [{"v": 22.8, "nota": ""}]}, {"nome": "Queijo flamengo", "vals": [{"v": 22.7, "nota": ""}]}, {"nome": "Queijo de cabra curado", "vals": [{"v": 21.0, "nota": ""}]}, {"nome": "Queijo Brie", "vals": [{"v": 18.8, "nota": ""}]}, {"nome": "Mozzarella fresca", "vals": [{"v": 18.7, "nota": ""}]}, {"nome": "Queijo fresco", "vals": [{"v": 13.0, "nota": ""}]}, {"nome": "Queijo fresco de cabra", "vals": [{"v": 12.0, "nota": ""}]}, {"nome": "Queijo fresco de ovelha", "vals": [{"v": 11.3, "nota": ""}]}, {"nome": "Requeijão de ovelha", "vals": [{"v": 11.0, "nota": ""}]}, {"nome": "Queijo Quark", "vals": [{"v": 10.3, "nota": ""}]}, {"nome": "Queijo creme para barrar", "vals": [{"v": 9.3, "nota": ""}]}, {"nome": "Requeijão de vaca", "vals": [{"v": 8.0, "nota": ""}]}], "notas": []}, {"nome": "Frutos secos e sementes", "cols": ["g/100 g"], "itens": [{"nome": "Pinhão", "vals": [{"v": 33.2, "nota": ""}]}, {"nome": "Sementes de cânhamo", "vals": [{"v": 29.5, "nota": ""}]}, {"nome": "Amendoim", "vals": [{"v": 25.4, "nota": ""}]}, {"nome": "Sementes de linhaça", "vals": [{"v": 25.0, "nota": ""}]}, {"nome": "Sementes de girassol", "vals": [{"v": 22.1, "nota": ""}]}, {"nome": "Sementes de sésamo", "vals": [{"v": 22.1, "nota": ""}]}, {"nome": "Sementes de abóbora", "vals": [{"v": 22.0, "nota": ""}]}, {"nome": "Amêndoa", "vals": [{"v": 21.6, "nota": ""}]}, {"nome": "Castanha de caju", "vals": [{"v": 19.6, "nota": ""}]}, {"nome": "Tahini", "vals": [{"v": 18.5, "nota": ""}]}, {"nome": "Pistácio", "vals": [{"v": 18.0, "nota": ""}]}, {"nome": "Noz", "vals": [{"v": 16.7, "nota": ""}]}, {"nome": "Sementes de chia", "vals": [{"v": 14.4, "nota": ""}]}, {"nome": "Avelã", "vals": [{"v": 14.0, "nota": ""}]}], "notas": []}, {"nome": "Cereais e derivados", "cols": ["g/100 g"], "itens": [{"nome": "Gérmen de trigo", "vals": [{"v": 28.1, "nota": ""}]}, {"nome": "Farelo de trigo", "vals": [{"v": 16.2, "nota": ""}]}, {"nome": "Tosta de trigo integral", "vals": [{"v": 15.4, "nota": ""}]}, {"nome": "Cereal de farelo tipo \"All-Bran\"", "vals": [{"v": 15.1, "nota": ""}]}, {"nome": "Farinha de aveia", "vals": [{"v": 14.5, "nota": ""}]}, {"nome": "Flocos de aveia", "vals": [{"v": 13.5, "nota": ""}]}, {"nome": "Trigo sarraceno (cru)", "vals": [{"v": 12.4, "nota": ""}]}, {"nome": "Bulgur (cru)", "vals": [{"v": 12.1, "nota": ""}]}, {"nome": "Esparguete (cru)", "vals": [{"v": 12.1, "nota": ""}]}, {"nome": "Pão ralado", "vals": [{"v": 11.2, "nota": ""}]}, {"nome": "Millet (cru)", "vals": [{"v": 11.1, "nota": ""}]}, {"nome": "Cereal tipo \"Weetabix\"", "vals": [{"v": 10.7, "nota": ""}]}, {"nome": "Muesli", "vals": [{"v": 10.4, "nota": ""}]}, {"nome": "Esparguete (cozido)", "vals": [{"v": 3.4, "nota": ""}]}, {"nome": "Arroz (cozido)", "vals": [{"v": 2.5, "nota": ""}]}], "notas": []}, {"nome": "Outros", "cols": ["g/100 g"], "itens": [{"nome": "Gelatina em pó/folha", "vals": [{"v": 87.0, "nota": ""}]}, {"nome": "Caseína", "vals": [{"v": 86.2, "nota": ""}]}, {"nome": "Algas nori", "vals": [{"v": 30.8, "nota": ""}]}, {"nome": "Cacau em pó", "vals": [{"v": 19.6, "nota": ""}]}, {"nome": "Caracol, cru", "vals": [{"v": 16.1, "nota": ""}]}], "notas": []}];
+  // Notas da lista, mostradas quando um alimento a que se aplicam é escolhido
+  var NOTAS = {
+    "Carne": { teste: function (a) { return a.nome !== "Codorniz" && a.vals[2]; }, texto: "Na carne, o estufado é sempre «sem molho», exceto na codorniz." },
+    "Marisco e moluscos": { teste: function (a) { return /Sapateira/.test(a.nome); }, texto: "Sapateira: o valor da Tabela da Composição de Alimentos é para sapateira crua." }
+  };
+
+  var raiz = document.getElementById("ferramenta");
+  var lista = document.getElementById("pr-lista");
+  var pesquisa = document.getElementById("pr-pesquisa");
+  var grupoSel = document.getElementById("pr-grupo");
+  var so = document.getElementById("pr-so-escolhidos");
+  var nome = document.getElementById("pr-nome");
+  var corpo = document.getElementById("pr-escolhidos");
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+  }
+  function num(v) { return v.toFixed(1).replace(".", ","); }
+  function semAcentos(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+  function unico(g) { return g.cols.length === 1; }
+
+  // Partes de valor: [{rotulo, v, nota}]
+  function partes(g, a) {
+    var r = [];
+    a.vals.forEach(function (x, i) {
+      if (!x) return;
+      var rot = unico(g) ? "" : g.cols[i].toLowerCase();
+      if (/\(crua\)/.test(a.nome)) rot = "crua"; // sapateira: valor da TCA para o alimento cru
+      r.push({ rotulo: rot, v: x.v, nota: x.nota });
+    });
+    return r;
+  }
+  function textoValores(g, a) {
+    return partes(g, a).map(function (p) {
+      return (p.rotulo ? p.rotulo.charAt(0).toUpperCase() + p.rotulo.slice(1) + " " : "") + num(p.v) + " g" + (p.nota ? " (" + p.nota + ")" : "");
+    }).join(" · ");
+  }
+
+  // Construir a lista de escolha
+  var html = "";
+  GRUPOS.forEach(function (g, gi) {
+    grupoSel.insertAdjacentHTML("beforeend", '<option value="' + gi + '">' + esc(g.nome) + "</option>");
+    html += '<fieldset class="mgf-cartao pr-grupo" data-grupo="' + gi + '">' +
+      '<legend class="mgf-so-leitor">' + esc(g.nome) + "</legend>" +
+      '<div class="mgf-cartao-titulo" aria-hidden="true">' + esc(g.nome) + "</div>" +
+      '<div class="mgf-cartao-corpo">' +
+      g.itens.map(function (a, ai) {
+        a.busca = semAcentos(a.nome + " " + g.nome);
+        return '<label class="mgf-opcao"><input type="checkbox" data-g="' + gi + '" data-a="' + ai + '">' +
+          '<span class="mgf-opcao-marca" aria-hidden="true"></span>' +
+          '<span class="mgf-opcao-texto">' + esc(a.nome) + '<span class="pr-valores">' + esc(textoValores(g, a)) + "</span></span></label>";
+      }).join("") + "</div></fieldset>";
+  });
+  lista.innerHTML = html;
+
+  function escolhidos() {
+    return Array.prototype.map.call(lista.querySelectorAll("input:checked"), function (i) {
+      var g = GRUPOS[+i.dataset.g];
+      return { g: g, a: g.itens[+i.dataset.a] };
+    });
+  }
+
+  function filtrar() {
+    var termo = semAcentos(pesquisa.value.trim()), gsel = grupoSel.value, visiveis = 0;
+    lista.querySelectorAll(".pr-grupo").forEach(function (fs) {
+      var gi = fs.dataset.grupo, n = 0;
+      fs.querySelectorAll(".mgf-opcao").forEach(function (op) {
+        var inp = op.querySelector("input"), a = GRUPOS[gi].itens[+inp.dataset.a];
+        var ver = (!gsel || gsel === gi) && (!termo || a.busca.indexOf(termo) !== -1) && (!so.checked || inp.checked);
+        op.hidden = !ver; if (ver) n++;
+      });
+      fs.hidden = n === 0; visiveis += n;
+    });
+    document.getElementById("pr-vazio").hidden = visiveis > 0;
+    document.getElementById("pr-vazio").textContent = so.checked && !escolhidos().length
+      ? "Ainda não escolheste nenhum alimento." : "Nenhum alimento corresponde à pesquisa.";
+  }
+
+  function desenhar() {
+    MGF.marcar(raiz);
+    var e = escolhidos(), n = e.length;
+    document.getElementById("pr-total").innerHTML = n + "<small>" + (n === 1 ? "alimento" : "alimentos") + "</small>";
+    document.getElementById("pr-ir-n").textContent = n;
+    document.getElementById("pr-tabela-caixa").hidden = n === 0;
+    var linhas = "", grupoAtual = null, notas = [];
+    e.forEach(function (x) {
+      if (x.g !== grupoAtual) {
+        grupoAtual = x.g;
+        linhas += '<tr><th colspan="2" scope="colgroup">' + esc(x.g.nome) + "</th></tr>";
+      }
+      linhas += "<tr><td>" + esc(x.a.nome) + "</td><td>" + partes(x.g, x.a).map(function (p) {
+        return '<span class="pr-valor"><strong>' + num(p.v) + "</strong>" + (p.rotulo ? " " + esc(p.rotulo) : "") +
+          (p.nota ? "<small>" + esc(p.nota) + "</small>" : "") + "</span>";
+      }).join("") + "</td></tr>";
+      var nt = NOTAS[x.g.nome];
+      if (nt && nt.teste(x.a) && notas.indexOf(nt.texto) === -1) notas.push(nt.texto);
+    });
+    corpo.innerHTML = linhas;
+    document.getElementById("pr-notas").innerHTML = notas.map(function (t) { return '<p class="mgf-nota">' + esc(t) + "</p>"; }).join("");
+    atualizarNome();
+    if (so.checked) filtrar();
+  }
+
+  function atualizarNome() {
+    var p = document.getElementById("pr-utente"), v = nome.value.trim();
+    p.hidden = !v; p.innerHTML = v ? "<strong>Utente:</strong> " + esc(v) : "";
+  }
+
+  function textoCopia() {
+    var e = escolhidos();
+    if (!e.length) return "Nenhum alimento escolhido.";
+    var linhas = ["Alimentos escolhidos – proteína (g por 100 g de parte edível; Tabela da Composição de Alimentos, INSA, v7.1, 2026):"];
+    e.forEach(function (x) { linhas.push("- " + x.a.nome + ": " + textoValores(x.g, x.a)); });
+    return linhas.join("\n");
+  }
+
+  lista.addEventListener("change", desenhar);
+  pesquisa.addEventListener("input", filtrar);
+  grupoSel.addEventListener("change", filtrar);
+  so.addEventListener("change", filtrar);
+  nome.addEventListener("input", atualizarNome);
+  raiz.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-acao]");
+    if (!b) return;
+    if (b.dataset.acao === "imprimir") window.print();
+    else if (b.dataset.acao === "copiar") MGF.copiar(textoCopia(), b);
+    else if (b.dataset.acao === "limpar") {
+      lista.querySelectorAll("input:checked").forEach(function (i) { i.checked = false; });
+      nome.value = ""; pesquisa.value = ""; grupoSel.value = ""; so.checked = false;
+      desenhar(); filtrar();
+    }
+  });
+  desenhar();
+  filtrar();
+})();
+</script>
+</body>
+</html>
