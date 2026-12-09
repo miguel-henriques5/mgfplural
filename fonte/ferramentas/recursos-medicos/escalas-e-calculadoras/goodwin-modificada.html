@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabela de Goodwin modificada</title>
+
+<!-- Ficha da ferramenta: lida pelo script de construção do site. -->
+<script type="application/json" id="mgf-ficha">
+{
+  "id": "goodwin-modificada",
+  "titulo": "Tabela de Goodwin modificada",
+  "descricao": "Calcula o risco pré-natal pela Tabela de Goodwin modificada do Programa Nacional para a Vigilância da Gravidez de Baixo Risco, para usar e repetir em cada consulta de vigilância da gravidez.",
+  "resumo": "Risco pré-natal na vigilância da gravidez",
+  "area": "recursos-medicos",
+  "grupo": "escalas-e-calculadoras",
+  "icone": "gravidez",
+  "autor": "Carolina Damas Pereira",
+  "versao": "1.0",
+  "revisto": "2026-12-06",
+  "layout": "normal",
+  "palavras": [
+    "Goodwin",
+    "escala de Goodwin",
+    "índice de Goodwin",
+    "risco pré-natal",
+    "risco obstétrico",
+    "gravidez de baixo risco",
+    "PNVGBR",
+    "saúde materna",
+    "vigilância pré-natal",
+    "grávida",
+    "risco na gravidez",
+    "referenciação hospitalar"
+  ],
+  "bibliografia": [
+    "Direção-Geral da Saúde. Programa Nacional para a Vigilância da Gravidez de Baixo Risco. Lisboa: Direção-Geral da Saúde; novembro de 2015. ISBN 978-972-675-233-2. Capítulo 2.1.1 (avaliação do risco pré-natal, p. 33), Tabela 2 (p. 29) e Anexo 1 – Tabela de Goodwin modificada.",
+    "Goodwin JW, Dunne JT, Thomas BW. Antepartum identification of the fetus at risk. Can Med Assoc J. 1969;101(8):57-67. PMID: 5348484."
+  ]
+}
+</script>
+
+<style data-mgf="ferramenta">
+/* Tabela de Goodwin modificada: só o que as classes mgf- não cobrem. */
+.gw-ajuda { font-size: 14px; color: var(--cor-texto-3); line-height: 1.45; padding: 0 18px 14px; margin: -4px 0 0; }
+.gw-sub { display: block; font-family: var(--letra-texto); font-size: 14px; font-weight: 400; color: var(--cor-texto-3); letter-spacing: 0; margin-top: 2px; }
+
+/* «Outras» na patologia associada: índice 1, 2 ou 3 */
+.gw-outras { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 12px; border-radius: var(--raio-p); border: 1.5px solid transparent; }
+.gw-outras:has(input:checked) { background: var(--cor-menta-clara); border-color: var(--cor-menta); }
+.gw-outras-texto { flex: 1 1 200px; font-size: 17px; line-height: 1.45; }
+.gw-outras-texto small { display: block; font-size: 14px; color: var(--cor-texto-3); }
+.gw-outras-escolha { display: flex; gap: 6px; }
+.gw-outras-escolha .mgf-opcao { align-items: center; gap: 6px; padding: 8px 10px; background: var(--cor-branco); border-color: var(--cor-linha); }
+.gw-outras-escolha .mgf-opcao-texto { font-weight: 700; color: var(--cor-verde); }
+
+/* Régua dos três níveis de risco */
+.gw-regua { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.gw-regua li {
+  display: flex; flex-direction: column; align-items: center; gap: 1px; text-align: center;
+  padding: 7px 6px; border-radius: var(--raio-p); border: 1.5px solid var(--cor-linha);
+  background: var(--cor-papel); color: var(--cor-texto-3); font-size: 14px; line-height: 1.25;
+}
+.gw-regua li strong { font-size: 15px; }
+.gw-regua li[aria-current="true"][data-nivel="normal"]  { background: var(--clin-normal-fundo);  border-color: var(--clin-normal-borda);  color: var(--clin-normal); }
+.gw-regua li[aria-current="true"][data-nivel="atencao"] { background: var(--clin-atencao-fundo); border-color: var(--clin-atencao-borda); color: var(--clin-atencao); }
+.gw-regua li[aria-current="true"][data-nivel="alerta"]  { background: var(--clin-alerta-fundo);  border-color: var(--clin-alerta-borda);  color: var(--clin-alerta); }
+.gw-regua li[aria-current="true"] { border-width: 2px; font-weight: 700; }
+
+.gw-fatores td:last-child, .gw-fatores th:last-child { text-align: right; white-space: nowrap; }
+.gw-fatores tfoot td { font-weight: 700; border-top: 1.5px solid var(--cor-linha); }
+.gw-interp-titulo { display: block; font-size: 18px; margin-bottom: 2px; }
+
+@media (max-width: 520px) {
+  .gw-quatro .mgf-opcao { flex: 1 1 calc(50% - 6px); }
+}
+
+@media print {
+  .gw-nome small, .gw-outras-texto small { display: none; }
+  .gw-nome:has(input:placeholder-shown) { display: none; }
+  .gw-nome input::placeholder { color: transparent; }
+  .gw-regua li { padding: 4px; font-size: 11px; }
+}
+</style>
+</head>
+<body>
+<main class="mgf-ferramenta" id="ferramenta">
+
+  <div class="mgf-titulo-escala">
+    <h2>Tabela de Goodwin modificada</h2>
+    <p>Avaliação do risco pré-natal do Programa Nacional para a Vigilância da Gravidez de Baixo Risco (DGS, 2015). Assinala os fatores presentes. O risco muda ao longo da gravidez e deve ser reavaliado em todas as consultas.</p>
+  </div>
+
+  <div class="mgf-bancada">
+  <div class="mgf-comandos">
+
+  <div class="mgf-cartao gw-nome">
+    <div class="mgf-cartao-corpo">
+      <label class="mgf-campo" for="gw-nome">Nome da grávida (opcional)
+        <input type="text" id="gw-nome" name="gw-nome" autocomplete="off" spellcheck="false" placeholder="Só aparece na impressão">
+        <small>Serve apenas para identificar a folha impressa. Não é guardado, não é enviado e não entra no texto copiado.</small>
+      </label>
+    </div>
+  </div>
+
+  <fieldset class="mgf-cartao">
+    <legend class="mgf-so-leitor">História reprodutiva: idade da grávida</legend>
+    <div class="mgf-cartao-titulo" aria-hidden="true">Idade (anos) <span class="gw-sub">História reprodutiva</span></div>
+    <div class="mgf-cartao-corpo mgf-em-linha gw-quatro">
+      <label class="mgf-opcao"><input type="radio" name="idade" value="3" data-rotulo="Idade ≤ 17 anos"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">≤ 17</span><span class="mgf-opcao-pontos">+3</span></label>
+      <label class="mgf-opcao"><input type="radio" name="idade" value="0" data-rotulo="Idade 18–29 anos"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">18–29</span><span class="mgf-opcao-pontos">0</span></label>
+      <label class="mgf-opcao"><input type="radio" name="idade" value="1" data-rotulo="Idade 30–39 anos"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">30–39</span><span class="mgf-opcao-pontos">+1</span></label>
+      <label class="mgf-opcao"><input type="radio" name="idade" value="3" data-rotulo="Idade ≥ 40 anos"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">≥ 40</span><span class="mgf-opcao-pontos">+3</span></label>
+    </div>
+    <p class="gw-ajuda">O Anexo 1 do programa indica «&gt; 40». Como os 40 anos não cabem em nenhuma outra faixa, foram incluídos aqui.</p>
+  </fieldset>
+
+  <fieldset class="mgf-cartao">
+    <legend class="mgf-so-leitor">História reprodutiva: paridade</legend>
+    <div class="mgf-cartao-titulo" aria-hidden="true">Paridade <span class="gw-sub">História reprodutiva</span></div>
+    <div class="mgf-cartao-corpo mgf-em-linha">
+      <label class="mgf-opcao"><input type="radio" name="paridade" value="1" data-rotulo="Paridade 0 (nulípara)"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0</span><span class="mgf-opcao-pontos">+1</span></label>
+      <label class="mgf-opcao"><input type="radio" name="paridade" value="0" data-rotulo="Paridade 1 a 4"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">1 a 4</span><span class="mgf-opcao-pontos">0</span></label>
+      <label class="mgf-opcao"><input type="radio" name="paridade" value="3" data-rotulo="Paridade ≥ 5"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">≥ 5</span><span class="mgf-opcao-pontos">+3</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="mgf-cartao">
+    <legend class="mgf-so-leitor">História obstétrica anterior</legend>
+    <div class="mgf-cartao-titulo" aria-hidden="true">História obstétrica anterior</div>
+    <div class="mgf-cartao-corpo">
+      <label class="mgf-opcao"><input type="checkbox" data-pontos="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Aborto habitual (3 ou mais consecutivos)</span><span class="mgf-opcao-pontos">+1</span></label>
+      <label class="mgf-opcao"><input type="checkbox" data-pontos="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Infertilidade</span><span class="mgf-opcao-pontos">+1</span></label>
+      <label class="mgf-opcao"><input type="checkbox" data-pontos="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Hemorragia pós-parto ou dequitadura manual</span><span class="mgf-opcao-pontos">+1</span></label>
+      <label class="mgf-opcao"><input type="checkbox" data-pontos="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Recém-nascido com 4000&nbsp;g ou mais</span><span class="mgf-opcao-pontos">+1</span></label>
+      <label class="mgf-opcao"><input type="checkbox" data-pontos="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Pré-eclâmpsia ou eclâmpsia</span><span class="mgf-opcao-pontos">+1</span></label>
+      <label class="mgf-opcao"><input type="checkbox" data-pontos="2"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Cesariana anterior</span><span class="mgf-opcao-pontos">+2</span></label>
+      <label class="mgf-opcao"><input type="checkbox" data-pontos="3"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Feto morto ou morte neonatal</span><span class="mgf-opcao-pontos">+3</span></label>
+      <label class="mgf-opcao"><input type="checkbox" data-pontos="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Trabalho de parto prolongado ou difícil</span><span class="mgf-opcao-pontos">+1</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="mgf-cartao">
+    <legend class="mgf-so-leitor">Patologia associada</legend>
+    <div class="mgf-cartao-titulo" aria-hidden="true">Patologia associada</div>
+    <div class="mgf-cartao-corpo">
+      <label class="mgf-opcao"><input type="checkbox" data-pontos="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Cirurgia ginecológica anterior</span><span class="mgf-opcao-pontos">+1</span></label>
+      <label class="mgf-opcao"><input type="checkbox" data-pontos="2"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Doença renal crónica</span><span class="mgf-opcao-pontos">+2</span></label>
+      <label class="mgf-opcao"><input type="checkbox" data-pontos="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Diabetes gestacional</span><span class="mgf-opcao-pontos">+1</span></label>
+      <label class="mgf-opcao"><input type="checkbox" data-pontos="3"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Diabetes mellitus</span><span class="mgf-opcao-pontos">+3</span></label>
+      <label class="mgf-opcao"><input type="checkbox" data-pontos="3"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Doença cardíaca</span><span class="mgf-opcao-pontos">+3</span></label>
+      <div class="gw-outras" role="radiogroup" aria-labelledby="gw-outras-texto">
+        <span class="gw-outras-texto" id="gw-outras-texto">Outras (bronquite crónica, lúpus, etc.)<small>Índice de 1 a 3 de acordo com a gravidade. Toca de novo para desmarcar.</small></span>
+        <span class="gw-outras-escolha">
+        <label class="mgf-opcao"><input type="radio" name="outras" value="1" data-rotulo="Outra patologia (índice 1)" aria-label="Índice 1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto" aria-hidden="true">+1</span></label>
+        <label class="mgf-opcao"><input type="radio" name="outras" value="2" data-rotulo="Outra patologia (índice 2)" aria-label="Índice 2"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto" aria-hidden="true">+2</span></label>
+        <label class="mgf-opcao"><input type="radio" name="outras" value="3" data-rotulo="Outra patologia (índice 3)" aria-label="Índice 3"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto" aria-hidden="true">+3</span></label>
+        </span>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="mgf-cartao">
+    <legend class="mgf-so-leitor">Gravidez atual</legend>
+    <div class="mgf-cartao-titulo" aria-hidden="true">Gravidez atual</div>
+    <div class="mgf-cartao-corpo">
+      <label class="mgf-opcao"><input type="checkbox" data-pontos="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Hemorragia até às 20 semanas (inclusive)</span><span class="mgf-opcao-pontos">+1</span></label>
+      <label class="mgf-opcao"><input type="checkbox" data-pontos="3"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Hemorragia depois das 20 semanas</span><span class="mgf-opcao-pontos">+3</span></label>
+      <label class="mgf-opcao"><input type="checkbox" data-pontos="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Anemia (hemoglobina ≤&nbsp;10&nbsp;g/dL)</span><span class="mgf-opcao-pontos">+1</span></label>
+      <label class="mgf-opcao"><input type="checkbox" data-pontos="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Gravidez prolongada (42&nbsp;semanas ou mais)</span><span class="mgf-opcao-pontos">+1</span></label>
+      <label class="mgf-opcao"><input type="checkbox" data-pontos="2"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Hipertensão</span><span class="mgf-opcao-pontos">+2</span></label>
+      <label class="mgf-opcao"><input type="checkbox" data-pontos="2"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Rotura prematura das membranas</span><span class="mgf-opcao-pontos">+2</span></label>
+      <label class="mgf-opcao"><input type="checkbox" data-pontos="2"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Hidrâmnios</span><span class="mgf-opcao-pontos">+2</span></label>
+      <label class="mgf-opcao"><input type="checkbox" data-pontos="3"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Atraso de crescimento intrauterino (ACIU)</span><span class="mgf-opcao-pontos">+3</span></label>
+      <label class="mgf-opcao"><input type="checkbox" data-pontos="3"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Apresentação pélvica</span><span class="mgf-opcao-pontos">+3</span></label>
+      <label class="mgf-opcao"><input type="checkbox" data-pontos="3"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Isoimunização Rh</span><span class="mgf-opcao-pontos">+3</span></label>
+    </div>
+  </fieldset>
+
+  </div>
+
+  <div class="mgf-resposta">
+  <div class="mgf-resultado">
+    <div class="mgf-resultado-topo">
+      <h3>Risco pré-natal</h3>
+      <div class="mgf-pontuacao" id="gw-pontuacao" aria-live="polite">0<small>pts</small></div>
+    </div>
+    <div class="mgf-resultado-corpo">
+      <ul class="gw-regua" aria-label="Classificação do risco (Anexo 1 do programa)">
+        <li data-nivel="normal" aria-current="false"><strong>Baixo</strong>0 a 2</li>
+        <li data-nivel="atencao" aria-current="false"><strong>Médio</strong>3 a 6</li>
+        <li data-nivel="alerta" aria-current="false"><strong>Alto</strong>7 ou mais</li>
+      </ul>
+      <div class="mgf-interp" id="gw-interp" role="status" hidden></div>
+      <p class="mgf-espera" id="gw-espera">Responde à idade e à paridade para obter a classificação.</p>
+      <div class="mgf-tabela-caixa">
+        <table class="mgf-tabela gw-fatores">
+          <caption class="mgf-so-leitor">Fatores que somam pontos</caption>
+          <thead><tr><th scope="col">Fatores que somam pontos</th><th scope="col">Pontos</th></tr></thead>
+          <tbody id="gw-lista"><tr><td colspan="2">Nenhum fator assinalado.</td></tr></tbody>
+          <tfoot><tr><td>Total</td><td id="gw-total">0</td></tr></tfoot>
+        </table>
+      </div>
+      <p class="mgf-nota"><strong>Como usar.</strong> O programa define gravidez de baixo risco como aquela em que, após a avaliação com esta tabela, não se identifica nenhum fator acrescido de morbilidade materna, fetal ou neonatal. Como o risco é dinâmico, repete a avaliação em todas as consultas (DGS, 2015, p. 33).</p>
+    </div>
+  </div>
+  <div class="mgf-botoes">
+    <button type="button" class="mgf-botao mgf-botao-principal" data-acao="copiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copiar resultado</span></button>
+    <button type="button" class="mgf-botao" data-acao="imprimir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span>Imprimir</span></button>
+    <button type="button" class="mgf-botao" data-acao="limpar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Limpar</span></button>
+  </div>
+  </div>
+  </div>
+
+</main>
+
+<script data-mgf="ferramenta">
+(function () {
+  "use strict";
+  /* Tabela de Goodwin modificada — PNVGBR (DGS, 2015), Anexo 1.
+     Não guarda nem envia dados: tudo fica nesta página. */
+  var raiz = document.getElementById("ferramenta");
+  var elPont = document.getElementById("gw-pontuacao");
+  var elInterp = document.getElementById("gw-interp");
+  var elEspera = document.getElementById("gw-espera");
+  var elLista = document.getElementById("gw-lista");
+  var elTotal = document.getElementById("gw-total");
+  var regua = raiz.querySelectorAll(".gw-regua li");
+  var OBRIGATORIOS = { idade: "idade", paridade: "paridade" };
+
+  // Classificação do Anexo 1: baixo 0–2, médio 3–6, alto ≥ 7.
+  var NIVEIS = [
+    { min: 0, max: 2, nivel: "normal", nome: "Baixo risco", faixa: "0 a 2 pontos" },
+    { min: 3, max: 6, nivel: "atencao", nome: "Médio risco", faixa: "3 a 6 pontos" },
+    { min: 7, max: Infinity, nivel: "alerta", nome: "Alto risco", faixa: "7 ou mais pontos" }
+  ];
+
+  function texto(el) { return el.textContent.replace(/\s+/g, " ").trim(); }
+
+  function estado() {
+    var soma = 0, fatores = [], falta = [];
+    // Pela ordem da página: idade, paridade, história obstétrica, patologia, gravidez atual
+    raiz.querySelectorAll('input[type="checkbox"]:checked, input[type="radio"]:checked').forEach(function (i) {
+      var p = parseFloat(i.type === "checkbox" ? i.dataset.pontos : i.value);
+      soma += p;
+      if (p > 0) fatores.push({ rotulo: i.dataset.rotulo || texto(i.closest(".mgf-opcao").querySelector(".mgf-opcao-texto")), pontos: p });
+    });
+    Object.keys(OBRIGATORIOS).forEach(function (nome) {
+      if (!raiz.querySelector('input[name="' + nome + '"]:checked')) falta.push(OBRIGATORIOS[nome]);
+    });
+    var nivel = null;
+    if (!falta.length) {
+      for (var i = 0; i < NIVEIS.length; i++) if (soma >= NIVEIS[i].min && soma <= NIVEIS[i].max) { nivel = NIVEIS[i]; break; }
+    }
+    return { soma: soma, fatores: fatores, falta: falta, nivel: nivel };
+  }
+
+  function escapar(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+  }
+
+  function desenhar() {
+    MGF.marcar(raiz);
+    var st = estado();
+    elPont.innerHTML = MGF.decimal(st.soma) + "<small>pts</small>";
+    elTotal.textContent = MGF.decimal(st.soma);
+
+    // Lista de fatores pontuados
+    if (!st.fatores.length) elLista.innerHTML = '<tr><td colspan="2">Nenhum fator assinalado.</td></tr>';
+    else elLista.innerHTML = st.fatores.map(function (f) {
+      return "<tr><td>" + escapar(f.rotulo) + "</td><td>+" + MGF.decimal(f.pontos) + "</td></tr>";
+    }).join("");
+
+    // Régua e interpretação
+    regua.forEach(function (li) {
+      li.setAttribute("aria-current", st.nivel && li.dataset.nivel === st.nivel.nivel ? "true" : "false");
+    });
+    if (!st.nivel) {
+      elInterp.hidden = true; elInterp.innerHTML = ""; delete elInterp.dataset.nivel;
+      elEspera.textContent = "Responde à " + st.falta.join(" e à ") + " para obter a classificação.";
+      return;
+    }
+    elInterp.dataset.nivel = st.nivel.nivel;
+    elInterp.innerHTML = '<strong class="gw-interp-titulo">' + st.nivel.nome + "</strong>" +
+      "<span>" + st.nivel.faixa + "</span>";
+    elInterp.hidden = false;
+  }
+
+  function textoCopia() {
+    var st = estado();
+    var linhas = ["Tabela de Goodwin modificada (PNVGBR, DGS 2015)"];
+    linhas.push("Pontuação: " + MGF.decimal(st.soma) + " pts" +
+      (st.nivel ? " — " + st.nivel.nome + " (" + st.nivel.faixa + ")" : " — classificação incompleta (falta: " + st.falta.join(", ") + ")"));
+    linhas.push("Fatores: " + (st.fatores.length
+      ? st.fatores.map(function (f) { return f.rotulo + " (+" + MGF.decimal(f.pontos) + ")"; }).join("; ")
+      : "nenhum fator pontuado"));
+    return linhas.join("\n");
+  }
+
+  function limpar() {
+    raiz.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(function (i) { i.checked = false; });
+    document.getElementById("gw-nome").value = "";
+    desenhar();
+  }
+
+  raiz.addEventListener("change", desenhar);
+
+  // «Outras»: tocar de novo no índice escolhido desmarca-o
+  var outrasAntes = null;
+  raiz.querySelectorAll('input[name="outras"]').forEach(function (r) {
+    r.closest(".mgf-opcao").addEventListener("pointerdown", function () { outrasAntes = r.checked ? r : null; });
+    r.addEventListener("click", function () {
+      if (outrasAntes === r) { r.checked = false; outrasAntes = null; desenhar(); }
+    });
+  });
+  raiz.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-acao]");
+    if (!b || !raiz.contains(b)) return;
+    if (b.dataset.acao === "copiar") MGF.copiar(textoCopia(), b);
+    else if (b.dataset.acao === "imprimir") window.print();
+    else if (b.dataset.acao === "limpar") limpar();
+  });
+  desenhar();
+})();
+</script>
+</body>
+</html>

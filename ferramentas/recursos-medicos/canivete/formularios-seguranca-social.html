@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="pt-PT" data-raiz="../../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Formulários da Segurança Social · MGF no Plural</title>
+<meta name="description" content="Os formulários da Segurança Social que o médico preenche (gravidez, cuidador informal, informação médica para o SVI, assistência a filho, doença profissional, bonificação por deficiência e subsídio de educação especial), com o PDF oficial pronto a abrir, o que preencher e quem pode passar cada um. Inclui os requerimentos do utente que pedem um documento médico, com o PDF no portal.">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#F6F7F4">
+<link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/ferramenta.css">
+<style>
+/* Formulários da Segurança Social */
+.ss-rotulo { font-size: 15px; font-weight: 700; margin: 0 0 6px; }
+.ss-dados { display: grid; grid-template-columns: minmax(110px, auto) 1fr; gap: 6px 14px; margin: 0 0 14px; font-size: 16px; line-height: 1.5; }
+.ss-dados dt { font-weight: 700; color: var(--cor-texto-2); }
+.ss-dados dd { margin: 0; }
+.ss-dados ul { margin: 0; padding-left: 18px; }
+.ss-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.ss-acoes a.mgf-botao { text-decoration: none; }
+.ss-origem { font-size: 14px; color: var(--cor-texto-3); margin: 0; }
+.ss-origem a, .ss-tabela a { color: var(--cor-verde); font-weight: 700; }
+.ss-tabela td { vertical-align: top; }
+.ss-tabela td:first-child { min-width: 170px; }
+.ss-tabela small { display: block; font-size: 13px; color: var(--cor-texto-3); }
+.ss-tabela tr[hidden] { display: none; }
+.ss-sem-pdf { display: flex; flex-direction: column; gap: 8px; }
+.ss-sem-pdf .mgf-nota { margin: 0; }
+.mgf-dobra-sub .mgf-rotulo { margin-left: 6px; }
+@media (max-width: 600px) {
+  .ss-dados { grid-template-columns: 1fr; gap: 2px; }
+  .ss-dados dd { margin-bottom: 8px; }
+}
+</style>
+</head>
+<body data-ferramenta="formularios-seguranca-social" data-titulo="Formulários da Segurança Social">
+<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+<header class="topo"><div class="contentor">
+<a class="logo" href="../../../index.html"><svg viewBox="-3 -3 378 262" aria-hidden="true" focusable="false"><path d="M5.2 86.6L10.8 63.4Q16.0 42.0 30.2 25.2L33.8 20.8Q48.0 4.0 70.0 2.9L108.0 1.1Q130.0 0.0 150.9 7.0L157.1 9.0Q178.0 16.0 186.0 36.5L198.0 67.5Q206.0 88.0 209.0 103.0L209.0 103.0Q212.0 118.0 204.9 138.8L203.1 144.2Q196.0 165.0 177.8 177.3L168.2 183.7Q150.0 196.0 128.9 202.1L126.1 202.9Q105.0 209.0 88.5 203.0L88.5 203.0Q72.0 197.0 54.0 184.3L26.0 164.7Q8.0 152.0 4.1 130.4L3.9 129.6Q0.0 108.0 5.2 86.6Z" fill="none" stroke="#0F6E64" stroke-width="13" stroke-linejoin="round"/><path d="M56.9 112.7L61.1 102.3Q70.0 80.0 86.6 62.7L103.4 45.3Q120.0 28.0 143.8 25.3L166.2 22.7Q190.0 20.0 210.6 32.3L249.4 55.7Q270.0 68.0 277.9 90.7L280.1 97.3Q288.0 120.0 284.1 143.7L279.9 168.3Q276.0 192.0 264.9 213.3L263.1 216.7Q252.0 238.0 228.3 241.9L173.7 251.1Q150.0 255.0 127.6 246.4L117.4 242.6Q95.0 234.0 82.3 213.6L67.7 190.4Q55.0 170.0 51.5 152.5L51.5 152.5Q48.0 135.0 56.9 112.7Z" fill="#DE9B2C"/><path d="M169.0 97.5L169.0 97.5Q175.0 75.0 194.2 60.6L195.8 59.4Q215.0 45.0 238.2 38.7L246.8 36.3Q270.0 30.0 292.2 39.2L307.8 45.8Q330.0 55.0 344.9 73.8L357.1 89.2Q372.0 108.0 368.2 131.7L365.8 146.3Q362.0 170.0 349.0 190.2L335.0 211.8Q322.0 232.0 298.4 236.5L293.6 237.5Q270.0 242.0 247.0 235.3L245.0 234.7Q222.0 228.0 201.8 215.1L198.2 212.9Q178.0 200.0 173.0 182.5L173.0 182.5Q168.0 165.0 165.5 142.5L165.5 142.5Q163.0 120.0 169.0 97.5Z" fill="none" stroke="#13201E" stroke-width="13" stroke-linejoin="round"/></svg><span class="logo-texto"><span>mgf no </span><b>plural</b></span><span class="so-leitor"> — página inicial</span></a>
+<nav class="nav-principal" aria-label="Principal">
+<details class="menu-ferramentas ativo"><summary>Ferramentas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="menu-painel"><div class="menu-painel-interior"><div><a class="menu-area-titulo" href="../../../ferramentas/recursos-medicos/index.html"><img src="../../../assets/img/icones/medico.svg" alt="">Recursos médicos →</a><div class="menu-grupos"><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/escalas-e-calculadoras/index.html"><img src="../../../assets/img/icones/escala.svg" alt="">Escalas e calculadoras</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/escalas-e-calculadoras/planificacao-vigilancia-gravidez.html">Planificação da vigilância da gravidez</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/escalas-e-calculadoras/escalas-cardiovasculares.html">Escalas cardiovasculares</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/escalas-e-calculadoras/escalas-doencas-respiratorias.html">Escalas de doenças respiratórias</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/escalas-e-calculadoras/escalas-saude-mental.html">Escalas de saúde mental</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/escalas-e-calculadoras/escalas-urologia-nefrologia.html">Escalas de urologia e nefrologia</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/escalas-e-calculadoras/goodwin-modificada.html">Tabela de Goodwin modificada</a></div><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/ferramentas-de-prescricao/index.html"><img src="../../../assets/img/icones/comprimidos.svg" alt="">Ferramentas de prescrição</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/ferramentas-de-prescricao/guia-antibioterapia.html">Guia de antibioterapia</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/ferramentas-de-prescricao/apoio-a-prescricao.html">Apoio à prescrição</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/ferramentas-de-prescricao/doses-pediatricas.html">Doses pediátricas</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/ferramentas-de-prescricao/farmacos-na-gravidez.html">Fármacos na gravidez</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/ferramentas-de-prescricao/guia-terapeutico.html">Guia terapêutico</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/ferramentas-de-prescricao/proteina-nos-alimentos.html">Proteína nos alimentos</a></div><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/interpretar-exames/index.html"><img src="../../../assets/img/icones/analises.svg" alt="">Interpretar exames</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/interpretar-analises.html">Análises clínicas</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/ecg-e-holter.html">ECG e Holter</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/espirometria.html">Espirometria</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/audiograma-e-timpanograma.html">Audiograma e timpanograma</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/ecocardiograma.html">Ecocardiograma</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/ecografia-renal-vesical-urofluxometria.html">Ecografia renal e vesical e urofluxometria</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/tc-cerebral-e-coluna.html">TC cerebral e da coluna</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/calculadora-ampa.html">Calculadora AMPA</a></div><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/programas-e-valencias/index.html"><img src="../../../assets/img/icones/programas.svg" alt="">Programas e valências</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/programas-e-valencias/saude-infantil.html" target="_blank" rel="noopener">Saúde infantil e juvenil ↗</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/programas-e-valencias/vigilancia-gravidez.html" target="_blank" rel="noopener">Vigilância da gravidez ↗</a></div><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/cabulas/index.html"><img src="../../../assets/img/icones/folheto.svg" alt="">Cábulas</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/cabulas/menopausa.html">Menopausa</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/cabulas/osteoporose.html">Osteoporose</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/cabulas/exame-musculoesqueletico.html" target="_blank" rel="noopener">Exame musculoesquelético ↗</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/cabulas/rastreios.html">Rastreios</a></div><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/canivete/index.html"><img src="../../../assets/img/icones/checklist.svg" alt="">Canivete</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/canivete/pesquisa-icpc2.html">Pesquisa de códigos ICPC-2</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/canivete/consulta-resultados-exames.html">Consulta rápida de resultados</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/canivete/formulario-referenciacao.html">Formulário de referenciação</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/canivete/construir-horario.html">Construir horário</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/canivete/combinar-listas.html">Combinar listas de Excel</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/canivete/agregados-um-medico.html">Agregados com mais de um médico</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/canivete/formularios-seguranca-social.html">Formulários da Segurança Social</a></div><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/registo-e-vigilancia/index.html"><img src="../../../assets/img/icones/nota-soap.svg" alt="">Registo e vigilância</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/registo-e-vigilancia/nota-soap.html" target="_blank" rel="noopener">Nota SOAP ↗</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/registo-e-vigilancia/vigilancia-mgf.html" target="_blank" rel="noopener">Vigilância MGF ↗</a></div><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/recursos-externos/index.html"><img src="../../../assets/img/icones/sites.svg" alt="">Recursos externos</a><a class="menu-ligacao" href="https://www.pocusmgf.com/" target="_blank" rel="noopener noreferrer">POCUS MGF ↗</a></div></div></div><div class="menu-lateral"><span class="etiqueta-mono">Outras áreas</span><a class="menu-outra-area" href="../../../ferramentas/recursos-de-enfermagem/index.html"><img src="../../../assets/img/icones/enfermagem.svg" alt=""><span>Recursos de enfermagem</span></a><a class="menu-outra-area" href="../../../ferramentas/documentacao/index.html"><img src="../../../assets/img/icones/pasta.svg" alt=""><span>Documentação</span></a><a class="menu-outra-area" href="../../../ferramentas/mapa-de-recursos/index.html"><img src="../../../assets/img/icones/mapa.svg" alt=""><span>Mapa de recursos</span></a><a class="menu-outra-area" href="../../../ferramentas/plataforma-de-indicadores/index.html"><img src="../../../assets/img/icones/indicadores.svg" alt=""><span>Plataforma de indicadores</span></a></div></div></div></details>
+<a href="../../../acerca.html#contribuir">Contribuir</a>
+<a href="../../../acerca.html">Acerca</a>
+<a class="botao-escuro" href="../../../acerca.html#offline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><polyline points="7 10 12 15 17 10"/><path d="M4 19h16"/></svg>Usar offline</a>
+</nav>
+</div></header>
+<div class="contentor ferramenta-pagina pagina-tom-ambar">
+<nav class="migalhas-ferramenta" aria-label="Estás aqui">
+<ol class="migalhas">
+<li><a href="../../../index.html">Início</a></li>
+<li><a href="../index.html">Recursos médicos</a></li>
+<li><details class="grupo-menu"><summary>Canivete <span>· 7</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+<div class="grupo-menu-painel"><a class="grupo-menu-titulo" href="index.html"><img src="../../../assets/img/icones/checklist.svg" alt="">Canivete</a>
+<ul><li><a href="pesquisa-icpc2.html">Pesquisa de códigos ICPC-2</a></li><li><a href="consulta-resultados-exames.html">Consulta rápida de resultados</a></li><li><a href="formulario-referenciacao.html">Formulário de referenciação</a></li><li><a href="construir-horario.html">Construir horário</a></li><li><a href="combinar-listas.html">Combinar listas de Excel</a></li><li><a href="agregados-um-medico.html">Agregados com mais de um médico</a></li><li><a href="formularios-seguranca-social.html" aria-current="page">Formulários da Segurança Social</a></li></ul></div></details></li>
+</ol>
+</nav>
+<header class="ficha" id="conteudo">
+<img class="ficha-ilustracao" src="../../../assets/img/icones/formulario.svg" alt="">
+<div class="ficha-titulo">
+<h1>Formulários da Segurança Social</h1>
+<p class="ficha-meta">Declarações médicas e requerimentos da SS · <strong>Miguel Henriques</strong> · v1.0 · 9 dez 2026</p>
+</div>
+<div class="ficha-acoes">
+<a class="botao" href="../../../descarregar/formularios-seguranca-social.html" download="formularios-seguranca-social.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><polyline points="7 10 12 15 17 10"/><path d="M4 19h16"/></svg>Descarregar</a>
+<a class="botao" href="mailto:mgfplural@gmail.com?subject=Feedback%3A%20Formul%C3%A1rios%20da%20Seguran%C3%A7a%20Social%20%28v1.0%29&body=Ferramenta%3A%20Formul%C3%A1rios%20da%20Seguran%C3%A7a%20Social%20%28v1.0%29%0A%0AO%20que%20encontrei%20ou%20sugiro%3A%0A%0A%0APor%20favor%2C%20n%C3%A3o%20incluas%20dados%20que%20identifiquem%20doentes."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Feedback</a>
+</div>
+</header>
+<div class="area-ferramenta corpo-bancada">
+<main class="mgf-ferramenta" id="ferramenta">
+  <div class="mgf-bancada mgf-bancada-guia">
+  <div class="mgf-comandos">
+    <div class="mgf-guia-controlos">
+      <label class="mgf-pesquisa" for="ss-pesquisa"><span class="mgf-so-leitor">Pesquisar formulários</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.6-4.6"/></svg>
+        <input type="search" id="ss-pesquisa" placeholder="Pesquisar (ex.: SVI 7, cuidador, invalidez)" autocomplete="off">
+      </label>
+      <div>
+        <p class="ss-rotulo" id="ss-rotulo-sit">Situação</p>
+        <div class="mgf-filtros" id="ss-filtros" role="group" aria-labelledby="ss-rotulo-sit">
+          <button type="button" data-sit="" aria-pressed="true">Todas</button>
+          <button type="button" data-sit="gravidez" aria-pressed="false">Gravidez e parentalidade</button>
+          <button type="button" data-sit="crianca" aria-pressed="false">Criança com deficiência ou doença</button>
+          <button type="button" data-sit="dependencia" aria-pressed="false">Dependência e cuidador informal</button>
+          <button type="button" data-sit="invalidez" aria-pressed="false">Invalidez e incapacidade</button>
+          <button type="button" data-sit="profissional" aria-pressed="false">Doença profissional</button>
+        </div>
+      </div>
+    </div>
+    <p class="mgf-guia-intro">Carrega num formulário para ver para que serve, quem o pode passar e o que preencher. Os PDF abrem no browser: preenche-os no computador, imprime, assina e põe a vinheta.</p>
+    <p class="mgf-nota"><strong>Requerimentos.</strong> São preenchidos pelo utente. A tabela de requerimentos diz que documento médico cada um pede, para saberes o que passar.</p>
+  </div>
+
+  <div class="mgf-resposta">
+    <p class="mgf-nota" id="ss-data" data-nivel="info"></p>
+
+    <section class="mgf-seccao" id="ss-sec-medicos">
+      <div class="mgf-seccao-titulo"><h3>O médico preenche</h3><span id="ss-n-medicos"></span></div>
+      <div class="mgf-grelha" id="ss-medicos"></div>
+    </section>
+
+    <section class="mgf-seccao" id="ss-sec-req">
+      <div class="mgf-seccao-titulo"><h3>Requerimentos que pedem um documento médico</h3><span id="ss-n-req"></span></div>
+      <div class="mgf-tabela-caixa">
+        <table class="mgf-tabela ss-tabela">
+          <caption class="mgf-so-leitor">Requerimentos do utente e documento médico que cada um pede</caption>
+          <thead><tr><th scope="col">Prestação e requerimento</th><th scope="col">Documento médico pedido</th></tr></thead>
+          <tbody id="ss-req"></tbody>
+        </table>
+      </div>
+      <p class="ss-origem" id="ss-req-origem"></p>
+    </section>
+
+    <section class="mgf-seccao" id="ss-sec-sem">
+      <div class="mgf-seccao-titulo"><h3>Sem formulário para descarregar</h3></div>
+      <div class="ss-sem-pdf" id="ss-sem"></div>
+    </section>
+
+    <p class="mgf-vazio" id="ss-vazio" hidden>Nenhum formulário corresponde à pesquisa.</p>
+  </div>
+  </div>
+</main>
+</div>
+<footer class="ferramenta-pe">
+<section class="bibliografia" aria-labelledby="bib-titulo"><h2 id="bib-titulo">Bibliografia</h2><ol><li>Instituto da Segurança Social, I.P. Portal da Segurança Social: páginas das prestações e formulários (Família; Doença; Deficiência e incapacidade; Doença profissional). Disponível em: https://www.seg-social.pt/ (consultado a 9 de dezembro de 2026).</li><li>Instituto da Segurança Social, I.P. Guias Práticos: Complemento por Dependência; Pensão de Invalidez; Bonificação por Deficiência; Subsídio de Educação Especial; Estatuto do Cuidador Informal; Doença Profissional – Certificação; Serviço de Verificação de Incapacidade Permanente. Lisboa: ISS; 2026.</li><li>Lei n.º 98/2009, de 4 de setembro (regime de reparação de acidentes de trabalho e de doenças profissionais), artigo 142.º (participação obrigatória).</li><li>Decreto Regulamentar n.º 1/2022, de 10 de janeiro (Estatuto do Cuidador Informal), artigo 7.º.</li><li>Decreto-Lei n.º 2/2024, de 5 de janeiro, e Portaria n.º 11/2024 (certificação da incapacidade temporária para o trabalho).</li></ol><p>Criado por Miguel Henriques · v1.0 · revisto a 9 dez 2026</p></section>
+<div class="feedback">
+<strong>Encontraste um erro? Escreve-nos e corrigimos juntos.</strong>
+<div class="feedback-linha"><a href="mailto:mgfplural@gmail.com?subject=Feedback%3A%20Formul%C3%A1rios%20da%20Seguran%C3%A7a%20Social%20%28v1.0%29&body=Ferramenta%3A%20Formul%C3%A1rios%20da%20Seguran%C3%A7a%20Social%20%28v1.0%29%0A%0AO%20que%20encontrei%20ou%20sugiro%3A%0A%0A%0APor%20favor%2C%20n%C3%A3o%20incluas%20dados%20que%20identifiquem%20doentes.">Enviar feedback por email</a> · <span class="mono">mgfplural@gmail.com</span> <button type="button" class="botao-texto" data-copiar="mgfplural@gmail.com">Copiar endereço</button></div>
+</div>
+</footer>
+<nav class="anterior-seguinte" aria-label="Outras ferramentas do grupo"><a href="agregados-um-medico.html">← Agregados com mais de um médico</a></nav>
+</div>
+<footer class="rodape"><div class="contentor">
+<div class="rodape-linha">
+<div class="rodape-contacto">
+<a class="logo" href="../../../index.html"><svg viewBox="-3 -3 378 262" aria-hidden="true" focusable="false"><path d="M5.2 86.6L10.8 63.4Q16.0 42.0 30.2 25.2L33.8 20.8Q48.0 4.0 70.0 2.9L108.0 1.1Q130.0 0.0 150.9 7.0L157.1 9.0Q178.0 16.0 186.0 36.5L198.0 67.5Q206.0 88.0 209.0 103.0L209.0 103.0Q212.0 118.0 204.9 138.8L203.1 144.2Q196.0 165.0 177.8 177.3L168.2 183.7Q150.0 196.0 128.9 202.1L126.1 202.9Q105.0 209.0 88.5 203.0L88.5 203.0Q72.0 197.0 54.0 184.3L26.0 164.7Q8.0 152.0 4.1 130.4L3.9 129.6Q0.0 108.0 5.2 86.6Z" fill="none" stroke="#8FCFC0" stroke-width="13" stroke-linejoin="round"/><path d="M56.9 112.7L61.1 102.3Q70.0 80.0 86.6 62.7L103.4 45.3Q120.0 28.0 143.8 25.3L166.2 22.7Q190.0 20.0 210.6 32.3L249.4 55.7Q270.0 68.0 277.9 90.7L280.1 97.3Q288.0 120.0 284.1 143.7L279.9 168.3Q276.0 192.0 264.9 213.3L263.1 216.7Q252.0 238.0 228.3 241.9L173.7 251.1Q150.0 255.0 127.6 246.4L117.4 242.6Q95.0 234.0 82.3 213.6L67.7 190.4Q55.0 170.0 51.5 152.5L51.5 152.5Q48.0 135.0 56.9 112.7Z" fill="#DE9B2C"/><path d="M169.0 97.5L169.0 97.5Q175.0 75.0 194.2 60.6L195.8 59.4Q215.0 45.0 238.2 38.7L246.8 36.3Q270.0 30.0 292.2 39.2L307.8 45.8Q330.0 55.0 344.9 73.8L357.1 89.2Q372.0 108.0 368.2 131.7L365.8 146.3Q362.0 170.0 349.0 190.2L335.0 211.8Q322.0 232.0 298.4 236.5L293.6 237.5Q270.0 242.0 247.0 235.3L245.0 234.7Q222.0 228.0 201.8 215.1L198.2 212.9Q178.0 200.0 173.0 182.5L173.0 182.5Q168.0 165.0 165.5 142.5L165.5 142.5Q163.0 120.0 169.0 97.5Z" fill="none" stroke="#F6F7F4" stroke-width="13" stroke-linejoin="round"/></svg><span class="logo-texto"><span>mgf no </span><b>plural</b></span><span class="so-leitor"> — página inicial</span></a>
+<span>Miguel Cachinho Henriques<br>Médico de Família na USF Conde da Lousã, ULS Amadora-Sintra</span>
+<a href="mailto:mgfplural@gmail.com">mgfplural@gmail.com</a>
+</div>
+<nav aria-label="Rodapé">
+<a href="../../../acerca.html">Acerca</a>
+<a href="../../../acerca.html#contribuir">Contribuir</a>
+<a href="../../../acerca.html#escalas">Escalas não incluídas</a>
+<a href="../../../acerca.html#offline">Usar offline</a>
+<a href="../../../acerca.html#privacidade">Privacidade</a>
+<a href="https://github.com/miguel-henriques5/mgfplural">Código no GitHub</a>
+</nav>
+</div>
+<div class="rodape-fim">
+<span class="rodape-aviso">As ferramentas apoiam, não substituem, o juízo clínico. O que escreves nelas não sai do teu computador; mesmo assim, não escrevas dados que identifiquem doentes, porque o computador e o browser podem ser usados por outras pessoas.</span>
+<span class="mono">licença MIT · site v1.0 · 2026-12-09</span>
+</div>
+</div></footer>
+<script src="../../../assets/js/catalogo.js"></script>
+<script src="../../../assets/js/site.js"></script>
+<script src="../../../assets/js/pwa.js"></script>
+<script src="../../../assets/js/ferramenta.js"></script>
+<script>
+(function () {
+  "use strict";
+  /* Formulários da Segurança Social.
+     Os 9 formulários médicos são cópias dos PDF oficiais em assets/formularios-ss/ (origem e SHA-256 em ORIGEM.txt).
+     Para atualizar: trocar o ficheiro, o ano e DESCARGA. */
+  var DESCARGA = "2026-12-09";
+  var SITE = "https://mgfplural.pt/";
+  var PORTAL = "https://www.seg-social.pt/ptss/pssd/menu/";
+  var FICHEIROS = "https://www.seg-social.pt/storage1/files/";
+
+  var MEDICOS = [
+    { cod: "GF 44", titulo: "Certificação médica do tempo de gravidez", sit: ["gravidez"], ano: "2012", ficheiro: "ss-gf-44-2012.pdf", kb: 92,
+      pdf: "GF-44-DGSS-KKHXv09idzLJlrMmLIohNA.pdf", pagina: "familia/gravidez/abono-pre-natal", sub: "Abono de família pré-natal",
+      para: "Abono de família pré-natal (o utente pede-o no requerimento RP 5045).",
+      quem: "Qualquer médico, com ecografia feita.",
+      preencher: ["Semana de gravidez em que está a grávida, de acordo com a ecografia.", "Número previsto de bebés.", "Identificação da grávida: nome, documento de identificação, NISS e data de nascimento."],
+      atencao: "Só pode ser emitido a partir das 13 semanas de gravidez, inclusive." },
+    { cod: "CI 17", titulo: "Declaração médica do Cuidador Informal", sit: ["dependencia"], ano: "2026", ficheiro: "ss-ci-17-2026.pdf", kb: 1183,
+      pdf: "CI-17-pHch15zj3H3lxWB92rs6Sg.pdf", pagina: "doenca/deficiencia-incapacidade/reconhecimento-estatuto-cuidador-informal", sub: "Estatuto do Cuidador Informal",
+      para: "Reconhecimento do Estatuto do Cuidador Informal (requerimento CI 1), quando a pessoa cuidada tem complemento por dependência de 1.º grau.",
+      quem: "Médico de família ou médico assistente da pessoa cuidada.",
+      preencher: ["Assinalar uma opção: transitoriamente acamada, ou a necessitar de cuidados permanentes.", "Data de início e data previsível de fim da condição.", "Dados do médico (nome, especialidade, cédula), assinatura, data e vinheta."],
+      atencao: "As duas datas (início e fim previsível) são obrigatórias, seja qual for a opção assinalada. Há versão em inglês (CI 17-EN) no portal." },
+    { cod: "SVI 7", titulo: "Informação médica: avaliação da incapacidade", sit: ["invalidez", "dependencia"], ano: "2026", ficheiro: "ss-svi-7-2026.pdf", kb: 300,
+      pdf: "SVI-7-sqZ03h7VTSdDr9BnWfqspw.pdf", pagina: "doenca/deficiencia-incapacidade/complemento-dependencia", sub: "Exames do Sistema de Verificação de Incapacidades",
+      para: "Exame do Sistema de Verificação de Incapacidades (SVI) para pensão de invalidez (RP 5072), pensão do regime especial de proteção na invalidez (RP 5090), revisão da incapacidade de pensionistas (RP 5073), complemento por dependência (RP 5027) e subsídio por assistência de terceira pessoa (RP 5036).",
+      quem: "Médico assistente. O utente leva-a preenchida no dia do exame para que foi convocado.",
+      preencher: ["Pareceres, exames e outros documentos anexados, com as datas.", "Estado de saúde e diagnósticos que causam a incapacidade, a deficiência ou a dependência.", "Se a doença está abrangida pela legislação de acidentes de trabalho ou de doenças profissionais.", "Página 2: se a pessoa pode deslocar-se ao exame (serve para pedir exame no domicílio) e se há contraindicação para transporte em ambulância, com o motivo."],
+      atencao: "" },
+    { cod: "GIT 81", titulo: "Declaração médica para assistência a filho com deficiência, doença crónica ou oncológica", sit: ["crianca"], ano: "2026", ficheiro: "ss-git-81-2026.pdf", kb: 603,
+      pdf: "GIT-81-15HXE_JkcM02ifsUbnOGXw.pdf", pagina: "doenca/deficiencia-incapacidade/subsidio-assistencia-filho-deficiencia-doenca", sub: "Subsídio para assistência a filho",
+      para: "Subsídio para assistência a filho com deficiência, doença crónica ou doença oncológica (requerimento RP 5053). Aplica-se também à adoção, ao apadrinhamento civil e às famílias de acolhimento.",
+      quem: "O médico que acompanha a criança ou o jovem.",
+      preencher: ["Assinalar: deficiência, doença crónica ou doença oncológica.", "Declarar que a criança ou o jovem precisa de cuidados e assistência permanentes do progenitor, com o período de início e fim.", "Identificação da criança (nome, data de nascimento, NISS, n.º de utente) e do progenitor (nome, NISS)."],
+      atencao: "Para prolongar o subsídio há a declaração RP 5061." },
+    { cod: "GDP 13", titulo: "Participação obrigatória / Parecer clínico de doença profissional", sit: ["profissional"], ano: "2026", ficheiro: "ss-gdp-13-2026.pdf", kb: 1614,
+      pdf: "GDP-13-9Uj51GO9-ZepTCXu-gueww.pdf", pagina: "doenca/doenca-profissional/certificacao-doenca-profissional", sub: "Certificação de doença profissional",
+      para: "Início da certificação de doença profissional pelo Departamento de Proteção contra os Riscos Profissionais (DPRP). O utente junta o requerimento GDP 12.",
+      quem: "Qualquer médico que suspeite de doença profissional. A participação é obrigatória (artigo 142.º da Lei n.º 98/2009).",
+      preencher: ["Dados do utente (NISS ou n.º de subscritor da CGA), profissão e tarefas.", "Riscos a que está sujeito ou produtos nocivos com que trabalha.", "Doença profissional presumida ou diagnóstico provisório, observações e parecer.", "Dados do médico, assinatura, data e vinheta."],
+      atencao: "Entregar no prazo de 8 dias a contar do diagnóstico ou da suspeita, com cópia dos exames que o fundamentam. O folheto oficial lista os exames obrigatórios por tipo de doença; na surdez, a empresa preenche o GDP 14. Desde 30/11/2026 o utente pode fazer todo o pedido no portal, com envio dos exames.",
+      extra: { texto: "Folheto: exames obrigatórios", url: FICHEIROS + "Folheto---Doenca-Profissional-lHOUSjWFCKG4oiWrWwYvJQ.pdf" } },
+    { cod: "RP 5034", titulo: "Bonificação por deficiência (quadro 5: certificado médico)", sit: ["crianca"], ano: "2025", ficheiro: "ss-rp-5034-2025.pdf", kb: 157,
+      pdf: "RP-5034-W9ObaCGeMDdPfhsjk3LB1Q.pdf", pagina: "familia/desenvolvimento-criancas-jovens/bonificacao-abono-familia", sub: "Acréscimo ao abono de família",
+      para: "Bonificação do abono de família para crianças com deficiência que precisam de apoio pedagógico ou terapêutico. Pedidos novos só até aos 10 anos.",
+      quem: "Equipa multidisciplinar de avaliação médico-pedagógica; se não houver, médico especialista na deficiência ou o médico assistente. O médico de família pode preencher.",
+      preencher: ["Natureza da deficiência: perda ou anomalia, congénita ou adquirida, de estrutura ou de função; psicológica, intelectual, fisiológica ou anatómica.", "Efeitos no desenvolvimento da criança.", "Situação da criança (por exemplo, se frequenta estabelecimento especializado de reabilitação)."],
+      atencao: "O certificado médico é a última página do requerimento; o resto é preenchido pelo requerente." },
+    { cod: "RP 5039", titulo: "Prova da deficiência nas prestações familiares (quadro 3: certificado médico)", sit: ["crianca"], ano: "2025", ficheiro: "ss-rp-5039-2025.pdf", kb: 127,
+      pdf: "RP-5039-X1_DqsAS-1V2PPN67ryexQ.pdf", pagina: "familia/desenvolvimento-criancas-jovens/bonificacao-abono-familia", sub: "Manter as prestações familiares",
+      para: "Provar a deficiência para continuar a receber as prestações familiares (por exemplo, a bonificação por deficiência).",
+      quem: "As mesmas regras do RP 5034: equipa multidisciplinar, especialista na deficiência ou médico assistente.",
+      preencher: ["Deficiência de que a criança ou o jovem é portador e as suas consequências.", "Dados do médico, assinatura, data e vinheta."],
+      atencao: "Tem de ser entregue até à data que a Segurança Social indica no formulário; fora do prazo, o direito à prestação pode cessar." },
+    { cod: "GF 61", titulo: "Declaração médica do subsídio de educação especial (primeiro pedido)", sit: ["crianca"], ano: "2026", ficheiro: "ss-gf-61-2026.pdf", kb: 1721,
+      pdf: "GF-61-ea-Hs0LNc2vT7N98u6drgQ.pdf", pagina: "familia/desenvolvimento-criancas-jovens/subsidio-educacao-especial", sub: "Quando não recebeu o subsídio no ano anterior",
+      para: "Subsídio de educação especial (requerimento RP 5020), quando a criança ou o jovem não recebeu o subsídio no ano anterior.",
+      quem: "Médico especialista. Em regra, não é o médico de família.",
+      preencher: ["Deficiência permanente ou não permanente (motora, orgânica, sensorial) e quadro clínico, tão próximo quanto possível do DSM-5 ou da CID-10.", "Impacto funcional em cada domínio e alterações da funcionalidade.", "Histórico: terapias e apoios anteriores e melhorias.", "Apoio prescrito (psicomotricidade, terapia da fala, psicologia ou outro), com número de sessões, periodicidade e fundamentação."],
+      atencao: "O apoio não pode ser dado pelo médico que passa a declaração nem por clínica onde tenha sociedade ou contrato. Se acontecer, o médico tem de devolver o valor pago." },
+    { cod: "GF 62", titulo: "Declaração médica da necessidade e tipo de apoio (renovação)", sit: ["crianca"], ano: "2026", ficheiro: "ss-gf-62-2026.pdf", kb: 1625,
+      pdf: "GF-62-kXbgP0fHBdPaQuzhZMrCyg.pdf", pagina: "familia/desenvolvimento-criancas-jovens/subsidio-educacao-especial", sub: "Quando já recebeu o subsídio no ano anterior",
+      para: "Subsídio de educação especial (requerimento RP 5020), quando a criança ou o jovem já recebeu o subsídio no ano anterior.",
+      quem: "Médico especialista. Em regra, não é o médico de família.",
+      preencher: ["Quadro clínico, tão próximo quanto possível do DSM-5 ou da CID-10.", "Impacto funcional em cada domínio.", "Necessidade e tipo de apoio, com número de sessões, periodicidade e fundamentação."],
+      atencao: "As mesmas proibições do GF 61: o apoio não pode ser dado pelo médico que passa a declaração nem por clínica onde tenha sociedade ou contrato." }
+  ];
+
+  var REQUERIMENTOS = [
+    { cod: "RP 5045", prest: "Abono de família pré-natal", sit: ["gravidez"], pdf: "RP-5045-Sq4smLOdtEScmb4ik6isRQ.pdf", pagina: "familia/gravidez/abono-pre-natal",
+      doc: "GF 44 (certificação do tempo de gravidez)." },
+    { cod: "RP 5049", prest: "Subsídio parental", sit: ["gravidez"], pdf: "RP-5049-wWNPpBDI792ZCsvCWXchBg.pdf", pagina: "familia/maternidade-paternidade/subsidio-parental-inicial",
+      doc: "Declaração com a data prevista do parto (se pedir antes do parto); declaração do estabelecimento de saúde do nascimento; certificação médica da incapacidade física ou psíquica do outro progenitor, se for o caso." },
+    { cod: "RP 5051", prest: "Risco clínico na gravidez, interrupção da gravidez e riscos específicos", sit: ["gravidez"], pdf: "RP-5051-KIh5wiC3ArdDPmS5yDmMTA.pdf", pagina: "familia/gravidez/subsidio-risco-clinico-gravidez",
+      doc: "Dispensado se houver CIT. Riscos específicos: declaração do médico do trabalho ou de um serviço do SNS." },
+    { cod: "RP 5092", prest: "Internamento hospitalar do recém-nascido", sit: ["gravidez"], pdf: "RP-5092-zUwM_HchDgMyQuIMVcyDfg.pdf", pagina: "familia/maternidade-paternidade/subsidio-parental-inicial",
+      doc: "Declaração hospitalar com o período de internamento." },
+    { cod: "GIT 89", prest: "Deslocação da grávida para fora da ilha de residência (parto ou acompanhamento)", sit: ["gravidez"], pdf: "GIT-89-aBJdiNq3-MEIh8r0ze4TRQ.pdf", pagina: "familia/gravidez/subsidio-necessidade-deslocacao",
+      doc: "Declaração com a identificação da grávida, o objetivo da deslocação e o período." },
+    { cod: "RP 5052", prest: "Assistência a filho (doença ou acidente)", sit: ["crianca"], pdf: "RP-5052-5WmElOA0vO8tQSBq6maHSg.pdf", pagina: "doenca/cuidados-doenca/subsidio-assistencia-filho",
+      doc: "Dispensado se houver CIT. Sem CIT: declaração da necessidade de assistência inadiável e imprescindível; filho maior com deficiência: declaração da deficiência." },
+    { cod: "RP 5054", prest: "Assistência a neto", sit: ["crianca"], pdf: "RP-5054-PvTkkvhS_jB11FOWkTyOyg.pdf", pagina: "doenca/cuidados-doenca/subsidio-assistencia-neto",
+      doc: "Dispensado se houver CIT. Sem CIT: declaração do período de impedimento para o trabalho, ou do parto (nascimento de neto)." },
+    { cod: "RP 5053", prest: "Assistência a filho com deficiência, doença crónica ou oncológica", sit: ["crianca"], pdf: "RP-5053-X9ZL3ySSQj-JyKv-IYbpqA.pdf", pagina: "doenca/deficiencia-incapacidade/subsidio-assistencia-filho-deficiencia-doenca",
+      doc: "GIT 81." },
+    { cod: "RP 5020", prest: "Subsídio de educação especial", sit: ["crianca"], pdf: "RP-5020-xuiRwXSmHcAKrlkomdNsJQ.pdf", pagina: "familia/desenvolvimento-criancas-jovens/subsidio-educacao-especial",
+      doc: "GF 61 (primeiro pedido) ou GF 62 (renovação)." },
+    { cod: "CI 1", prest: "Estatuto do Cuidador Informal", sit: ["dependencia"], pdf: "CI-1-m8srAdQiVJnZ1bXNjbORcQ.pdf", pagina: "doenca/deficiencia-incapacidade/reconhecimento-estatuto-cuidador-informal",
+      doc: "CI 17. Se for a pessoa cuidada a assinar o pedido: declaração de que está no pleno uso das faculdades intelectuais." },
+    { cod: "RP 5027", prest: "Complemento por dependência", sit: ["dependencia"], pdf: "RP-5027--oVXAX1_bb7V2-4Mf6ql4Q.pdf", pagina: "doenca/deficiencia-incapacidade/complemento-dependencia",
+      doc: "SVI 7, no dia do exame." },
+    { cod: "RP 5036", prest: "Subsídio por assistência de terceira pessoa", sit: ["dependencia", "crianca"], pdf: "RP-5036-dh1lwoeKgKGJszQHByzqtw.pdf", pagina: "doenca/deficiencia-incapacidade/subsidio-assistencia-terceira-pessoa",
+      doc: "SVI 7 sobre a situação de dependência." },
+    { cod: "RP 5072", prest: "Pensão de invalidez", sit: ["invalidez"], pdf: "RP-5072-w0sTZTuhSeG9TdakHYs6lw.pdf", pagina: "doenca/deficiencia-incapacidade/pensao-invalidez",
+      doc: "Relatório médico, dados clínicos e exames; atestado multiuso (60 % ou mais), se existir; SVI 7 no dia do exame." },
+    { cod: "RP 5090", prest: "Pensão do regime especial de proteção na invalidez", sit: ["invalidez"], pdf: "RP-5090-azu6gP58xqHLJ9DgguzLSA.pdf", pagina: "doenca/deficiencia-incapacidade/protecao-especial-invalidez",
+      doc: "SVI 7, no dia do exame." },
+    { cod: "RP 5073", prest: "Revisão da incapacidade (pensionista de invalidez)", sit: ["invalidez"], pdf: "RP-5073-3bUaTmf3OvphHI3EJ6NyjA.pdf", pagina: "doenca/deficiencia-incapacidade/pensao-invalidez",
+      doc: "SVI 7, no dia do exame." },
+    { cod: "PSI 1", prest: "Prestação Social para a Inclusão", sit: ["invalidez", "crianca"], pdf: "PSI-1-vvPrCoI1Unm__e70R5jjrg.pdf", pagina: "doenca/deficiencia-incapacidade/prestacao-social-inclusao",
+      doc: "Atestado médico de incapacidade multiuso (60 % ou mais) ou comprovativo de que o pediu; informação clínica, se for preciso provar que a incapacidade é congénita." },
+    { cod: "SVI 55", prest: "Reclamação de uma decisão do SVI (comissão de reavaliação ou de recurso)", sit: ["invalidez", "dependencia"], pdf: "SVI-55-V3-Qt4UVgR0qgYXoQjG3sg.pdf", pagina: "doenca/servico-verificacao-incapacidades/svi-verificacao-incapacidade-cidadao",
+      doc: "O utente pode indicar um médico seu (com o n.º de cédula) para a comissão." },
+    { cod: "RP 5075", prest: "Prestações por morte (descendente com incapacidade)", sit: ["invalidez"], pdf: "RP-5075-8ewOp1tWlTvCrPQVMMkKzQ.pdf", pagina: "familia/obito/pensao-sobrevivencia",
+      doc: "Atestado de incapacidade de 60 % ou mais, se for o caso." },
+    { cod: "GDP 12", prest: "Proteção na doença profissional", sit: ["profissional"], pdf: "GDP-12-irUIeTDQWZZmbHtATGB6UQ.pdf", pagina: "doenca/doenca-profissional/certificacao-doenca-profissional",
+      doc: "GDP 13 e cópia dos exames." },
+    { cod: "GDP 18", prest: "Subsídio por elevada incapacidade permanente (doença profissional)", sit: ["profissional"], pdf: "GDP-18-gPZDjgpUPy7_Wdh2ZVpZPw.pdf", pagina: "doenca/doenca-profissional/certificacao-doenca-profissional",
+      doc: "Parecer clínico fundamentado." }
+  ];
+
+  var SEM_PDF = [
+    { titulo: "CIT (baixa)", sit: ["gravidez", "crianca", "profissional"], texto: "Passa-se no sistema clínico e segue diretamente para a Segurança Social. Cobre doença, doença profissional, assistência a filho ou neto, risco clínico na gravidez, interrupção da gravidez e internamento. Com CIT, os requerimentos RP 5051, RP 5052 e RP 5054 deixam de ser precisos. Pode ter até 30 dias de retroatividade (Portaria n.º 11/2024)." },
+    { titulo: "Autodeclaração de doença", sit: [], texto: "O próprio pede-a no SNS 24 (portal, aplicação ou 808 24 24 24): até 3 dias seguidos, no máximo duas vezes por ano, sem subsídio. Não passa pelo médico." },
+    { titulo: "Atestado médico de incapacidade multiuso", sit: ["invalidez", "crianca"], texto: "Passado pelas juntas médicas de avaliação de incapacidade da saúde, não pela Segurança Social. É pedido na PSI, na pensão de invalidez e nas prestações por morte quando a incapacidade é de 60 % ou mais. Do médico de família espera-se o relatório clínico que acompanha o pedido de junta." }
+  ];
+
+  var raiz = document.getElementById("ferramenta");
+  var pesquisa = document.getElementById("ss-pesquisa");
+  var sitAtual = "";
+
+  /* No site, os PDF abrem a partir da pasta do site; na versão descarregada, a partir de mgfplural.pt (precisa de internet). */
+  var base = document.documentElement.getAttribute("data-raiz");
+  var pastaPdf = (base !== null ? base : SITE) + "assets/formularios-ss/";
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+  }
+  function semAcentos(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+  function dataPt(iso) { var p = iso.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+  function kb(n) { return n >= 1000 ? MGF.decimal(Math.round(n / 100) / 10) + " MB" : n + " KB"; }
+  var SETA = '<svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+  var ICONE_PDF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>';
+  var ICONE_FORA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>';
+  var FORA = ' target="_blank" rel="noopener"';
+
+  /* Aviso da data: os PDF guardados no site têm data de descarga; ao fim de 6 meses o aviso passa a âmbar. */
+  (function () {
+    var el = document.getElementById("ss-data");
+    var dias = Math.floor((Date.now() - new Date(DESCARGA + "T00:00:00").getTime()) / 86400000);
+    if (dias > 180) {
+      el.dataset.nivel = "atencao";
+      el.innerHTML = "<strong>Confirma a versão.</strong> Os PDF guardados no site foram descarregados do portal da Segurança Social a " +
+        dataPt(DESCARGA) + ", há " + Math.floor(dias / 30) + " meses. Antes de usar, abre a página oficial e confirma se há versão mais recente.";
+    } else {
+      el.innerHTML = "<strong>PDF descarregados a " + dataPt(DESCARGA) + ".</strong> São cópias exatas dos formulários do portal da Segurança Social nessa data. " +
+        "A Segurança Social atualiza-os sem aviso: se tiveres dúvidas, confirma a versão na página oficial.";
+    }
+  })();
+
+  function cartao(f, i) {
+    var id = "ss-f-" + i;
+    var dados = "<dt>Para quê</dt><dd>" + esc(f.para) + "</dd>" +
+      "<dt>Quem preenche</dt><dd>" + esc(f.quem) + "</dd>" +
+      "<dt>O que preencher</dt><dd><ul>" + f.preencher.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></dd>" +
+      (f.atencao ? "<dt>Atenção</dt><dd>" + esc(f.atencao) + "</dd>" : "");
+    var acoes = '<a class="mgf-botao mgf-botao-principal" href="' + esc(pastaPdf + f.ficheiro) + '"' + FORA + ">" + ICONE_PDF +
+        "<span>Abrir PDF (" + kb(f.kb) + ")</span></a>" +
+      '<a class="mgf-botao" href="' + esc(PORTAL + f.pagina) + '"' + FORA + ">" + ICONE_FORA + "<span>Página oficial</span></a>" +
+      (f.extra ? '<a class="mgf-botao" href="' + esc(f.extra.url) + '"' + FORA + ">" + ICONE_FORA + "<span>" + esc(f.extra.texto) + "</span></a>" : "");
+    var busca = semAcentos([f.cod, f.titulo, f.sub, f.para, f.quem, f.preencher.join(" "), f.atencao].join(" "));
+    return '<div class="mgf-dobra" data-sit="' + f.sit.join(" ") + '" data-busca="' + esc(busca) + '">' +
+      '<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="' + id + '">' +
+        '<span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">' + esc(f.cod) + " · " + esc(f.titulo) + "</span>" +
+        '<span class="mgf-dobra-sub">' + esc(f.sub) + '<span class="mgf-rotulo" data-tom="menta">versão ' + f.ano + "</span></span></span>" + SETA +
+      "</button>" +
+      '<div class="mgf-dobra-corpo" id="' + id + '" hidden>' +
+        '<dl class="ss-dados">' + dados + "</dl>" +
+        '<div class="ss-acoes">' + acoes + "</div>" +
+        '<p class="ss-origem">PDF descarregado do portal a ' + dataPt(DESCARGA) + " (versão " + f.ano + "). " +
+          '<a href="' + esc(FICHEIROS + f.pdf) + '"' + FORA + ">PDF no portal</a></p>" +
+      "</div></div>";
+  }
+
+  function linha(r) {
+    var busca = semAcentos([r.cod, r.prest, r.doc].join(" "));
+    return '<tr data-sit="' + r.sit.join(" ") + '" data-busca="' + esc(busca) + '">' +
+      "<td><strong>" + esc(r.prest) + "</strong>" +
+        "<small>" + esc(r.cod) + ' · <a href="' + esc(FICHEIROS + r.pdf) + '"' + FORA + ">PDF no portal</a>" +
+        ' · <a href="' + esc(PORTAL + r.pagina) + '"' + FORA + ">página oficial</a></small></td>" +
+      "<td>" + esc(r.doc) + "</td></tr>";
+  }
+
+  document.getElementById("ss-medicos").innerHTML = MEDICOS.map(cartao).join("");
+  document.getElementById("ss-req").innerHTML = REQUERIMENTOS.map(linha).join("");
+  document.getElementById("ss-req-origem").textContent = "Ligações para os PDF do portal da Segurança Social, verificadas a " + dataPt(DESCARGA) +
+    ". Se uma ligação deixar de abrir, usa a página oficial: a Segurança Social muda o endereço do PDF quando publica uma versão nova.";
+  document.getElementById("ss-sem").innerHTML = SEM_PDF.map(function (s) {
+    return '<p class="mgf-nota" data-sit="' + s.sit.join(" ") + '" data-busca="' + esc(semAcentos(s.titulo + " " + s.texto)) + '"><strong>' +
+      esc(s.titulo) + ".</strong> " + esc(s.texto) + "</p>";
+  }).join("");
+  MGF.dobras(raiz);
+
+  function filtrar() {
+    var termo = semAcentos(pesquisa.value.trim());
+    var total = 0;
+    function ver(el) {
+      var sits = el.dataset.sit ? el.dataset.sit.split(" ") : [];
+      var ok = (!sitAtual || sits.indexOf(sitAtual) !== -1) && (!termo || el.dataset.busca.indexOf(termo) !== -1);
+      el.hidden = !ok;
+      return ok;
+    }
+    var nm = 0, nr = 0, ns = 0;
+    raiz.querySelectorAll("#ss-medicos .mgf-dobra").forEach(function (d) { if (ver(d)) nm++; });
+    raiz.querySelectorAll("#ss-req tr").forEach(function (t) { if (ver(t)) nr++; });
+    raiz.querySelectorAll("#ss-sem .mgf-nota").forEach(function (p) { if (ver(p)) ns++; });
+    document.getElementById("ss-sec-medicos").hidden = !nm;
+    document.getElementById("ss-sec-req").hidden = !nr;
+    document.getElementById("ss-sec-sem").hidden = !ns;
+    document.getElementById("ss-n-medicos").textContent = nm + (nm === 1 ? " formulário" : " formulários");
+    document.getElementById("ss-n-req").textContent = nr + (nr === 1 ? " requerimento" : " requerimentos");
+    total = nm + nr + ns;
+    document.getElementById("ss-vazio").hidden = total > 0;
+    // Com uma pesquisa que só deixa um formulário médico, abre-o
+    var visiveis = raiz.querySelectorAll("#ss-medicos .mgf-dobra:not([hidden])");
+    if (termo && visiveis.length === 1) MGF.abrir(visiveis[0], true);
+  }
+
+  raiz.querySelectorAll("#ss-filtros button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      sitAtual = b.dataset.sit;
+      raiz.querySelectorAll("#ss-filtros button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      filtrar();
+    });
+  });
+  pesquisa.addEventListener("input", filtrar);
+  filtrar();
+})();
+</script>
+</body>
+</html>
