@@ -1,0 +1,49 @@
+Formulários da Segurança Social guardados no site (ferramenta «Formulários da Segurança Social», Canivete).
+Cópias exatas dos PDF oficiais do portal da Segurança Social (www.seg-social.pt), sem alterações.
+Descarregados a 09/12/2026. Quando sair uma versão nova, substitui o ficheiro (o ano vai no nome) e atualiza
+a data e o ano no script da ferramenta (fonte/ferramentas/recursos-medicos/canivete/formularios-seguranca-social.html).
+
+ss-gf-44-2012.pdf
+  origem: https://www.seg-social.pt/storage1/files/GF-44-DGSS-KKHXv09idzLJlrMmLIohNA.pdf
+  descarregado: 2026-12-09  ·  93826 bytes
+  SHA-256: eb0c5e4a0ba96d9724e3f4b2d72cc95c5df323944b25fc899d2b0d65ad5fa4e6
+
+ss-ci-17-2026.pdf
+  origem: https://www.seg-social.pt/storage1/files/CI-17-pHch15zj3H3lxWB92rs6Sg.pdf
+  descarregado: 2026-12-09  ·  1211784 bytes
+  SHA-256: b66ab919f9fb63a112bdf733700ba6bc7db7bb0448f8254d7e7f411b33f5557f
+
+ss-svi-7-2026.pdf
+  origem: https://www.seg-social.pt/storage1/files/SVI-7-sqZ03h7VTSdDr9BnWfqspw.pdf
+  descarregado: 2026-12-09  ·  306752 bytes
+  SHA-256: f3816fcc4b4f821ab0e8660949a3771c4b0a1bc16729a25b55b7364eced65a55
+
+ss-git-81-2026.pdf
+  origem: https://www.seg-social.pt/storage1/files/GIT-81-15HXE_JkcM02ifsUbnOGXw.pdf
+  descarregado: 2026-12-09  ·  617165 bytes
+  SHA-256: 74071dceb7a9cf91677c24d17ac1aec91154e9a11e7a2ac66178594c0ac34816
+
+ss-gdp-13-2026.pdf
+  origem: https://www.seg-social.pt/storage1/files/GDP-13-9Uj51GO9-ZepTCXu-gueww.pdf
+  descarregado: 2026-12-09  ·  1652808 bytes
+  SHA-256: 104769e581d51a1709e9ade7664bfcb7288b83615bd7aaa343d9e04005876525
+
+ss-rp-5034-2025.pdf
+  origem: https://www.seg-social.pt/storage1/files/RP-5034-W9ObaCGeMDdPfhsjk3LB1Q.pdf
+  descarregado: 2026-12-09  ·  161220 bytes
+  SHA-256: e0bd3644049c6e66639231ee6cdd728bc4bb2f814148bccb6bb4c1953739fa73
+
+ss-rp-5039-2025.pdf
+  origem: https://www.seg-social.pt/storage1/files/RP-5039-X1_DqsAS-1V2PPN67ryexQ.pdf
+  descarregado: 2026-12-09  ·  129767 bytes
+  SHA-256: 36cc59316684983cc1bdc9305eecb6cb0efe34c6d23bf4c6ff5fa679f52f54dc
+
+ss-gf-61-2026.pdf
+  origem: https://www.seg-social.pt/storage1/files/GF-61-ea-Hs0LNc2vT7N98u6drgQ.pdf
+  descarregado: 2026-12-09  ·  1762569 bytes
+  SHA-256: 52908f0c254b2461e1e19cf57071527bbca720636e289dc57c13139c1e0731f9
+
+ss-gf-62-2026.pdf
+  origem: https://www.seg-social.pt/storage1/files/GF-62-kXbgP0fHBdPaQuzhZMrCyg.pdf
+  descarregado: 2026-12-09  ·  1664304 bytes
+  SHA-256: 76ce15c5d80b90e4a836997dba3fba9433d65a4bd61fec61639a74863b04a55b
