@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="pt-PT" data-raiz="../../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Rastreios · MGF no Plural</title>
+<meta name="description" content="Os três rastreios oncológicos organizados em Portugal (colo do útero, mama e cólon e reto) segundo as normas da DGS: idades, teste, intervalo e o que fazer com cada resultado. Inclui os outros rastreios oncológicos (pulmão, cavidade oral, próstata, estômago, bexiga, pele) e os não oncológicos (aneurisma da aorta abdominal, osteoporose, retinopatia diabética, diabetes, VIH e hepatites, visão infantil), com uma ajuda que diz o que propor a cada pessoa pela idade e sexo.">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#F6F7F4">
+<link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/ferramenta.css">
+<style>
+/* Rastreios */
+.rs-rotulo { font-size: 15px; font-weight: 700; margin: 0 0 6px; }
+.rs-pessoa { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid var(--cor-linha-suave); border-radius: var(--raio); background: var(--cor-branco); }
+.rs-pessoa .mgf-campo input { max-width: 140px; }
+.rs-pessoa .mgf-opcao { padding: 6px 4px; }
+.rs-destaque { margin: 0 0 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.rs-destaque button {
+  font: inherit; color: inherit; text-align: left; cursor: pointer;
+  background: var(--cor-branco); border: 1px solid var(--cor-linha-suave); border-top: 6px solid var(--cor-verde-medio);
+  border-radius: var(--raio-p); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;
+}
+.rs-destaque button:hover { border-color: var(--cor-verde-medio); }
+.rs-destaque button:focus-visible { outline: 3px solid var(--cor-menta); outline-offset: 2px; }
+.rs-destaque .rs-d-nome { font-size: 15px; font-weight: 700; color: var(--cor-texto-3); }
+.rs-destaque .rs-d-idade { font-size: 26px; font-weight: 700; line-height: 1.15; }
+.rs-destaque .rs-d-teste { font-size: 15px; color: var(--cor-texto-2); }
+.rs-destaque .rs-d-ver { font-size: 14px; font-weight: 700; color: var(--cor-verde); margin-top: 4px; }
+.rs-dados { display: grid; grid-template-columns: minmax(120px, auto) 1fr; gap: 6px 14px; margin: 0 0 14px; font-size: 16px; line-height: 1.5; }
+.rs-dados dt { font-weight: 700; color: var(--cor-texto-2); }
+.rs-dados dd { margin: 0; }
+.rs-dados ul, .rs-lista { margin: 0; padding-left: 18px; }
+.rs-lista li { margin: 0 0 4px; }
+.rs-corpo { display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.5; }
+.rs-corpo h4 { font-size: 16px; margin: 4px 0 0; }
+.rs-corpo .mgf-nota, .rs-corpo .mgf-tabela-caixa { margin: 0; }
+.rs-tabela td { vertical-align: top; }
+.rs-tabela td:first-child { min-width: 150px; font-weight: 700; }
+.rs-tabela td:last-child { white-space: nowrap; }
+.rs-fonte { font-size: 14px; color: var(--cor-texto-3); margin: 0; }
+.rs-fonte a, .rs-corpo a { color: var(--cor-verde); font-weight: 700; }
+.rs-resultado ul { margin: 6px 0 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.rs-resultado li { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.rs-resultado button { font: inherit; font-weight: 700; color: var(--cor-verde); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+.mgf-dobra-sub .mgf-rotulo { margin-left: 6px; }
+@media (max-width: 600px) {
+  .rs-dados { grid-template-columns: 1fr; gap: 2px; }
+  .rs-dados dd { margin-bottom: 8px; }
+  .rs-tabela td:last-child { white-space: normal; }
+}
+@media print {
+  .rs-pessoa, .rs-destaque { display: none !important; }
+}
+</style>
+</head>
+<body data-ferramenta="rastreios" data-titulo="Rastreios">
+<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+<header class="topo"><div class="contentor">
+<a class="logo" href="../../../index.html"><svg viewBox="-3 -3 378 262" aria-hidden="true" focusable="false"><path d="M5.2 86.6L10.8 63.4Q16.0 42.0 30.2 25.2L33.8 20.8Q48.0 4.0 70.0 2.9L108.0 1.1Q130.0 0.0 150.9 7.0L157.1 9.0Q178.0 16.0 186.0 36.5L198.0 67.5Q206.0 88.0 209.0 103.0L209.0 103.0Q212.0 118.0 204.9 138.8L203.1 144.2Q196.0 165.0 177.8 177.3L168.2 183.7Q150.0 196.0 128.9 202.1L126.1 202.9Q105.0 209.0 88.5 203.0L88.5 203.0Q72.0 197.0 54.0 184.3L26.0 164.7Q8.0 152.0 4.1 130.4L3.9 129.6Q0.0 108.0 5.2 86.6Z" fill="none" stroke="#0F6E64" stroke-width="13" stroke-linejoin="round"/><path d="M56.9 112.7L61.1 102.3Q70.0 80.0 86.6 62.7L103.4 45.3Q120.0 28.0 143.8 25.3L166.2 22.7Q190.0 20.0 210.6 32.3L249.4 55.7Q270.0 68.0 277.9 90.7L280.1 97.3Q288.0 120.0 284.1 143.7L279.9 168.3Q276.0 192.0 264.9 213.3L263.1 216.7Q252.0 238.0 228.3 241.9L173.7 251.1Q150.0 255.0 127.6 246.4L117.4 242.6Q95.0 234.0 82.3 213.6L67.7 190.4Q55.0 170.0 51.5 152.5L51.5 152.5Q48.0 135.0 56.9 112.7Z" fill="#DE9B2C"/><path d="M169.0 97.5L169.0 97.5Q175.0 75.0 194.2 60.6L195.8 59.4Q215.0 45.0 238.2 38.7L246.8 36.3Q270.0 30.0 292.2 39.2L307.8 45.8Q330.0 55.0 344.9 73.8L357.1 89.2Q372.0 108.0 368.2 131.7L365.8 146.3Q362.0 170.0 349.0 190.2L335.0 211.8Q322.0 232.0 298.4 236.5L293.6 237.5Q270.0 242.0 247.0 235.3L245.0 234.7Q222.0 228.0 201.8 215.1L198.2 212.9Q178.0 200.0 173.0 182.5L173.0 182.5Q168.0 165.0 165.5 142.5L165.5 142.5Q163.0 120.0 169.0 97.5Z" fill="none" stroke="#13201E" stroke-width="13" stroke-linejoin="round"/></svg><span class="logo-texto"><span>mgf no </span><b>plural</b></span><span class="so-leitor"> — página inicial</span></a>
+<nav class="nav-principal" aria-label="Principal">
+<details class="menu-ferramentas ativo"><summary>Ferramentas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="menu-painel"><div class="menu-painel-interior"><div><a class="menu-area-titulo" href="../../../ferramentas/recursos-medicos/index.html"><img src="../../../assets/img/icones/medico.svg" alt="">Recursos médicos →</a><div class="menu-grupos"><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/escalas-e-calculadoras/index.html"><img src="../../../assets/img/icones/escala.svg" alt="">Escalas e calculadoras</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/escalas-e-calculadoras/planificacao-vigilancia-gravidez.html">Planificação da vigilância da gravidez</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/escalas-e-calculadoras/escalas-cardiovasculares.html">Escalas cardiovasculares</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/escalas-e-calculadoras/escalas-doencas-respiratorias.html">Escalas de doenças respiratórias</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/escalas-e-calculadoras/escalas-saude-mental.html">Escalas de saúde mental</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/escalas-e-calculadoras/escalas-urologia-nefrologia.html">Escalas de urologia e nefrologia</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/escalas-e-calculadoras/goodwin-modificada.html">Tabela de Goodwin modificada</a></div><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/ferramentas-de-prescricao/index.html"><img src="../../../assets/img/icones/comprimidos.svg" alt="">Ferramentas de prescrição</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/ferramentas-de-prescricao/guia-antibioterapia.html">Guia de antibioterapia</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/ferramentas-de-prescricao/apoio-a-prescricao.html">Apoio à prescrição</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/ferramentas-de-prescricao/doses-pediatricas.html">Doses pediátricas</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/ferramentas-de-prescricao/farmacos-na-gravidez.html">Fármacos na gravidez</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/ferramentas-de-prescricao/guia-terapeutico.html">Guia terapêutico</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/ferramentas-de-prescricao/proteina-nos-alimentos.html">Proteína nos alimentos</a></div><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/interpretar-exames/index.html"><img src="../../../assets/img/icones/analises.svg" alt="">Interpretar exames</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/interpretar-analises.html">Análises clínicas</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/ecg-e-holter.html">ECG e Holter</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/espirometria.html">Espirometria</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/audiograma-e-timpanograma.html">Audiograma e timpanograma</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/ecocardiograma.html">Ecocardiograma</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/ecografia-renal-vesical-urofluxometria.html">Ecografia renal e vesical e urofluxometria</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/tc-cerebral-e-coluna.html">TC cerebral e da coluna</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/interpretar-exames/calculadora-ampa.html">Calculadora AMPA</a></div><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/programas-e-valencias/index.html"><img src="../../../assets/img/icones/programas.svg" alt="">Programas e valências</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/programas-e-valencias/saude-infantil.html" target="_blank" rel="noopener">Saúde infantil e juvenil ↗</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/programas-e-valencias/vigilancia-gravidez.html" target="_blank" rel="noopener">Vigilância da gravidez ↗</a></div><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/cabulas/index.html"><img src="../../../assets/img/icones/folheto.svg" alt="">Cábulas</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/cabulas/menopausa.html">Menopausa</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/cabulas/osteoporose.html">Osteoporose</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/cabulas/exame-musculoesqueletico.html" target="_blank" rel="noopener">Exame musculoesquelético ↗</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/cabulas/rastreios.html">Rastreios</a></div><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/canivete/index.html"><img src="../../../assets/img/icones/checklist.svg" alt="">Canivete</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/canivete/pesquisa-icpc2.html">Pesquisa de códigos ICPC-2</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/canivete/consulta-resultados-exames.html">Consulta rápida de resultados</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/canivete/formulario-referenciacao.html">Formulário de referenciação</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/canivete/construir-horario.html">Construir horário</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/canivete/combinar-listas.html">Combinar listas de Excel</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/canivete/agregados-um-medico.html">Agregados com mais de um médico</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/canivete/formularios-seguranca-social.html">Formulários da Segurança Social</a></div><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/registo-e-vigilancia/index.html"><img src="../../../assets/img/icones/nota-soap.svg" alt="">Registo e vigilância</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/registo-e-vigilancia/nota-soap.html" target="_blank" rel="noopener">Nota SOAP ↗</a><a class="menu-ligacao" href="../../../ferramentas/recursos-medicos/registo-e-vigilancia/vigilancia-mgf.html" target="_blank" rel="noopener">Vigilância MGF ↗</a></div><div><a class="menu-grupo-titulo" href="../../../ferramentas/recursos-medicos/recursos-externos/index.html"><img src="../../../assets/img/icones/sites.svg" alt="">Recursos externos</a><a class="menu-ligacao" href="https://www.pocusmgf.com/" target="_blank" rel="noopener noreferrer">POCUS MGF ↗</a></div></div></div><div class="menu-lateral"><span class="etiqueta-mono">Outras áreas</span><a class="menu-outra-area" href="../../../ferramentas/recursos-de-enfermagem/index.html"><img src="../../../assets/img/icones/enfermagem.svg" alt=""><span>Recursos de enfermagem</span></a><a class="menu-outra-area" href="../../../ferramentas/documentacao/index.html"><img src="../../../assets/img/icones/pasta.svg" alt=""><span>Documentação</span></a><a class="menu-outra-area" href="../../../ferramentas/mapa-de-recursos/index.html"><img src="../../../assets/img/icones/mapa.svg" alt=""><span>Mapa de recursos</span></a><a class="menu-outra-area" href="../../../ferramentas/plataforma-de-indicadores/index.html"><img src="../../../assets/img/icones/indicadores.svg" alt=""><span>Plataforma de indicadores</span></a></div></div></div></details>
+<a href="../../../acerca.html#contribuir">Contribuir</a>
+<a href="../../../acerca.html">Acerca</a>
+<a class="botao-escuro" href="../../../acerca.html#offline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><polyline points="7 10 12 15 17 10"/><path d="M4 19h16"/></svg>Usar offline</a>
+</nav>
+</div></header>
+<div class="contentor ferramenta-pagina pagina-tom-menta">
+<nav class="migalhas-ferramenta" aria-label="Estás aqui">
+<ol class="migalhas">
+<li><a href="../../../index.html">Início</a></li>
+<li><a href="../index.html">Recursos médicos</a></li>
+<li><details class="grupo-menu"><summary>Cábulas <span>· 4</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+<div class="grupo-menu-painel"><a class="grupo-menu-titulo" href="index.html"><img src="../../../assets/img/icones/folheto.svg" alt="">Cábulas</a>
+<ul><li><a href="menopausa.html">Menopausa</a></li><li><a href="osteoporose.html">Osteoporose</a></li><li><a href="exame-musculoesqueletico.html">Exame musculoesquelético</a></li><li><a href="rastreios.html" aria-current="page">Rastreios</a></li></ul></div></details></li>
+</ol>
+</nav>
+<header class="ficha" id="conteudo">
+<img class="ficha-ilustracao" src="../../../assets/img/icones/checklist.svg" alt="">
+<div class="ficha-titulo">
+<h1>Rastreios</h1>
+<p class="ficha-meta">Quem rastrear, com que teste e o que fazer com o resultado · <strong>Miguel Henriques</strong> · v1.0 · 9 dez 2026</p>
+</div>
+<div class="ficha-acoes">
+<a class="botao" href="../../../descarregar/rastreios.html" download="rastreios.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><polyline points="7 10 12 15 17 10"/><path d="M4 19h16"/></svg>Descarregar</a>
+<a class="botao" href="mailto:mgfplural@gmail.com?subject=Feedback%3A%20Rastreios%20%28v1.0%29&body=Ferramenta%3A%20Rastreios%20%28v1.0%29%0A%0AO%20que%20encontrei%20ou%20sugiro%3A%0A%0A%0APor%20favor%2C%20n%C3%A3o%20incluas%20dados%20que%20identifiquem%20doentes."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Feedback</a>
+</div>
+</header>
+<div class="area-ferramenta corpo-bancada">
+<main class="mgf-ferramenta" id="ferramenta">
+  <div class="mgf-bancada mgf-bancada-guia">
+  <div class="mgf-comandos">
+    <p class="mgf-guia-intro">Os três rastreios oncológicos organizados estão em destaque. Carrega num rastreio para ver quem entra, o teste, o intervalo e o que fazer com cada resultado.</p>
+
+    <div class="rs-pessoa" id="rs-pessoa">
+      <p class="rs-rotulo">O que propor a esta pessoa?</p>
+      <div class="mgf-filtros" id="rs-sexo" role="group" aria-label="Sexo à nascença">
+        <button type="button" data-sexo="f" aria-pressed="false">Mulher</button>
+        <button type="button" data-sexo="m" aria-pressed="false">Homem</button>
+      </div>
+      <label class="mgf-campo" for="rs-idade">Idade (anos)
+        <input type="number" id="rs-idade" min="0" max="110" step="1" inputmode="numeric" autocomplete="off">
+      </label>
+      <label class="mgf-opcao"><input type="checkbox" id="rs-fuma"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Fuma ou já fumou</span></label>
+      <label class="mgf-opcao"><input type="checkbox" id="rs-diabetes"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Tem diabetes</span></label>
+    </div>
+
+    <div class="mgf-guia-controlos">
+      <label class="mgf-pesquisa" for="rs-pesquisa"><span class="mgf-so-leitor">Pesquisar rastreios</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.6-4.6"/></svg>
+        <input type="search" id="rs-pesquisa" placeholder="Pesquisar (ex.: BI-RADS, FIT, Lung-RADS, FRAX)" autocomplete="off">
+      </label>
+      <div>
+        <p class="rs-rotulo" id="rs-rotulo-tipo">Mostrar</p>
+        <div class="mgf-filtros" id="rs-filtros" role="group" aria-labelledby="rs-rotulo-tipo">
+          <button type="button" data-tipo="" aria-pressed="true">Todos</button>
+          <button type="button" data-tipo="organizado" aria-pressed="false">Oncológicos organizados</button>
+          <button type="button" data-tipo="oncologico" aria-pressed="false">Outros oncológicos</button>
+          <button type="button" data-tipo="nao-oncologico" aria-pressed="false">Não oncológicos</button>
+        </div>
+      </div>
+    </div>
+  <p class="aviso-clinico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Apoia, não substitui, o juízo clínico.</p>
+</div>
+
+  <div class="mgf-resposta">
+    <div class="mgf-nota rs-resultado" id="rs-resultado" data-nivel="info" hidden></div>
+
+    <!-- ============ ONCOLÓGICOS ORGANIZADOS ============ -->
+    <section class="mgf-seccao" id="rs-sec-organizado" data-sec="organizado">
+      <div class="mgf-seccao-titulo"><h3>Rastreios oncológicos organizados</h3><span>convite pelo SNS</span></div>
+
+      <div class="rs-destaque" id="rs-destaque">
+        <button type="button" data-abre="rs-colo">
+          <span class="rs-d-nome">Colo do útero</span>
+          <span class="rs-d-idade">30–69 anos</span>
+          <span class="rs-d-teste">Teste de HPV de alto risco, de 5 em 5 anos</span>
+          <span class="rs-d-ver">Ver resultados e orientação</span>
+        </button>
+        <button type="button" data-abre="rs-mama">
+          <span class="rs-d-nome">Mama</span>
+          <span class="rs-d-idade">45–74 anos</span>
+          <span class="rs-d-teste">Mamografia (tomossíntese), de 2 em 2 anos</span>
+          <span class="rs-d-ver">Ver resultados e orientação</span>
+        </button>
+        <button type="button" data-abre="rs-colon">
+          <span class="rs-d-nome">Cólon e reto</span>
+          <span class="rs-d-idade">50–74 anos</span>
+          <span class="rs-d-teste">Sangue oculto nas fezes (FIT), de 2 em 2 anos</span>
+          <span class="rs-d-ver">Ver resultados e orientação</span>
+        </button>
+      </div>
+
+      <div class="mgf-grelha">
+
+        <!-- Colo do útero -->
+        <div class="mgf-dobra" id="rs-colo" data-tipo="organizado">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="rs-colo-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Cancro do colo do útero</span>
+            <span class="mgf-dobra-sub">30–69 anos · HPV de 5 em 5 anos<span class="mgf-rotulo" data-tom="menta">Norma 009/2024</span></span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo rs-corpo" id="rs-colo-c" hidden>
+            <dl class="rs-dados">
+              <dt>Quem entra</dt><dd>Pessoas com colo do útero, dos 30 aos 69 anos, que já iniciaram relações sexuais.</dd>
+              <dt>Teste</dt><dd>Pesquisa de HPV de alto risco, com genotipagem do 16 e do 18, em colheita cervicovaginal. Repete de 5 em 5 anos.</dd>
+              <dt>Quem colhe</dt><dd>De preferência um profissional de saúde. A autocolheita fica para quem a prefira expressamente ou para quem não respondeu a dois convites.</dd>
+              <dt>Não entram</dt><dd><ul><li>Cancro do colo do útero já diagnosticado.</li><li>Sem colo do útero (histerectomia total).</li><li>Resultado positivo anterior ainda em seguimento (diagnóstico ou tratamento).</li></ul></dd>
+            </dl>
+            <h4>O que fazer com o resultado</h4>
+            <div class="mgf-tabela-caixa">
+              <table class="mgf-tabela rs-tabela">
+                <caption class="mgf-so-leitor">Resultado do rastreio do colo do útero e orientação</caption>
+                <thead><tr><th scope="col">Resultado</th><th scope="col">O que fazer</th><th scope="col">Prazo</th></tr></thead>
+                <tbody>
+                  <tr><td>HPV negativo</td><td>Volta ao rastreio daqui a 5 anos.</td><td>5 anos</td></tr>
+                  <tr><td>HPV 16 e/ou 18 positivo</td><td>Consulta de colposcopia (unidade de patologia cervical), sem triagem.</td><td>até 30 dias</td></tr>
+                  <tr><td>Outro HPV de alto risco positivo (não 16/18)</td><td>Triagem com dupla marcação p16/Ki-67 na mesma amostra.<br>Negativa: repete o teste de HPV ao fim de 1 ano.<br>Positiva: consulta de colposcopia.</td><td>1 ano<br>até 30 dias</td></tr>
+                  <tr><td>Inconclusivo ou amostra inadequada</td><td>Repete a colheita, feita por profissional de saúde.</td><td>logo que possível</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mgf-nota" data-nivel="atencao"><strong>Alto risco (Norma 010/2024).</strong> Pessoas com VIH, transplante de órgão sólido ou de células hematopoiéticas, ou doença autoimune sob imunossupressão começam aos 25 anos (até aos 69), com regras próprias de periodicidade e seguimento. Confirma na norma o esquema a seguir.</p>
+            <p class="mgf-nota"><strong>Sintomas não são rastreio.</strong> Hemorragia pós-coital ou fora do ciclo, ou alterações do colo ao exame, pedem avaliação clínica e referenciação, sem esperar pelo convite.</p>
+            <p class="rs-fonte">DGS, Normas 009/2024 e 010/2024.</p>
+          </div>
+        </div>
+
+        <!-- Mama -->
+        <div class="mgf-dobra" id="rs-mama" data-tipo="organizado">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="rs-mama-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Cancro da mama</span>
+            <span class="mgf-dobra-sub">45–74 anos · mamografia de 2 em 2 anos<span class="mgf-rotulo" data-tom="menta">Norma 012/2024</span></span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo rs-corpo" id="rs-mama-c" hidden>
+            <dl class="rs-dados">
+              <dt>Quem entra</dt><dd>Pessoas do sexo feminino à nascença que, no ano do convite, completam entre 45 e 74 anos (inclusive).</dd>
+              <dt>Teste</dt><dd>Mamografia com tomossíntese (mamografia 3D) como exame de referência, com dupla leitura. Repete de 2 em 2 anos.</dd>
+              <dt>Onde</dt><dd>Unidades fixas ou móveis do programa; em grande parte do país, as carrinhas da Liga Portuguesa Contra o Cancro. A mulher é convocada, não precisa de pedir.</dd>
+              <dt>Não entram (definitivo)</dt><dd><ul><li>Cancro da mama prévio.</li><li>Mastectomia bilateral.</li><li>Síndrome hereditária de cancro da mama (por exemplo, BRCA1 ou BRCA2): seguem vigilância própria de alto risco.</li></ul></dd>
+              <dt>Adiar (temporário)</dt><dd>Gravidez e amamentação.</dd>
+            </dl>
+            <h4>O que fazer com o resultado</h4>
+            <div class="mgf-tabela-caixa">
+              <table class="mgf-tabela rs-tabela">
+                <caption class="mgf-so-leitor">Resultado do rastreio da mama e orientação</caption>
+                <thead><tr><th scope="col">Resultado (BI-RADS)</th><th scope="col">O que fazer</th><th scope="col">Prazo</th></tr></thead>
+                <tbody>
+                  <tr><td>BI-RADS 1 ou 2</td><td>Normal ou benigno: novo convite daqui a 2 anos.</td><td>2 anos</td></tr>
+                  <tr><td>BI-RADS 0 ou 3, ou leituras discordantes</td><td>Consulta de aferição na unidade de rastreio (exames complementares).</td><td>até 45 dias</td></tr>
+                  <tr><td>BI-RADS 4 ou 5</td><td>Unidade de diagnóstico e tratamento de patologia mamária, prioridade 1.</td><td>até 30 dias</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mgf-nota"><strong>Sintomas não são rastreio.</strong> Nódulo, retração, escorrência ou alterações da pele da mama pedem mamografia e ecografia de diagnóstico (ou referenciação), mesmo com rastreio recente normal.</p>
+            <p class="rs-fonte">DGS, Norma 012/2024.</p>
+          </div>
+        </div>
+
+        <!-- Cólon e reto -->
+        <div class="mgf-dobra" id="rs-colon" data-tipo="organizado">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="rs-colon-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Cancro do cólon e reto</span>
+            <span class="mgf-dobra-sub">50–74 anos · FIT de 2 em 2 anos<span class="mgf-rotulo" data-tom="menta">Norma 011/2025</span></span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo rs-corpo" id="rs-colon-c" hidden>
+            <dl class="rs-dados">
+              <dt>Quem entra</dt><dd>Pessoas assintomáticas dos 50 aos 74 anos, de ambos os sexos.</dd>
+              <dt>Teste</dt><dd>Pesquisa de sangue oculto nas fezes por método imunoquímico quantitativo (FIT), numa amostra, sem dieta. Positivo a partir de 100 ng de hemoglobina/mL. Repete de 2 em 2 anos.</dd>
+              <dt>Não entram</dt><dd><ul><li>Cancro colorretal ou adenomas em vigilância.</li><li>Doença inflamatória intestinal.</li><li>Polipose adenomatosa familiar, síndrome de Lynch ou polipose associada ao MUTYH.</li><li>Colonoscopia completa nos últimos 5 anos.</li><li>Sintomas (retorragias, alteração do trânsito, anemia ferropénica): estes vão a colonoscopia de diagnóstico.</li></ul></dd>
+            </dl>
+            <h4>O que fazer com o resultado</h4>
+            <div class="mgf-tabela-caixa">
+              <table class="mgf-tabela rs-tabela">
+                <caption class="mgf-so-leitor">Resultado do rastreio do cólon e reto e orientação</caption>
+                <thead><tr><th scope="col">Resultado</th><th scope="col">O que fazer</th><th scope="col">Prazo</th></tr></thead>
+                <tbody>
+                  <tr><td>FIT negativo</td><td>Novo teste daqui a 2 anos.</td><td>2 anos</td></tr>
+                  <tr><td>FIT positivo</td><td>Consulta na unidade de referência do rastreio e colonoscopia total.</td><td>consulta até 30 dias; colonoscopia até 15 dias</td></tr>
+                  <tr><td>FIT inconclusivo</td><td>Novo kit. Com dois inconclusivos seguidos, a equipa de família decide a orientação.</td><td>logo que possível</td></tr>
+                  <tr><td>Colonoscopia inadequada (preparação ou incompleta)</td><td>Repetir a colonoscopia.</td><td>até 90 dias</td></tr>
+                  <tr><td>Colonoscopia com neoplasia</td><td>Referenciação para oncologia (nível 3).</td><td>até 7 dias</td></tr>
+                  <tr><td>Colonoscopia sem neoplasia</td><td>Conforme os achados: volta ao FIT ao fim de 5 anos, ou vigilância por colonoscopia aos 3 anos (lesões de maior risco).</td><td>3 ou 5 anos</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mgf-nota" data-nivel="atencao"><strong>Risco acrescido (Norma 012/2025).</strong> Um familiar de 1.º grau com cancro colorretal diagnosticado antes dos 50 anos, ou dois ou mais familiares de 1.º grau com cancro colorretal: colonoscopia de 5 em 5 anos, dos 40 aos 74 anos. Síndromes hereditárias seguem consulta de risco familiar.</p>
+            <p class="rs-fonte">DGS, Normas 011/2025 e 012/2025.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ OUTROS ONCOLÓGICOS ============ -->
+    <section class="mgf-seccao" id="rs-sec-oncologico" data-sec="oncologico">
+      <div class="mgf-seccao-titulo"><h3>Outros rastreios oncológicos</h3><span>sem programa nacional</span></div>
+      <div class="mgf-grelha">
+
+        <div class="mgf-dobra" id="rs-pulmao" data-tipo="oncologico">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="rs-pulmao-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Cancro do pulmão</span>
+            <span class="mgf-dobra-sub">55–74 anos, fumadores · TC de baixa dose<span class="mgf-rotulo" data-tom="menta">projetos-piloto</span></span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo rs-corpo" id="rs-pulmao-c" hidden>
+            <dl class="rs-dados">
+              <dt>Situação</dt><dd>Projetos-piloto da DGS (Orientação 003/2025) em algumas ULS: Santa Maria, Gaia/Espinho, Santo António e Cascais. Fora destas, não há rastreio organizado.</dd>
+              <dt>Quem entra</dt><dd>55 a 74 anos, com carga tabágica de 20 ou mais unidades maço-ano, que fumam ou deixaram de fumar há menos de 10 anos.</dd>
+              <dt>Teste</dt><dd>TC torácica de baixa dose, classificada pelo Lung-RADS, integrada com consulta de cessação tabágica.</dd>
+            </dl>
+            <div class="mgf-tabela-caixa">
+              <table class="mgf-tabela rs-tabela">
+                <caption class="mgf-so-leitor">Resultado Lung-RADS e orientação</caption>
+                <thead><tr><th scope="col">Lung-RADS</th><th scope="col">O que fazer</th><th scope="col">Prazo</th></tr></thead>
+                <tbody>
+                  <tr><td>1 ou 2</td><td>Nova TC de baixa dose.</td><td>1 ano</td></tr>
+                  <tr><td>0</td><td>Exame incompleto: repetir ou completar.</td><td>conforme o programa</td></tr>
+                  <tr><td>3, 4A, 4B ou 4X</td><td>Unidade de diagnóstico rápido de cancro do pulmão.</td><td>até 30 dias</td></tr>
+                  <tr><td>Modificador S</td><td>Achado relevante fora do pulmão (por exemplo, enfisema, calcificação coronária): alerta ao médico de família.</td><td>consulta</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mgf-nota">Fora dos pilotos, não peças TC de rastreio a pessoas assintomáticas. Aproveita cada consulta para a cessação tabágica.</p>
+          </div>
+        </div>
+
+        <div class="mgf-dobra" id="rs-oral" data-tipo="oncologico">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="rs-oral-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Cancro da cavidade oral (língua, lábio, boca)</span>
+            <span class="mgf-dobra-sub">Intervenção precoce · cheque-diagnóstico<span class="mgf-rotulo" data-tom="menta">PIPCO</span></span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo rs-corpo" id="rs-oral-c" hidden>
+            <p>Não há rastreio populacional. Há o Projeto de Intervenção Precoce no Cancro Oral (PIPCO), integrado no Programa Nacional de Promoção da Saúde Oral.</p>
+            <ul class="rs-lista">
+              <li>Observa a boca (língua, pavimento, gengivas, mucosa jugal, lábios) sobretudo em quem fuma ou bebe álcool em excesso.</li>
+              <li>Perante lesão suspeita (úlcera, mancha branca ou vermelha, nódulo) que não cura em cerca de 2 a 3 semanas, emite pelo SISO um cheque-diagnóstico para médico dentista ou estomatologista aderente.</li>
+              <li>Se for preciso, segue-se o cheque-biópsia. Os valores pagos ao prestador estão na Portaria n.º 123/2026 (20 € o diagnóstico e 50 € a biópsia).</li>
+              <li>Lesão muito sugestiva de malignidade: referenciação hospitalar direta (estomatologia ou cirurgia maxilofacial).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mgf-dobra" id="rs-prostata" data-tipo="oncologico">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="rs-prostata-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Cancro da próstata</span>
+            <span class="mgf-dobra-sub">Sem rastreio organizado · decisão partilhada</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo rs-corpo" id="rs-prostata-c" hidden>
+            <ul class="rs-lista">
+              <li>Não há rastreio populacional com PSA em Portugal. O PSA em homens assintomáticos não deve ser pedido por rotina.</li>
+              <li>Se um homem de 50 a 69 anos (45 se tiver pai ou irmão com cancro da próstata, ou ascendência africana) pedir o PSA, decide com ele: explica o benefício modesto na mortalidade e o risco de sobrediagnóstico, biópsias e tratamentos com incontinência ou disfunção erétil.</li>
+              <li>A recomendação europeia de 2022 propõe estudar programas organizados com PSA seguido de ressonância magnética até aos 70 anos. Portugal prepara um projeto-piloto nesse modelo.</li>
+              <li>Acima dos 70 anos, ou com esperança de vida inferior a 10 a 15 anos, não rastreies.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mgf-dobra" id="rs-estomago" data-tipo="oncologico">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="rs-estomago-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Cancro do estômago</span>
+            <span class="mgf-dobra-sub">Sem programa nacional · pilotos com H. pylori</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo rs-corpo" id="rs-estomago-c" hidden>
+            <ul class="rs-lista">
+              <li>Não há rastreio organizado. A recomendação europeia de 2022 sugere estudar a estratégia de pesquisar e tratar o Helicobacter pylori em regiões de incidência elevada; há um projeto-piloto nos Açores (ilha Terceira).</li>
+              <li>Na prática: pesquisa e trata o H. pylori em quem tem dispepsia, úlcera, ou familiar de 1.º grau com cancro gástrico.</li>
+              <li>Sinais de alarme (perda de peso, disfagia, vómitos persistentes, anemia, massa) pedem endoscopia digestiva alta.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mgf-dobra" id="rs-bexiga" data-tipo="oncologico">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="rs-bexiga-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Cancro da bexiga</span>
+            <span class="mgf-dobra-sub">Não recomendado</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo rs-corpo" id="rs-bexiga-c" hidden>
+            <ul class="rs-lista">
+              <li>Não há rastreio recomendado (nem tira-teste, nem citologia urinária, nem ecografia) em pessoas assintomáticas, mesmo fumadoras: nenhum teste mostrou benefício.</li>
+              <li>Hematúria visível sem causa evidente, sobretudo acima dos 45 anos ou em fumadores, pede investigação (ecografia renovesical, citologia) e referenciação a urologia.</li>
+              <li>Hematúria microscópica confirmada em mais do que uma análise: avalia o risco (idade, tabaco, exposição profissional a aminas aromáticas) e investiga.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mgf-dobra" id="rs-outros-onc" data-tipo="oncologico">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="rs-outros-onc-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Pele, ovário, tiroide, pâncreas, testículo</span>
+            <span class="mgf-dobra-sub">Sem rastreio em pessoas assintomáticas</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo rs-corpo" id="rs-outros-onc-c" hidden>
+            <ul class="rs-lista">
+              <li><strong>Pele:</strong> sem rastreio populacional. Observa a pele de quem tem muitos nevos, nevos atípicos, pele clara com queimaduras solares, imunossupressão ou familiar com melanoma; ensina a regra ABCDE.</li>
+              <li><strong>Ovário:</strong> CA-125 e ecografia transvaginal não reduzem a mortalidade e causam cirurgias desnecessárias. Mutações BRCA ou síndrome de Lynch: consulta de risco familiar.</li>
+              <li><strong>Tiroide:</strong> não pedir ecografia a pessoas sem queixas nem nódulos palpáveis (sobrediagnóstico). Exceção: radiação na infância ou síndromes hereditárias.</li>
+              <li><strong>Pâncreas e testículo:</strong> sem rastreio fora de contextos hereditários específicos.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ NÃO ONCOLÓGICOS ============ -->
+    <section class="mgf-seccao" id="rs-sec-nao-oncologico" data-sec="nao-oncologico">
+      <div class="mgf-seccao-titulo"><h3>Rastreios não oncológicos</h3></div>
+      <div class="mgf-grelha">
+
+        <div class="mgf-dobra" id="rs-aaa" data-tipo="nao-oncologico">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="rs-aaa-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Aneurisma da aorta abdominal</span>
+            <span class="mgf-dobra-sub">Homens 65–75 que já fumaram · ecografia única</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo rs-corpo" id="rs-aaa-c" hidden>
+            <dl class="rs-dados">
+              <dt>Situação</dt><dd>Não há programa nacional. As recomendações internacionais (USPSTF; programa do NHS em Inglaterra, que convida todos os homens aos 65 anos) apoiam o rastreio oportunístico.</dd>
+              <dt>Quem</dt><dd>Homens de 65 a 75 anos que já fumaram. Considera também homens dessa idade com familiar de 1.º grau com aneurisma. Nas mulheres, só com tabaco e história familiar, caso a caso.</dd>
+              <dt>Teste</dt><dd>Ecografia abdominal da aorta, uma única vez. Aorta abaixo de 30 mm: alta, sem mais exames.</dd>
+            </dl>
+            <div class="mgf-tabela-caixa">
+              <table class="mgf-tabela rs-tabela">
+                <caption class="mgf-so-leitor">Diâmetro da aorta abdominal e orientação</caption>
+                <thead><tr><th scope="col">Diâmetro</th><th scope="col">O que fazer (modelo do NHS)</th><th scope="col">Vigilância</th></tr></thead>
+                <tbody>
+                  <tr><td>Menos de 30 mm</td><td>Normal. Não repete.</td><td>—</td></tr>
+                  <tr><td>30 a 44 mm</td><td>Aneurisma pequeno: ecografia de vigilância, controlo da PA, estatina, deixar de fumar.</td><td>anual</td></tr>
+                  <tr><td>45 a 54 mm</td><td>Aneurisma médio: vigilância mais apertada; referenciação a cirurgia vascular.</td><td>3 em 3 meses</td></tr>
+                  <tr><td>55 mm ou mais (ou crescimento &gt;10 mm/ano, ou sintomas)</td><td>Referenciação urgente a cirurgia vascular.</td><td>até 2 semanas</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mgf-nota" data-nivel="alerta"><strong>Dor abdominal ou lombar súbita com aneurisma conhecido, ou massa pulsátil dolorosa:</strong> suspeita de rotura, envia ao serviço de urgência.</p>
+          </div>
+        </div>
+
+        <div class="mgf-dobra" id="rs-osteoporose" data-tipo="nao-oncologico">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="rs-osteoporose-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Osteoporose</span>
+            <span class="mgf-dobra-sub">A partir dos 50 anos · FRAX Port primeiro, DXA se risco intermédio</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo rs-corpo" id="rs-osteoporose-c" hidden>
+            <dl class="rs-dados">
+              <dt>Quem</dt><dd>Todas as pessoas com mais de 50 anos: calcula o risco de fratura a 10 anos com o FRAX Port, com ou sem densitometria.</dd>
+              <dt>Teste</dt><dd>FRAX Port (sem DMO). A densitometria (DXA) não é um rastreio universal: pede-a só quando o risco é intermédio.</dd>
+            </dl>
+            <div class="mgf-tabela-caixa">
+              <table class="mgf-tabela rs-tabela">
+                <caption class="mgf-so-leitor">FRAX Port sem densitometria e orientação</caption>
+                <thead><tr><th scope="col">FRAX Port sem DXA</th><th scope="col">O que fazer</th><th scope="col">Repetir</th></tr></thead>
+                <tbody>
+                  <tr><td>Major &lt;7 % e anca &lt;2 %</td><td>Risco baixo: medidas gerais (exercício, prevenção de quedas, vitamina D e cálcio na dieta). Sem DXA.</td><td>FRAX a cada 5 anos até aos 70; depois a cada 2–3 anos</td></tr>
+                  <tr><td>Major 7–11 % ou anca 2–3 %</td><td>Risco intermédio: pede DXA e recalcula o FRAX com a DMO do colo do fémur.</td><td>—</td></tr>
+                  <tr><td>Major &gt;11 % ou anca &gt;3 %</td><td>Risco elevado: tratamento farmacológico (alendronato genérico) sem precisar de DXA.</td><td>—</td></tr>
+                  <tr><td>Fratura da anca ou vertebral de fragilidade, ou 2 ou mais fraturas de fragilidade</td><td>Trata sem FRAX nem DXA (acima dos 50 anos).</td><td>—</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mgf-nota">Com DXA, trata se o FRAX com DMO der major ≥9 % ou anca ≥2,5 %. Abaixo disso, repete DXA e FRAX ao fim de 2 anos. Ver a cábula <a id="rs-link-osteo" href="#">Osteoporose</a> para a interpretação da DXA e o tratamento.</p>
+            <p class="rs-fonte">Recomendações multidisciplinares portuguesas (SPR e outras sociedades), Rev Port Med Geral Fam 2016.</p>
+          </div>
+        </div>
+
+        <div class="mgf-dobra" id="rs-retina" data-tipo="nao-oncologico">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="rs-retina-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Retinopatia diabética</span>
+            <span class="mgf-dobra-sub">Pessoas com diabetes · retinografia anual<span class="mgf-rotulo" data-tom="menta">Norma 016/2018</span></span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo rs-corpo" id="rs-retina-c" hidden>
+            <dl class="rs-dados">
+              <dt>Quem entra</dt><dd>Pessoas com diabetes inscritas na unidade, com o problema ativo codificado (ICPC-2 T89 ou T90). Para entrar no rastreio, o código tem de estar na lista de problemas.</dd>
+              <dt>Teste</dt><dd>Retinografia com câmara não midriática, duas imagens por olho (mácula e papila), feita nos cuidados de saúde primários. Anual.</dd>
+              <dt>Exceções</dt><dd><ul><li>Diabetes tipo 1: primeiro rastreio 5 anos após o diagnóstico.</li><li>Grávida ou a planear gravidez: referenciação a oftalmologia (antes da conceção ou no 1.º trimestre).</li></ul></dd>
+              <dt>Não entram</dt><dd><ul><li>Amaurose bilateral.</li><li>Consulta de oftalmologia nos últimos 6 meses.</li><li>Retinopatia já diagnosticada (exceto não proliferativa mínima, que continua no rastreio anual).</li><li>Limitação que impeça a retinografia: consulta de oftalmologia anual.</li></ul></dd>
+            </dl>
+            <div class="mgf-tabela-caixa">
+              <table class="mgf-tabela rs-tabela">
+                <caption class="mgf-so-leitor">Resultado do rastreio da retinopatia diabética e orientação</caption>
+                <thead><tr><th scope="col">Resultado</th><th scope="col">O que acontece</th><th scope="col">Prazo</th></tr></thead>
+                <tbody>
+                  <tr><td>Normal (leitura automática)</td><td>Novo rastreio daqui a 1 ano.</td><td>1 ano</td></tr>
+                  <tr><td>Alterado</td><td>Leitura por oftalmologista (centro de leitura humana), que estadia e referencia por gravidade.</td><td>—</td></tr>
+                  <tr><td>Referenciação nível 2</td><td>Centro de diagnóstico e tratamento.</td><td>menos de 1 mês</td></tr>
+                  <tr><td>Referenciação nível 3 (mais grave)</td><td>Tratamento com laser ou injeção intravítrea, conforme indicado.</td><td>menos de 15 dias</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="rs-fonte">DGS, Norma 016/2018.</p>
+          </div>
+        </div>
+
+        <div class="mgf-dobra" id="rs-diabetes" data-tipo="nao-oncologico">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="rs-diabetes-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Diabetes tipo 2 e hiperglicemia intermédia</span>
+            <span class="mgf-dobra-sub">Adultos · FINDRISC e glicemia</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo rs-corpo" id="rs-diabetes-c" hidden>
+            <ul class="rs-lista">
+              <li>Avalia o risco com o FINDRISC em adultos sem diabetes conhecida. Pontuação de 15 ou mais (risco alto ou muito alto) pede glicemia em jejum e/ou HbA1c.</li>
+              <li>Pede logo análises a quem tem excesso de peso com outro fator de risco (hipertensão, dislipidemia, doença cardiovascular, diabetes gestacional prévia, síndrome do ovário poliquístico, familiar de 1.º grau com diabetes).</li>
+            </ul>
+            <div class="mgf-tabela-caixa">
+              <table class="mgf-tabela rs-tabela">
+                <caption class="mgf-so-leitor">Critérios de diagnóstico da DGS</caption>
+                <thead><tr><th scope="col">Análise</th><th scope="col">Hiperglicemia intermédia</th><th scope="col">Diabetes</th></tr></thead>
+                <tbody>
+                  <tr><td>Glicemia em jejum</td><td>110–125 mg/dL</td><td>≥126 mg/dL</td></tr>
+                  <tr><td>Glicemia 2 h após PTGO</td><td>140–199 mg/dL</td><td>≥200 mg/dL</td></tr>
+                  <tr><td>HbA1c</td><td>—</td><td>≥6,5 %</td></tr>
+                  <tr><td>Glicemia ocasional com sintomas</td><td>—</td><td>≥200 mg/dL</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mgf-nota">Sem sintomas, confirma com uma segunda análise. Na hiperglicemia intermédia, regista o diagnóstico, intervém no estilo de vida e repete a avaliação anualmente.</p>
+            <p class="rs-fonte">DGS, Norma 002/2011.</p>
+          </div>
+        </div>
+
+        <div class="mgf-dobra" id="rs-vih" data-tipo="nao-oncologico">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="rs-vih-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">VIH, hepatite B, hepatite C e sífilis</span>
+            <span class="mgf-dobra-sub">VIH: 18–64 anos, pelo menos uma vez<span class="mgf-rotulo" data-tom="menta">Norma 058/2011</span></span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo rs-corpo" id="rs-vih-c" hidden>
+            <ul class="rs-lista">
+              <li><strong>VIH:</strong> todas as pessoas dos 18 aos 64 anos devem fazer o teste pelo menos uma vez, independentemente da exposição. Repete anualmente (ou mais vezes) se houver comportamentos de risco.</li>
+              <li><strong>Hepatites B e C:</strong> pede-as com o VIH sempre que haja fatores de risco (uso de drogas, parceiros múltiplos, HSH, reclusão, origem de país de prevalência elevada, transfusões antes de 1992, tatuagens sem condições, contactos de infetados). A hepatite C cura-se: considera o teste uma vez na vida em adultos.</li>
+              <li><strong>Sífilis:</strong> com o VIH nas pessoas com risco sexual e em todas as grávidas.</li>
+              <li><strong>Gravidez:</strong> VIH, VHB (AgHBs), VHC e sífilis no 1.º trimestre; VIH e sífilis de novo no 3.º trimestre.</li>
+              <li>Teste anónimo e gratuito também nas organizações da Rede de Rastreio Comunitário e, como teste rápido, em farmácias e laboratórios aderentes.</li>
+            </ul>
+            <p class="rs-fonte">DGS, Norma 058/2011 (atualizada a 10/12/2014).</p>
+          </div>
+        </div>
+
+        <div class="mgf-dobra" id="rs-visao" data-tipo="nao-oncologico">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="rs-visao-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Na criança: visão, audição e teste do pezinho</span>
+            <span class="mgf-dobra-sub">Fotorrastreio aos 2 e aos 4 anos<span class="mgf-rotulo" data-tom="menta">RSVI</span></span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo rs-corpo" id="rs-visao-c" hidden>
+            <ul class="rs-lista">
+              <li><strong>Visão (Rastreio de Saúde Visual Infantil):</strong> fotorrastreio aos 2 e aos 4 anos, nos cuidados de saúde primários, para detetar fatores de risco de ambliopia. Positivo: consulta de oftalmologia. Não entram as crianças já seguidas em oftalmologia ou com óculos.</li>
+              <li><strong>Audição:</strong> rastreio auditivo neonatal universal na maternidade (otoemissões ou potenciais evocados). Sem registo, ou com fatores de risco: pede avaliação.</li>
+              <li><strong>Teste do pezinho:</strong> colheita de sangue entre o 3.º e o 6.º dia de vida (Programa Nacional de Rastreio Neonatal). Confirma no boletim de saúde infantil que foi feito.</li>
+              <li>Nas consultas de saúde infantil, continua a vigilância clínica (reflexo vermelho, estrabismo, acuidade visual, desenvolvimento).</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <p class="mgf-vazio" id="rs-vazio" hidden>Nenhum rastreio corresponde à pesquisa.</p>
+  </div>
+  </div>
+</main>
+</div>
+<footer class="ferramenta-pe">
+<section class="bibliografia bibliografia-longa"><details id="bib"><summary><h2 id="bib-titulo">Bibliografia <span>· 14 referências</span></h2></summary><ol><li>Direção-Geral da Saúde. Norma n.º 009/2024, de 17/10/2024: Programa de rastreio de base populacional do cancro do colo do útero. Lisboa: DGS; 2024.</li><li>Direção-Geral da Saúde. Norma n.º 010/2024, de 12/11/2024: Programa de rastreio de base populacional do cancro do colo do útero em pessoas com condições de alto risco. Lisboa: DGS; 2024.</li><li>Direção-Geral da Saúde. Norma n.º 012/2024: Programa de rastreio de base populacional do cancro da mama. Lisboa: DGS; 2024.</li><li>Direção-Geral da Saúde. Norma n.º 011/2025: Programa de rastreio de base populacional do cancro do cólon e reto. Lisboa: DGS; 2025.</li><li>Direção-Geral da Saúde. Norma n.º 012/2025: Rastreio do cancro do cólon e reto em pessoas com risco acrescido. Lisboa: DGS; 2025.</li><li>Direção-Geral da Saúde. Orientação n.º 003/2025: Projetos-piloto de rastreio do cancro do pulmão. Lisboa: DGS; 2025.</li><li>Direção-Geral da Saúde. Norma n.º 016/2018, de 13/09/2018: Rastreio da retinopatia diabética. Lisboa: DGS; 2018.</li><li>Direção-Geral da Saúde. Norma n.º 058/2011, atualizada a 10/12/2014: Diagnóstico e rastreio laboratorial da infeção pelo VIH. Lisboa: DGS; 2014.</li><li>Direção-Geral da Saúde. Norma n.º 002/2011: Diagnóstico e classificação da diabetes mellitus. Lisboa: DGS; 2011.</li><li>Marques A, Rodrigues AM et al. Recomendações multidisciplinares portuguesas sobre o pedido de DXA e indicação de tratamento de prevenção das fraturas de fragilidade. Rev Port Med Geral Fam. 2016;32(6).</li><li>Portaria n.º 123/2026 (valores do cheque-diagnóstico e do cheque-biópsia do Projeto de Intervenção Precoce no Cancro Oral).</li><li>Conselho da União Europeia. Recomendação de 9 de dezembro de 2022 sobre o reforço da prevenção através da deteção precoce: nova abordagem da UE em matéria de rastreio do cancro (2022/C 473/01).</li><li>US Preventive Services Task Force. Abdominal Aortic Aneurysm: Screening (2019) e Osteoporosis to Prevent Fractures: Screening (2025).</li><li>Governo de Portugal. Saúde preventiva em Portugal: vacinas e programas de rastreio. https://www.gov.pt/guias/saude-preventiva-em-portugal-vacinas-e-programas-de-rastreio</li></ol></details><p>Criado por Miguel Henriques · v1.0 · revisto a 9 dez 2026</p></section>
+<div class="feedback">
+<strong>Encontraste um erro? Escreve-nos e corrigimos juntos.</strong>
+<div class="feedback-linha"><a href="mailto:mgfplural@gmail.com?subject=Feedback%3A%20Rastreios%20%28v1.0%29&body=Ferramenta%3A%20Rastreios%20%28v1.0%29%0A%0AO%20que%20encontrei%20ou%20sugiro%3A%0A%0A%0APor%20favor%2C%20n%C3%A3o%20incluas%20dados%20que%20identifiquem%20doentes.">Enviar feedback por email</a> · <span class="mono">mgfplural@gmail.com</span> <button type="button" class="botao-texto" data-copiar="mgfplural@gmail.com">Copiar endereço</button></div>
+</div>
+</footer>
+<nav class="anterior-seguinte" aria-label="Outras ferramentas do grupo"><a href="exame-musculoesqueletico.html">← Exame musculoesquelético</a></nav>
+</div>
+<footer class="rodape"><div class="contentor">
+<div class="rodape-linha">
+<div class="rodape-contacto">
+<a class="logo" href="../../../index.html"><svg viewBox="-3 -3 378 262" aria-hidden="true" focusable="false"><path d="M5.2 86.6L10.8 63.4Q16.0 42.0 30.2 25.2L33.8 20.8Q48.0 4.0 70.0 2.9L108.0 1.1Q130.0 0.0 150.9 7.0L157.1 9.0Q178.0 16.0 186.0 36.5L198.0 67.5Q206.0 88.0 209.0 103.0L209.0 103.0Q212.0 118.0 204.9 138.8L203.1 144.2Q196.0 165.0 177.8 177.3L168.2 183.7Q150.0 196.0 128.9 202.1L126.1 202.9Q105.0 209.0 88.5 203.0L88.5 203.0Q72.0 197.0 54.0 184.3L26.0 164.7Q8.0 152.0 4.1 130.4L3.9 129.6Q0.0 108.0 5.2 86.6Z" fill="none" stroke="#8FCFC0" stroke-width="13" stroke-linejoin="round"/><path d="M56.9 112.7L61.1 102.3Q70.0 80.0 86.6 62.7L103.4 45.3Q120.0 28.0 143.8 25.3L166.2 22.7Q190.0 20.0 210.6 32.3L249.4 55.7Q270.0 68.0 277.9 90.7L280.1 97.3Q288.0 120.0 284.1 143.7L279.9 168.3Q276.0 192.0 264.9 213.3L263.1 216.7Q252.0 238.0 228.3 241.9L173.7 251.1Q150.0 255.0 127.6 246.4L117.4 242.6Q95.0 234.0 82.3 213.6L67.7 190.4Q55.0 170.0 51.5 152.5L51.5 152.5Q48.0 135.0 56.9 112.7Z" fill="#DE9B2C"/><path d="M169.0 97.5L169.0 97.5Q175.0 75.0 194.2 60.6L195.8 59.4Q215.0 45.0 238.2 38.7L246.8 36.3Q270.0 30.0 292.2 39.2L307.8 45.8Q330.0 55.0 344.9 73.8L357.1 89.2Q372.0 108.0 368.2 131.7L365.8 146.3Q362.0 170.0 349.0 190.2L335.0 211.8Q322.0 232.0 298.4 236.5L293.6 237.5Q270.0 242.0 247.0 235.3L245.0 234.7Q222.0 228.0 201.8 215.1L198.2 212.9Q178.0 200.0 173.0 182.5L173.0 182.5Q168.0 165.0 165.5 142.5L165.5 142.5Q163.0 120.0 169.0 97.5Z" fill="none" stroke="#F6F7F4" stroke-width="13" stroke-linejoin="round"/></svg><span class="logo-texto"><span>mgf no </span><b>plural</b></span><span class="so-leitor"> — página inicial</span></a>
+<span>Miguel Cachinho Henriques<br>Médico de Família na USF Conde da Lousã, ULS Amadora-Sintra</span>
+<a href="mailto:mgfplural@gmail.com">mgfplural@gmail.com</a>
+</div>
+<nav aria-label="Rodapé">
+<a href="../../../acerca.html">Acerca</a>
+<a href="../../../acerca.html#contribuir">Contribuir</a>
+<a href="../../../acerca.html#escalas">Escalas não incluídas</a>
+<a href="../../../acerca.html#offline">Usar offline</a>
+<a href="../../../acerca.html#privacidade">Privacidade</a>
+<a href="https://github.com/miguel-henriques5/mgfplural">Código no GitHub</a>
+</nav>
+</div>
+<div class="rodape-fim">
+<span class="rodape-aviso">As ferramentas apoiam, não substituem, o juízo clínico. O que escreves nelas não sai do teu computador; mesmo assim, não escrevas dados que identifiquem doentes, porque o computador e o browser podem ser usados por outras pessoas.</span>
+<span class="mono">licença MIT · site v1.0 · 2026-12-09</span>
+</div>
+</div></footer>
+<script src="../../../assets/js/catalogo.js"></script>
+<script src="../../../assets/js/site.js"></script>
+<script src="../../../assets/js/pwa.js"></script>
+<script src="../../../assets/js/ferramenta.js"></script>
+<script>
+(function () {
+  "use strict";
+  /* Rastreios: o conteúdo está no HTML; aqui só filtros, pesquisa e a ajuda por idade e sexo. */
+  var SITE = "https://mgfplural.pt/";
+  var raiz = document.getElementById("ferramenta");
+  var pesquisa = document.getElementById("rs-pesquisa");
+  var idadeEl = document.getElementById("rs-idade");
+  var fumaEl = document.getElementById("rs-fuma");
+  var diabEl = document.getElementById("rs-diabetes");
+  var resultado = document.getElementById("rs-resultado");
+  var tipoAtual = "";
+  var sexo = "";
+
+  /* Ligação à cábula de osteoporose: no site é relativa; na versão descarregada vai a mgfplural.pt. */
+  var base = document.documentElement.getAttribute("data-raiz");
+  document.getElementById("rs-link-osteo").href = (base !== null ? base : SITE) + "ferramentas/recursos-medicos/cabulas/osteoporose.html";
+
+  function semAcentos(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+  var dobras = Array.prototype.slice.call(raiz.querySelectorAll(".mgf-dobra[data-tipo]"));
+  dobras.forEach(function (d) { d.dataset.busca = semAcentos(d.textContent.replace(/\s+/g, " ")); });
+  MGF.dobras(raiz);
+
+  function abrirRastreio(id) {
+    var d = document.getElementById(id);
+    if (!d) return;
+    if (d.hidden) { tipoAtual = ""; pesquisa.value = ""; marcarFiltro(""); filtrar(); }
+    MGF.abrir(d, true);
+    d.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  raiz.querySelectorAll("#rs-destaque button").forEach(function (b) {
+    b.addEventListener("click", function () { abrirRastreio(b.dataset.abre); });
+  });
+
+  function marcarFiltro(t) {
+    raiz.querySelectorAll("#rs-filtros button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.tipo === t ? "true" : "false"); });
+  }
+
+  function filtrar() {
+    var termo = semAcentos(pesquisa.value.trim());
+    var total = 0;
+    var porSec = { "organizado": 0, "oncologico": 0, "nao-oncologico": 0 };
+    dobras.forEach(function (d) {
+      var ok = (!tipoAtual || d.dataset.tipo === tipoAtual) && (!termo || d.dataset.busca.indexOf(termo) !== -1);
+      d.hidden = !ok;
+      if (ok) { porSec[d.dataset.tipo]++; total++; }
+    });
+    raiz.querySelectorAll("section[data-sec]").forEach(function (s) { s.hidden = !porSec[s.dataset.sec]; });
+    document.getElementById("rs-destaque").hidden = !!termo || (tipoAtual && tipoAtual !== "organizado");
+    document.getElementById("rs-vazio").hidden = total > 0;
+    var visiveis = dobras.filter(function (d) { return !d.hidden; });
+    if (termo && visiveis.length === 1) MGF.abrir(visiveis[0], true);
+  }
+
+  raiz.querySelectorAll("#rs-filtros button").forEach(function (b) {
+    b.addEventListener("click", function () { tipoAtual = b.dataset.tipo; marcarFiltro(tipoAtual); filtrar(); });
+  });
+  pesquisa.addEventListener("input", filtrar);
+
+  /* Ajuda: o que propor pela idade, sexo, tabaco e diabetes. */
+  function propostas(a, s, fuma, diab) {
+    var p = [];
+    var mulher = s === "f", homem = s === "m";
+    if (mulher && a >= 30 && a <= 69) p.push(["rs-colo", "Colo do útero: teste de HPV de 5 em 5 anos (se tem colo do útero e já iniciou relações sexuais)."]);
+    else if (mulher && a >= 25 && a < 30) p.push(["rs-colo", "Colo do útero: só se tiver condição de alto risco (VIH, transplante, imunossupressão), pela Norma 010/2024."]);
+    if (mulher && a >= 45 && a <= 74) p.push(["rs-mama", "Mama: mamografia de 2 em 2 anos (conta a idade que completa no ano do convite)."]);
+    if (a >= 50 && a <= 74) p.push(["rs-colon", "Cólon e reto: FIT de 2 em 2 anos."]);
+    else if (a >= 40 && a < 50) p.push(["rs-colon", "Cólon e reto: só com risco familiar acrescido (colonoscopia de 5 em 5 anos desde os 40)."]);
+    if (fuma && a >= 55 && a <= 74) p.push(["rs-pulmao", "Pulmão: se tem 20 ou mais UMA e fuma ou deixou há menos de 10 anos, e a ULS tem projeto-piloto, TC de baixa dose."]);
+    if (fuma && a >= 40) p.push(["rs-oral", "Cavidade oral: observa a boca; lesão suspeita leva cheque-diagnóstico (PIPCO)."]);
+    if (homem && a >= 50 && a <= 69) p.push(["rs-prostata", "Próstata: sem rastreio; se pedir PSA, decisão partilhada."]);
+    if (homem && fuma && a >= 65 && a <= 75) p.push(["rs-aaa", "Aneurisma da aorta abdominal: ecografia abdominal única."]);
+    if (a > 50) p.push(["rs-osteoporose", "Osteoporose: calcula o FRAX Port; DXA só se risco intermédio."]);
+    if (diab) p.push(["rs-retina", "Retinopatia diabética: retinografia anual (confirma o código T89/T90 na lista de problemas)."]);
+    else if (a >= 18) p.push(["rs-diabetes", "Diabetes: FINDRISC; glicemia ou HbA1c se 15 ou mais, ou se tiver fatores de risco."]);
+    if (a >= 18 && a <= 64) p.push(["rs-vih", "VIH: pelo menos um teste na vida (e hepatites B e C se houver fatores de risco)."]);
+    if (a === 2 || a === 4) p.push(["rs-visao", "Visão: fotorrastreio do RSVI desta idade."]);
+    return p;
+  }
+
+  function ajudar() {
+    var v = idadeEl.value.trim();
+    var a = v === "" ? NaN : Number(v);
+    if (!sexo || !isFinite(a) || a < 0 || a > 110 || Math.floor(a) !== a) {
+      resultado.hidden = true;
+      resultado.innerHTML = "";
+      return;
+    }
+    var lista = propostas(a, sexo, fumaEl.checked, diabEl.checked);
+    var quem = (sexo === "f" ? "Mulher" : "Homem") + " de " + a + (a === 1 ? " ano" : " anos");
+    resultado.hidden = false;
+    if (!lista.length) {
+      resultado.innerHTML = "<strong>" + quem + ".</strong> Nenhum dos rastreios desta cábula se aplica pela idade e sexo.";
+      return;
+    }
+    resultado.innerHTML = "<strong>" + quem + ": a propor ou confirmar</strong><ul>" + lista.map(function (x) {
+      return '<li><button type="button" data-abre="' + x[0] + '">Ver</button><span>' + x[1] + "</span></li>";
+    }).join("") + "</ul>";
+    resultado.querySelectorAll("button[data-abre]").forEach(function (b) {
+      b.addEventListener("click", function () { abrirRastreio(b.dataset.abre); });
+    });
+  }
+
+  raiz.querySelectorAll("#rs-sexo button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      sexo = b.dataset.sexo;
+      raiz.querySelectorAll("#rs-sexo button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      ajudar();
+    });
+  });
+  idadeEl.addEventListener("input", ajudar);
+  fumaEl.addEventListener("change", ajudar);
+  diabEl.addEventListener("change", ajudar);
+
+  filtrar();
+})();
+</script>
+</body>
+</html>
