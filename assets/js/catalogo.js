@@ -114,7 +114,7 @@ window.MGF_CATALOGO = [
  {
   "id": "escalas-urologia-nefrologia",
   "titulo": "Escalas de urologia e nefrologia",
-  "descricao": "IPSS para sintomas prostáticos, estadiamento KDIGO da DRC (TFGe CKD-EPI 2021 e albuminúria) e ajuste de medicação por TFGe.",
+  "descricao": "IPSS para sintomas prostáticos, IIFE-5 para disfunção erétil, estadiamento KDIGO da DRC (TFGe CKD-EPI 2021 e albuminúria) e ajuste de medicação por TFGe.",
   "area": "Recursos médicos",
   "grupo": "Escalas e calculadoras",
   "icone": "rins",
@@ -138,7 +138,44 @@ window.MGF_CATALOGO = [
    "UACR",
    "ajuste renal",
    "fármacos",
-   "SADMANS"
+   "SADMANS",
+   "IIFE-5",
+   "IIEF-5",
+   "SHIM",
+   "disfunção erétil",
+   "disfunção eréctil",
+   "impotência"
+  ]
+ },
+ {
+  "id": "escalas-idoso",
+  "titulo": "Escalas do idoso",
+  "descricao": "Escala de Depressão Geriátrica de Yesavage (GDS-15) e Mini Nutritional Assessment (MNA, triagem e forma completa): calculadoras para a consulta e para o domicílio.",
+  "area": "Recursos médicos",
+  "grupo": "Escalas e calculadoras",
+  "icone": "idoso",
+  "url": "ferramentas/recursos-medicos/escalas-e-calculadoras/escalas-idoso.html",
+  "layout": "normal",
+  "autor": "Miguel Henriques",
+  "externo": false,
+  "palavras": [
+   "idoso",
+   "geriatria",
+   "avaliação geriátrica",
+   "domicílio",
+   "Yesavage",
+   "GDS",
+   "GDS-15",
+   "depressão geriátrica",
+   "depressão no idoso",
+   "MNA",
+   "MNA-SF",
+   "Mini Nutritional Assessment",
+   "Minimal Nutrition Assessment",
+   "avaliação nutricional",
+   "desnutrição",
+   "malnutrição",
+   "perímetro da perna"
   ]
  },
  {
@@ -999,6 +1036,31 @@ window.MGF_CATALOGO = [
    "índice de dependência",
    "multimorbilidade",
    "relatório"
+  ]
+ },
+ {
+  "id": "ficha-domicilio",
+  "titulo": "Ficha de domicílio",
+  "descricao": "Folha A4 para levar à visita domiciliária: em cima o resumo do utente (identificação, alergias, medicação, antecedentes e história atual) a partir do texto do processo; em baixo espaço para sinais vitais, notas, exame objetivo e plano.",
+  "area": "Recursos médicos",
+  "grupo": "Registo e vigilância",
+  "icone": "domicilio",
+  "url": "ferramentas/recursos-medicos/registo-e-vigilancia/ficha-domicilio.html",
+  "layout": "completa",
+  "autor": "Miguel Henriques",
+  "externo": false,
+  "palavras": [
+   "domicílio",
+   "visita domiciliária",
+   "consulta no domicílio",
+   "ficha",
+   "folha",
+   "idoso",
+   "dependente",
+   "acamado",
+   "imprimir",
+   "medicação habitual",
+   "antecedentes"
   ]
  },
  {

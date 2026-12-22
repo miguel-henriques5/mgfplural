@@ -47,4 +47,4 @@ Se for preciso ajustar alguma coisa, respondemos por email. Quando entra no site
 
 ## Escalas com direitos de autor
 
-Algumas escalas não podem ser reproduzidas num site sem autorização (por exemplo, MMSE, MoCA, HADS, EPDS, Epworth, STOP-Bang, M-CHAT). Nesses casos, publicamos só a calculadora de pontuação, sem o texto dos itens, e indicamos onde obter a versão autorizada. A lista está na página Acerca do site.
+Algumas escalas não podem ser reproduzidas num site sem autorização (por exemplo, MMSE, MoCA, HADS, EPDS, Epworth, STOP-Bang, M-CHAT, MNA). Nesses casos, publicamos só a calculadora de pontuação, sem o texto dos itens, e indicamos onde obter a versão autorizada. A lista está na página Acerca do site.

@@ -10,13 +10,13 @@
 {
   "id": "escalas-urologia-nefrologia",
   "titulo": "Escalas de urologia e nefrologia",
-  "descricao": "IPSS para sintomas prostáticos, estadiamento KDIGO da DRC (TFGe CKD-EPI 2021 e albuminúria) e ajuste de medicação por TFGe.",
+  "descricao": "IPSS para sintomas prostáticos, IIFE-5 para disfunção erétil, estadiamento KDIGO da DRC (TFGe CKD-EPI 2021 e albuminúria) e ajuste de medicação por TFGe.",
   "area": "recursos-medicos",
   "grupo": "escalas-e-calculadoras",
   "icone": "rins",
   "autor": "Miguel Henriques",
-  "versao": "1.0",
-  "revisto": "2026-11-08",
+  "versao": "1.1",
+  "revisto": "2026-12-22",
   "layout": "normal",
   "palavras": [
     "IPSS",
@@ -34,11 +34,19 @@
     "UACR",
     "ajuste renal",
     "fármacos",
-    "SADMANS"
+    "SADMANS",
+    "IIFE-5",
+    "IIEF-5",
+    "SHIM",
+    "disfunção erétil",
+    "disfunção eréctil",
+    "impotência"
   ],
   "bibliografia": [
     "IPSS: Barry MJ, et al. The American Urological Association symptom index for benign prostatic hyperplasia. J Urol. 1992;148(5):1549–1557.",
     "IPSS: DGS. Norma n.º 048/2011 — Abordagem Terapêutica Farmacológica da Hiperplasia Benigna da Próstata.",
+    "IIFE-5: Rosen RC, et al. Development and evaluation of an abridged, 5-item version of the International Index of Erectile Function (IIEF-5) as a diagnostic tool for erectile dysfunction. Int J Impot Res. 1999;11(6):319–326.",
+    "IIFE-5: Pechorro PS, et al. Validação de uma versão portuguesa do Índice Internacional de Função Eréctil-5 (IIEF-5). Rev Int Androl. 2011;9(1):3–9.",
     "KDIGO: KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney International. 2024.",
     "CKD-EPI 2021: Inker LA, et al. New creatinine- and cystatin C-based equations to estimate GFR without race. N Engl J Med. 2021;385:1737–1749.",
     "Medicação na DRC: ADA. Standards of Care in Diabetes — CKD. Diabetes Care. 2024;47(Suppl 1):S219–S230.",
@@ -47,7 +55,7 @@
     "Medicação na DRC: Matzke GR, et al. Drug dosing consideration in patients with acute and chronic kidney disease. JASN. 2011;22(7):1144–1157."
   ],
   "corpo": "bancada",
-  "resumo": "IPSS, estadiamento KDIGO e ajuste à TFGe"
+  "resumo": "IPSS, IIFE-5, KDIGO e ajuste à TFGe"
 }
 </script>
 
@@ -79,6 +87,7 @@
     <button type="button" class="mgf-separador" role="tab" id="sep-ipss" aria-controls="painel-ipss" aria-selected="true">IPSS — próstata</button>
     <button type="button" class="mgf-separador" role="tab" id="sep-kdigo" aria-controls="painel-kdigo" aria-selected="false">KDIGO — DRC</button>
     <button type="button" class="mgf-separador" role="tab" id="sep-farmacos" aria-controls="painel-farmacos" aria-selected="false">Medicação na DRC</button>
+    <button type="button" class="mgf-separador" role="tab" id="sep-iife" aria-controls="painel-iife" aria-selected="false">IIFE-5 — disfunção erétil</button>
   </div>
   <!-- ========== Índice Internacional de Sintomas Prostáticos (IPSS) ========== -->
   <section class="mgf-painel" id="painel-ipss" role="tabpanel" aria-labelledby="sep-ipss" data-escala="ipss">
@@ -412,6 +421,105 @@
       <button type="button" class="mgf-botao" data-acao="imprimir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>Imprimir tabela</button>
     </div>
   </section>
+  <section class="mgf-painel" id="painel-iife" role="tabpanel" aria-labelledby="sep-iife" data-escala="iife" hidden>
+    <div class="mgf-titulo-escala">
+      <h2>Índice Internacional de Função Erétil, versão de 5 itens (IIFE-5)</h2>
+      <p>Calculadora de pontuação: rastreio e gravidade da disfunção erétil · últimos 6 meses</p>
+    </div>
+    <div class="mgf-bancada">
+    <div class="mgf-comandos">
+    <p class="mgf-nota"><strong>Quando aplicar.</strong> Queixa de disfunção erétil, ou pergunta ativa no homem com diabetes, hipertensão, doença cardiovascular, depressão ou medicação que a possa causar. É preenchido pelo próprio e refere-se aos últimos 6 meses.</p>
+    <p class="mgf-direitos"><strong>Direitos de autor.</strong> Esta é só a calculadora: não encontrámos autorização para reproduzir o questionário, por isso mostramos o tema de cada pergunta e não o texto. Aplica a versão portuguesa em papel e introduz aqui a pontuação de cada resposta. <a href="https://www.elsevier.es/es-revista-revista-internacional-andrologia-262-pdf-download-X1698031X1103052X" target="_blank" rel="noopener">Estudo de validação portuguesa</a>.</p>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">1. Confiança na ereção</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="iife1" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">1</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife1" value="2"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">2</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife1" value="3"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">3</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife1" value="4"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">4</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife1" value="5"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">5</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">2. Rigidez para a penetração</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="iife2" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife2" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">1</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife2" value="2"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">2</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife2" value="3"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">3</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife2" value="4"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">4</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife2" value="5"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">5</span></label>
+      </div>
+      <p class="ipss-escala"><span>0 — sem atividade ou sem tentativas</span></p>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">3. Manter a ereção depois da penetração</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="iife3" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife3" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">1</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife3" value="2"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">2</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife3" value="3"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">3</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife3" value="4"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">4</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife3" value="5"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">5</span></label>
+      </div>
+      <p class="ipss-escala"><span>0 — sem atividade ou sem tentativas</span></p>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">4. Manter a ereção até ao fim</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="iife4" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife4" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">1</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife4" value="2"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">2</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife4" value="3"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">3</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife4" value="4"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">4</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife4" value="5"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">5</span></label>
+      </div>
+      <p class="ipss-escala"><span>0 — sem atividade ou sem tentativas</span></p>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">5. Satisfação com as relações</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="iife5" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife5" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">1</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife5" value="2"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">2</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife5" value="3"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">3</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife5" value="4"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">4</span></label>
+        <label class="mgf-opcao"><input type="radio" name="iife5" value="5"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">5</span></label>
+      </div>
+      <p class="ipss-escala"><span>0 — sem atividade ou sem tentativas</span></p>
+    </fieldset>
+    </div>
+    <div class="mgf-resposta">
+    <div class="mgf-resultado">
+      <div class="mgf-resultado-topo">
+        <h3>Resultado IIFE-5</h3>
+        <div class="mgf-pontuacao" id="iife-pontuacao" aria-live="polite">0<small>/25</small></div>
+      </div>
+      <div class="mgf-resultado-corpo">
+        <div class="mgf-barra" aria-hidden="true"><span id="iife-barra"></span></div>
+        <div class="mgf-interp" id="iife-interp" aria-live="polite" hidden></div>
+        <div class="mgf-tabela-caixa"><table class="mgf-tabela">
+          <thead><tr><th scope="col">Pontuação</th><th scope="col">Gravidade</th></tr></thead>
+          <tbody>
+            <tr><td class="mgf-nivel-normal">22 – 25</td><td>Sem disfunção erétil</td></tr>
+            <tr><td class="mgf-nivel-atencao">17 – 21</td><td>Ligeira</td></tr>
+            <tr><td class="mgf-nivel-atencao">12 – 16</td><td>Ligeira a moderada</td></tr>
+            <tr><td class="mgf-nivel-elevado">8 – 11</td><td>Moderada</td></tr>
+            <tr><td class="mgf-nivel-alerta">5 – 7</td><td>Grave</td></tr>
+          </tbody>
+        </table></div>
+        <p class="mgf-nota"><strong>Ponto de corte português: 18.</strong> No estudo de validação (sensibilidade 90 %, especificidade 97,3 %). O original usa 21 ou menos. As faixas de gravidade são as da versão original.</p>
+        <p class="mgf-nota" data-nivel="info"><strong>Se houver disfunção.</strong> Pode ser o primeiro sinal de doença cardiovascular: avalia o risco, a tensão arterial, a glicemia e os lípidos. Pondera testosterona total em colheita matinal, revê a medicação e pergunta por depressão, álcool e tabaco. Antes de um inibidor da PDE5, confirma que não toma nitratos.</p>
+      </div>
+    </div>
+    <div class="mgf-botoes">
+      <button type="button" class="mgf-botao" data-acao="limpar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 3 3 8 8 8"/></svg>Limpar</button>
+      <button type="button" class="mgf-botao" data-acao="imprimir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>Imprimir</button>
+      <button type="button" class="mgf-botao mgf-botao-principal" data-acao="copiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copiar resultado</button>
+    </div>
+    </div>
+    </div>
+  </section>
 </main>
 
 <script data-mgf="ferramenta">
@@ -438,6 +546,20 @@
       },
       copia: function () { return "Qualidade de Vida: " + textoQol(); },
       aoLimpar: function () { document.getElementById("ipss-qol").textContent = "—"; }
+    },
+    iife: {
+      max: 25, titulo: "IIFE-5 — Índice Internacional de Função Erétil (5 itens)",
+      interp: function (s, st) {
+        for (var i = 2; i <= 5; i++) {
+          if (st.valores["iife" + i] === 0) return ["info", "<strong>Gravidade não classificável</strong> (" + s + " pontos) — há respostas 0 (sem atividade sexual ou sem tentativas), que baixam a pontuação sem indicarem disfunção. Avalia pela história clínica"];
+        }
+        if (s >= 22) return ["normal", "<strong>Sem disfunção erétil</strong> (" + s + " pontos)"];
+        if (s >= 19) return ["atencao", "<strong>Disfunção erétil ligeira</strong> (" + s + " pontos) — pela versão original; fica acima do ponto de corte português (18), valoriza a queixa"];
+        if (s >= 17) return ["atencao", "<strong>Disfunção erétil ligeira</strong> (" + s + " pontos)"];
+        if (s >= 12) return ["atencao", "<strong>Disfunção erétil ligeira a moderada</strong> (" + s + " pontos)"];
+        if (s >= 8) return ["elevado", "<strong>Disfunção erétil moderada</strong> (" + s + " pontos)"];
+        return ["alerta", "<strong>Disfunção erétil grave</strong> (" + s + " pontos)"];
+      }
     }
   });
 
