@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de domicílio</title>
+<!-- Ficha da ferramenta: lida pelo script de construção do site. -->
+<script type="application/json" id="mgf-ficha">
+{
+ "id": "ficha-domicilio",
+ "titulo": "Ficha de domicílio",
+ "descricao": "Folha A4 para levar à visita domiciliária: em cima o resumo do utente (identificação, alergias, medicação, antecedentes e história atual) a partir do texto do processo; em baixo espaço para sinais vitais, notas, exame objetivo e plano.",
+ "resumo": "Folha A4 para levar à visita domiciliária",
+ "area": "recursos-medicos",
+ "grupo": "registo-e-vigilancia",
+ "autor": "Miguel Henriques",
+ "versao": "1.0",
+ "revisto": "2026-12-22",
+ "layout": "completa",
+ "icone": "domicilio",
+ "ordem": 3,
+ "barra": {
+  "lado": "direita",
+  "acima": 0,
+  "recolhida": true
+ },
+ "dados_no_browser": true,
+ "palavras": [
+  "domicílio",
+  "visita domiciliária",
+  "consulta no domicílio",
+  "ficha",
+  "folha",
+  "idoso",
+  "dependente",
+  "acamado",
+  "imprimir",
+  "medicação habitual",
+  "antecedentes"
+ ],
+ "bibliografia": []
+}
+</script>
+<style data-mgf="ferramenta">
+:root{--ink:var(--cor-tinta);--muted:var(--cor-texto-3);--accent:var(--cor-verde);--tint:var(--cor-papel);--line:var(--cor-linha);--bg:var(--cor-papel);--risco:var(--cor-campo)}
+#ferramenta,#ferramenta *{box-sizing:border-box}
+:where(#ferramenta *){margin:0;padding:0}
+#ferramenta{font-family:var(--letra-texto);color:var(--ink);background:var(--bg)}
+.app{display:grid;grid-template-columns:minmax(340px,440px) 1fr;height:100vh}
+#ferramenta aside{background:var(--cor-branco);border-right:1px solid var(--line);overflow:auto;padding:20px}
+.previa{overflow:auto;padding:24px;background:var(--cor-linha-suave)}
+#ferramenta h1{font:800 24px/1.15 var(--letra-titulo);letter-spacing:-.02em}
+.sub{font-size:15px;color:var(--muted);margin:2px 0 14px}
+#ferramenta fieldset{border:0;margin-bottom:12px}
+:where(#ferramenta) label{display:block;font-size:15px;font-weight:700;margin-bottom:4px}
+#ferramenta :is(input,textarea,select){width:100%;font:inherit;font-size:16px;color:var(--ink);border:1.5px solid var(--cor-campo);border-radius:8px;padding:8px 10px;background:var(--cor-branco)}
+textarea{resize:vertical;line-height:1.4}
+#ferramenta :is(input,textarea,select,button):focus-visible{outline:3px solid var(--cor-menta);outline-offset:1px;border-color:var(--accent)}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+aside button,dialog button{font:inherit;font-size:15px;font-weight:700;min-height:40px;border:1px solid var(--line);background:var(--cor-branco);color:var(--ink);border-radius:8px;padding:8px 10px;cursor:pointer}
+aside button:hover,dialog button:hover{border-color:var(--accent)}
+aside button.primary,dialog button.primary{background:var(--accent);border-color:var(--accent);color:var(--cor-branco)}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:14px}
+.box .row+.row{margin-top:8px}
+.check{display:flex;align-items:center;gap:8px;font-weight:400;margin:0 0 12px}
+#ferramenta .check input{width:20px;height:20px;accent-color:var(--cor-verde);flex:none}
+.note{font-size:14px;color:var(--muted);line-height:1.45}
+#status{position:sticky;bottom:-20px;background:var(--cor-branco);padding:10px 0 14px;border-top:1px solid var(--line);margin-top:8px}
+#fit{font-size:15px;margin-bottom:8px;color:var(--clin-normal);font-weight:700}
+#aviso{font-size:15px;margin-bottom:8px;color:var(--cor-texto-2)}
+#aviso:empty{display:none}
+#fit.bad{color:var(--clin-alerta)}
+#status .primary{width:100%;padding:11px;font-size:16px}
+
+/* ---------- Folha A4 ---------- */
+#wrap{margin:0 auto}
+.sheet{width:210mm;height:297mm;background:var(--cor-branco);box-shadow:0 8px 30px rgba(19,32,30,.16);transform-origin:top left;position:relative;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.top{height:148.5mm;padding:8mm 9mm 3mm;position:relative}
+.content{height:100%;overflow:hidden;display:flex;flex-direction:column;gap:2mm;font-size:var(--fs,10pt);line-height:1.3}
+.content>*{flex-shrink:0}
+.id{border:1.2px solid var(--accent);border-radius:2.5mm;overflow:hidden}
+.id-head{background:var(--accent);color:var(--cor-branco);display:flex;justify-content:space-between;align-items:center;gap:4mm;padding:1.6mm 3mm}
+.id-name{font-size:14pt;font-weight:700;overflow-wrap:anywhere;min-width:0}
+.id-tag{font-size:7.5pt;text-transform:uppercase;letter-spacing:.8px;text-align:right;white-space:nowrap}
+.id-grid{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:.8mm 4mm;padding:1.6mm 3mm;background:var(--tint);font-size:9.5pt}
+.id-grid .wide{grid-column:1/-1}
+.k{font-size:7pt;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-right:1.5mm}
+.v{font-weight:600;overflow-wrap:anywhere}
+.blank{display:inline-block;width:28mm;border-bottom:1px solid var(--risco)}
+.allergy{border:1.2px solid var(--ink);border-radius:2mm;padding:1mm 3mm;overflow-wrap:anywhere;white-space:pre-wrap}
+.allergy .k{color:var(--ink)}
+#ferramenta h2{font-size:8pt;text-transform:uppercase;letter-spacing:.9px;color:var(--accent);border-bottom:1.2px solid var(--accent);padding-bottom:.6mm;margin-bottom:1mm}
+#ferramenta ul{list-style:none}
+#ferramenta li{position:relative;padding-left:3mm;overflow-wrap:anywhere;break-inside:avoid}
+#ferramenta li::before{content:"";position:absolute;left:.4mm;top:.55em;width:1.1mm;height:1.1mm;border-radius:50%;background:var(--accent)}
+.hist{white-space:pre-wrap;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:1.1fr 1fr;gap:4mm;align-items:start}
+.stack{display:flex;flex-direction:column;gap:2mm;min-width:0}
+.cols>section{min-width:0}
+.cut{display:none;position:absolute;left:9mm;right:9mm;bottom:1mm;background:var(--clin-alerta);color:var(--cor-branco);font-size:8pt;font-weight:700;text-align:center;padding:1mm}
+.sheet.overflow .cut{display:block}
+.divider{position:absolute;top:148.5mm;left:9mm;right:9mm;border-top:1.2px dashed var(--risco)}
+.divider span{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);background:var(--cor-branco);padding:0 3mm;font-size:7pt;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.bottom{position:absolute;top:148.5mm;left:0;right:0;bottom:0;padding:5mm 9mm 8mm;display:flex;flex-direction:column;gap:3mm}
+.vitals{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr 1fr 1fr;border:1px solid var(--risco);border-radius:2mm}
+.vitals div{height:12mm;padding:.8mm 1.5mm;border-left:1px solid var(--risco);font-size:7pt;font-weight:700;color:var(--muted)}
+.vitals div:first-child{border-left:0}
+.write{display:flex;flex-direction:column;min-height:0}
+.lines{flex:1;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(7mm - 1px),var(--cor-linha) calc(7mm - 1px),var(--cor-linha) 7mm)}
+.sheet.nolines .lines{background:none}
+
+dialog{margin:auto;border:0;border-radius:var(--raio);padding:20px;max-width:420px;width:calc(100vw - 32px);color:var(--ink);box-shadow:var(--sombra-alta)}
+dialog::backdrop{background:rgba(19,32,30,.45)}
+dialog p{font-size:17px;line-height:1.45;margin-bottom:16px}
+@media (max-width:860px){.app{display:block;height:auto}#ferramenta aside{border-right:0;overflow:visible}#status{position:static}.previa{padding:16px}}
+@page{size:A4 portrait;margin:0}
+@media print{
+  html,body.pagina-completa,#ferramenta{background:var(--cor-branco);width:210mm;height:296mm;overflow:hidden}
+  #ferramenta aside{display:none}
+  .app{display:block;height:auto}
+  .previa{padding:0;overflow:visible;background:none}
+  #wrap{width:auto!important;height:auto!important;margin:0}
+  .sheet{box-shadow:none;transform:none!important;height:296mm}
+}
+</style>
+</head>
+<body>
+<main class="mgf-ferramenta" id="ferramenta">
+<div class="app">
+<aside>
+  <h1>Ficha de Domicílio</h1>
+  <p class="sub">Cola o texto do processo clínico. A folha A4 formata-se sozinha: resumo em cima, espaço para escrever na visita em baixo.</p>
+
+  <div class="box">
+    <label for="saved">Fichas guardadas neste computador</label>
+    <select id="saved"></select>
+    <div class="row" style="margin-top:8px">
+      <button id="save" type="button">Guardar</button><button id="new" type="button">Nova</button><button id="del" type="button">Apagar</button>
+    </div>
+    <div class="row">
+      <button id="exp" type="button">Exportar cópia</button><button id="imp" type="button">Importar</button><button id="wipe" type="button">Apagar tudo</button>
+    </div>
+    <input type="file" id="file" accept=".json" hidden>
+  </div>
+
+  <form id="form" autocomplete="off">
+    <fieldset><label for="nome">Nome</label><input id="nome"></fieldset>
+    <fieldset class="row">
+      <div><label for="utente">N.º utente</label><input id="utente" inputmode="numeric"></div>
+      <div><label for="telefone">Telefone / contacto</label><input id="telefone"></div>
+    </fieldset>
+    <fieldset><label for="morada">Morada</label><input id="morada"></fieldset>
+    <fieldset class="row">
+      <div><label for="nasc">Data nasc. / idade</label><input id="nasc"></div>
+      <div><label for="visita">Data da visita</label><input id="visita" type="date"></div>
+    </fieldset>
+    <fieldset><label for="alergias">Alergias</label><input id="alergias" placeholder="Vazio = linha para preencher à mão"></fieldset>
+    <fieldset><label for="medicacao">Medicação habitual</label><textarea id="medicacao" rows="6" placeholder="Um fármaco por linha (ou separados por ;)"></textarea></fieldset>
+    <fieldset><label for="antecedentes">Antecedentes pessoais</label><textarea id="antecedentes" rows="5" placeholder="Um por linha (ou separados por ;)"></textarea></fieldset>
+    <fieldset><label for="historia">História atual</label><textarea id="historia" rows="7" placeholder="Texto livre"></textarea></fieldset>
+  </form>
+  <label class="check"><input type="checkbox" id="guides" checked> Linhas guia na metade de baixo</label>
+  <p class="note">Nada sai deste computador. Os dados só ficam neste browser quando carregas em <b>Guardar</b>, e não são cifrados. Num computador partilhado, imprime sem guardar ou apaga tudo no fim. A cópia exportada e a folha impressa têm dados clínicos: guarda-as em local seguro.</p>
+
+  <div id="status">
+    <div id="fit" role="status"></div>
+    <div id="aviso" role="status"></div>
+    <button class="primary" id="print">Imprimir / Guardar PDF</button>
+  </div>
+</aside>
+
+<div class="previa" id="previa" role="region" aria-label="Pré-visualização da folha">
+  <div id="wrap">
+    <div class="sheet" id="sheet">
+      <div class="top">
+        <div class="content" id="content"></div>
+        <div class="cut">FICHA INCOMPLETA: o texto não cabe e foi cortado. Consultar o processo.</div>
+      </div>
+      <div class="divider"><span>Registo durante a visita</span></div>
+      <div class="bottom">
+        <div class="vitals"><div>TA</div><div>FC</div><div>FR</div><div>SpO₂</div><div>Temp.</div><div>Glicemia</div><div>Dor</div></div>
+        <div class="write" style="flex:3"><h2>História / notas da visita</h2><div class="lines"></div></div>
+        <div class="write" style="flex:4"><h2>Exame objetivo</h2><div class="lines"></div></div>
+        <div class="write" style="flex:3"><h2>Avaliação e plano</h2><div class="lines"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<dialog id="janela" aria-labelledby="janela-texto"><p id="janela-texto"></p><div class="row"><button type="button" id="janela-nao">Cancelar</button><button type="button" class="primary" id="janela-sim"></button></div></dialog>
+</main>
+
+<script data-mgf="ferramenta">
+(function () {
+"use strict";
+const FIELDS = ["nome","utente","telefone","morada","nasc","visita","alergias","medicacao","antecedentes","historia"];
+const KEY = "fichaDomicilio.v1";
+const $ = id => document.getElementById(id);
+let currentId = null, dirty = false, fits = true;
+
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+/* Mensagens e confirmações da própria página, em vez das janelas do browser */
+function avisar(texto){ $("aviso").textContent = texto; }
+function confirmar(texto, sim){
+  const j = $("janela");
+  $("janela-texto").textContent = texto;
+  $("janela-sim").textContent = sim;
+  return new Promise(ok => {
+    let r = false;
+    $("janela-sim").onclick = () => { r = true; j.close(); };
+    $("janela-nao").onclick = () => j.close();
+    j.onclose = () => ok(r);
+    j.showModal();
+    $("janela-nao").focus();
+  });
+}
+const values = () => Object.fromEntries(FIELDS.map(f => [f, $(f).value]));
+
+/* Limpa o texto colado sem alterar o conteúdo clínico */
+function tidy(t){
+  return t.replace(/\r\n?/g,"\n").replace(/[\u00a0\t]/g," ").replace(/ {2,}/g," ")
+          .split("\n").map(l => l.trim()).join("\n").replace(/\n{2,}/g,"\n").trim();
+}
+function items(t){
+  return tidy(t).split("\n")
+    .flatMap(l => l.split(/;(?![^(]*\))/))
+    .map(l => l.trim().replace(/^(?:[•●▪◦·*]\s*|[-–—]\s+|\d{1,2}[.)]\s+)/,"").trim())
+    .filter(Boolean);
+}
+
+function pair(label, value, cls){
+  const d = el("div", cls);
+  d.append(el("span","k",label), value ? el("span","v",value) : el("span","blank"));
+  return d;
+}
+function listSection(title, list){
+  const s = el("section");
+  s.append(el("h2","",title));
+  if (list.length){
+    const ul = el("ul");
+    list.forEach(x => ul.append(el("li","",x)));
+    s.append(ul);
+  }
+  return s;
+}
+function fmtDate(iso){ return iso ? iso.split("-").reverse().join("/") : ""; }
+
+function build(layout){
+  const v = values(), c = $("content");
+  c.textContent = "";
+
+  const id = el("div","id"), head = el("div","id-head"), grid = el("div","id-grid");
+  const tag = el("div","id-tag","Consulta no domicílio");
+  head.append(el("div","id-name", v.nome.trim() || "Nome: ______________________"), tag);
+  grid.append(pair("N.º utente", v.utente.trim()), pair("Nasc./idade", v.nasc.trim()), pair("Contacto", v.telefone.trim()),
+              pair("Data da visita", fmtDate(v.visita)), pair("Morada", v.morada.trim(), ""));
+  grid.lastChild.style.gridColumn = "2 / -1";
+  id.append(head, grid);
+  c.append(id, pair("Alergias", tidy(v.alergias), "allergy"));
+
+  const med = listSection("Medicação habitual", items(v.medicacao));
+  const ant = listSection("Antecedentes pessoais", items(v.antecedentes));
+  const his = el("section");
+  his.append(el("h2","","História atual"), el("div","hist", tidy(v.historia)));
+
+  const cols = el("div","cols");
+  if (layout === "A"){            // medicação | antecedentes, história por baixo
+    cols.append(med, ant);
+    c.append(cols, his);
+  } else {                        // listas à esquerda, história à direita
+    const left = el("div","stack");
+    left.append(med, ant);
+    cols.append(left, his);
+    c.append(cols);
+  }
+}
+
+/* Escolhe a maior letra e a disposição que cabem na metade superior */
+function render(){
+  const c = $("content"), sheet = $("sheet");
+  fits = false;
+  let size = 10;
+  for (; size >= 7.5 && !fits; size -= .25){
+    for (const layout of ["A","B"]){
+      c.style.setProperty("--fs", size + "pt");
+      build(layout);
+      if (c.scrollHeight <= c.clientHeight + 1){ fits = true; break; }
+    }
+  }
+  sheet.classList.toggle("overflow", !fits);
+  sheet.classList.toggle("nolines", !$("guides").checked);
+  const msg = $("fit");
+  msg.className = fits ? "" : "bad";
+  msg.textContent = fits
+    ? "Cabe na meia folha (letra " + (size + .25).toLocaleString("pt-PT") + " pt)"
+    : "Texto demasiado longo: há informação cortada. Resume antes de imprimir.";
+  scale();
+}
+
+function scale(){
+  const sheet = $("sheet"), wrap = $("wrap"), main = $("previa");
+  const s = Math.min(1.15, (main.clientWidth - (main.clientWidth < 600 ? 32 : 48)) / sheet.offsetWidth);
+  sheet.style.transform = "scale(" + s + ")";
+  wrap.style.width = sheet.offsetWidth * s + "px";
+  wrap.style.height = sheet.offsetHeight * s + "px";
+}
+
+/* ---------- Armazenamento local ---------- */
+function load(){
+  try { const d = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(d) ? d : []; }
+  catch { return []; }
+}
+function store(list){
+  try { localStorage.setItem(KEY, JSON.stringify(list)); return true; }
+  catch { avisar("Este browser não permitiu guardar os dados. Usa o Chrome ou o Edge, fora do modo privado."); return false; }
+}
+function refresh(){
+  const sel = $("saved");
+  sel.textContent = "";
+  const list = load().sort((a,b) => (a.data.nome||"").localeCompare(b.data.nome||"","pt"));
+  sel.add(new Option(list.length ? "— escolher (" + list.length + ") —" : "— nenhuma —", ""));
+  list.forEach(r => sel.add(new Option((r.data.nome || "Sem nome") + (r.data.utente ? " · " + r.data.utente : ""), r.id)));
+  sel.value = currentId || "";
+}
+function fill(data){
+  FIELDS.forEach(f => $(f).value = typeof data[f] === "string" ? data[f] : "");
+  dirty = false;
+  avisar("");
+  render();
+}
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+const discardOk = async () => !dirty || confirmar("Há alterações não guardadas. Continuar e perdê-las?", "Continuar");
+
+$("save").onclick = () => {
+  const data = values();
+  if (!data.nome.trim() && !data.utente.trim()) return avisar("Preenche pelo menos o nome ou o n.º de utente.");
+  const list = load();
+  let rec = list.find(r => r.id === currentId);
+  /* Se a identificação mudou, é outro utente: não substituir a ficha anterior */
+  const same = (a,b) => a.utente && b.utente ? a.utente.trim() === b.utente.trim() : a.nome.trim() === b.nome.trim();
+  if (!rec || !same(rec.data, data)){ rec = {id: newId()}; list.push(rec); }
+  rec.data = data;
+  if (store(list)){ currentId = rec.id; dirty = false; refresh(); avisar("Ficha guardada neste computador."); }
+};
+$("new").onclick = async () => { if (await discardOk()){ currentId = null; fill({visita: today()}); refresh(); } };
+$("saved").onchange = async e => {
+  const rec = load().find(r => r.id === e.target.value);
+  if (rec && await discardOk()){ currentId = rec.id; fill(rec.data); }
+  refresh();
+};
+$("del").onclick = async () => {
+  if (!currentId) return avisar("Escolhe primeiro uma ficha guardada.");
+  if (!await confirmar("Apagar definitivamente esta ficha?", "Apagar")) return;
+  if (store(load().filter(r => r.id !== currentId))){ currentId = null; fill({visita: today()}); refresh(); avisar("Ficha apagada."); }
+};
+$("wipe").onclick = async () => {
+  if (!await confirmar("Apagar definitivamente TODAS as fichas guardadas neste browser?", "Apagar tudo")) return;
+  if (store([])){ currentId = null; fill({visita: today()}); refresh(); avisar("Fichas apagadas."); }
+};
+$("exp").onclick = () => {
+  const list = load();
+  if (!list.length) return avisar("Não há fichas guardadas para exportar.");
+  const a = el("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(list, null, 1)], {type:"application/json"}));
+  a.download = "fichas-domicilio-" + today() + ".json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$("imp").onclick = () => $("file").click();
+$("file").onchange = async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const incoming = JSON.parse(await f.text());
+    const ok = incoming.filter(r => r && typeof r.id === "string" && r.data && FIELDS.every(k => ["string","undefined"].includes(typeof r.data[k])));
+    const list = load();
+    let added = 0;
+    ok.forEach(r => {
+      if (list.some(x => x.id === r.id)) return;   // nunca substitui fichas existentes
+      list.push(r); added++;
+    });
+    if (store(list)){ refresh(); avisar(added === 1 ? "1 ficha importada." : added + " fichas importadas."); }
+  } catch { avisar("Ficheiro inválido."); }
+  e.target.value = "";
+};
+
+function today(){
+  const d = new Date();
+  return new Date(d - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+$("form").addEventListener("input", () => { dirty = true; avisar(""); render(); });
+$("form").addEventListener("submit", e => e.preventDefault());
+$("guides").onchange = render;
+$("print").onclick = async () => {
+  if (!fits && !await confirmar("A ficha está INCOMPLETA: há texto cortado. Imprimir mesmo assim?", "Imprimir")) return;
+  window.print();
+};
+window.addEventListener("resize", scale);
+window.addEventListener("beforeunload", e => { if (dirty){ e.preventDefault(); e.returnValue = ""; } });
+
+fill({visita: today()});
+refresh();
+/* A folha mede-se com a letra final: volta a medir quando as letras do site acabarem de carregar */
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+})();
+</script>
+</body>
+</html>
