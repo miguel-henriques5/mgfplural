@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escalas do idoso</title>
+
+<!-- Ficha da ferramenta: lida pelo script de construção do site. -->
+<script type="application/json" id="mgf-ficha">
+{
+  "id": "escalas-idoso",
+  "titulo": "Escalas do idoso",
+  "descricao": "Escala de Depressão Geriátrica de Yesavage (GDS-15) e Mini Nutritional Assessment (MNA, triagem e forma completa): calculadoras para a consulta e para o domicílio.",
+  "resumo": "Yesavage (GDS-15) e MNA",
+  "area": "recursos-medicos",
+  "grupo": "escalas-e-calculadoras",
+  "icone": "idoso",
+  "autor": "Miguel Henriques",
+  "versao": "1.0",
+  "revisto": "2026-12-22",
+  "layout": "normal",
+  "corpo": "bancada",
+  "palavras": [
+    "idoso",
+    "geriatria",
+    "avaliação geriátrica",
+    "domicílio",
+    "Yesavage",
+    "GDS",
+    "GDS-15",
+    "depressão geriátrica",
+    "depressão no idoso",
+    "MNA",
+    "MNA-SF",
+    "Mini Nutritional Assessment",
+    "Minimal Nutrition Assessment",
+    "avaliação nutricional",
+    "desnutrição",
+    "malnutrição",
+    "perímetro da perna"
+  ],
+  "bibliografia": [
+    "GDS-15: Sheikh JI, Yesavage JA. Geriatric Depression Scale (GDS): recent evidence and development of a shorter version. Clin Gerontol. 1986;5(1–2):165–173.",
+    "GDS-15: Apóstolo JLA, et al. Contribuição para a adaptação da Geriatric Depression Scale-15 para a língua portuguesa. Rev Enf Ref. 2014;4(3):65–73.",
+    "GDS-15: Apóstolo JLA, et al. Exploring a capacity to screen of the European Portuguese version of the 15-item Geriatric Depression Scale. Rev Psicopatol Psicol Clin. 2018. https://revistas.uned.es/index.php/RPPC/article/view/21050",
+    "GDS-15: Justo-Henriques SI, et al. Reliability and validity of the Geriatric Depression Scale in a sample of Portuguese older adults with mild-to-moderate cognitive impairment. 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC10452844",
+    "GDS: Yesavage JA. Geriatric Depression Scale (domínio público da escala original). https://web.stanford.edu/~yesavage/GDS.html",
+    "MNA: Vellas B, et al. Overview of the MNA® — its history and challenges. J Nutr Health Aging. 2006;10:456–465.",
+    "MNA: Kaiser MJ, et al. Validation of the Mini Nutritional Assessment Short-Form (MNA®-SF): a practical tool for identification of nutritional status. J Nutr Health Aging. 2009;13:782–788.",
+    "MNA: Société des Produits Nestlé S.A. Formulários MNA® em português e condições de utilização. https://mna-elderly.com/mna-forms"
+  ]
+}
+</script>
+
+<!-- Só para pré-visualizar este ficheiro. O site e a versão descarregável já trazem estes estilos e o MGF.js. -->
+<link rel="stylesheet" href="../../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../../assets/css/ferramenta.css">
+<script src="../../../../assets/js/ferramenta.js"></script>
+
+<style data-mgf="ferramenta">
+.ei-grelha { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 14px; }
+.ei-seccao { font-size: 19px; font-weight: 800; margin: 8px 0 10px; }
+.ei-seccao span { font-family: var(--letra-texto); font-size: 15px; font-weight: 400; color: var(--cor-texto-3); margin-left: 6px; }
+#mna-abrir { justify-content: center; }
+.ei-f { margin: 0; font-size: 15px; font-weight: 700; color: var(--cor-texto-2); }
+</style>
+</head>
+<body>
+<main class="mgf-ferramenta" id="ferramenta">
+  <div class="mgf-separadores" role="tablist" aria-label="Escalas">
+    <button type="button" class="mgf-separador" role="tab" id="sep-gds" aria-controls="painel-gds" aria-selected="true">Yesavage (GDS-15)</button>
+    <button type="button" class="mgf-separador" role="tab" id="sep-mna" aria-controls="painel-mna" aria-selected="false">MNA — nutrição</button>
+  </div>
+  <section class="mgf-painel" id="painel-gds" role="tabpanel" aria-labelledby="sep-gds" data-escala="gds">
+    <div class="mgf-titulo-escala">
+      <h2>Escala de Depressão Geriátrica de Yesavage (GDS-15)</h2>
+      <p>Calculadora de pontuação: 15 perguntas de Sim ou Não</p>
+    </div>
+    <div class="mgf-bancada">
+    <div class="mgf-comandos">
+    <p class="mgf-nota"><strong>Quando aplicar.</strong> Rastreio de depressão na pessoa idosa, em consulta ou no domicílio. Só tem respostas Sim ou Não e quase não pergunta por sintomas físicos, por isso adapta-se melhor a esta idade do que a HADS. Lê as perguntas em voz alta se for preciso.</p>
+    <p class="mgf-direitos"><strong>Direitos de autor.</strong> A escala original é de domínio público, mas a tradução portuguesa validada pede contacto com o autor. Mostramos só o tema de cada pergunta: lê a pergunta no <a href="https://www.esenfc.pt/en/download/21420/VbWTs3Y6e0mnQEXCH9DZ" target="_blank" rel="noopener">formulário de João Apóstolo (ESEnfC)</a> e marca aqui a resposta. A cotação invertida já está feita.</p>
+    <div class="ei-grelha">
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">1. Satisfação com a vida</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="gds1" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Sim</span></label>
+        <label class="mgf-opcao"><input type="radio" name="gds1" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Não</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">2. Abandono de atividades e interesses</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="gds2" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Sim</span></label>
+        <label class="mgf-opcao"><input type="radio" name="gds2" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Não</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">3. Vida vazia</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="gds3" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Sim</span></label>
+        <label class="mgf-opcao"><input type="radio" name="gds3" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Não</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">4. Aborrecimento</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="gds4" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Sim</span></label>
+        <label class="mgf-opcao"><input type="radio" name="gds4" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Não</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">5. Boa disposição</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="gds5" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Sim</span></label>
+        <label class="mgf-opcao"><input type="radio" name="gds5" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Não</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">6. Medo de que algo de mau aconteça</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="gds6" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Sim</span></label>
+        <label class="mgf-opcao"><input type="radio" name="gds6" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Não</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">7. Felicidade</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="gds7" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Sim</span></label>
+        <label class="mgf-opcao"><input type="radio" name="gds7" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Não</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">8. Desamparo</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="gds8" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Sim</span></label>
+        <label class="mgf-opcao"><input type="radio" name="gds8" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Não</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">9. Preferência por ficar em casa</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="gds9" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Sim</span></label>
+        <label class="mgf-opcao"><input type="radio" name="gds9" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Não</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">10. Queixas de memória</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="gds10" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Sim</span></label>
+        <label class="mgf-opcao"><input type="radio" name="gds10" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Não</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">11. Gosto por estar vivo</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="gds11" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Sim</span></label>
+        <label class="mgf-opcao"><input type="radio" name="gds11" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Não</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">12. Sentimento de inutilidade</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="gds12" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Sim</span></label>
+        <label class="mgf-opcao"><input type="radio" name="gds12" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Não</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">13. Energia</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="gds13" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Sim</span></label>
+        <label class="mgf-opcao"><input type="radio" name="gds13" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Não</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">14. Falta de esperança</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="gds14" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Sim</span></label>
+        <label class="mgf-opcao"><input type="radio" name="gds14" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Não</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">15. Comparação com os outros</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="gds15" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Sim</span></label>
+        <label class="mgf-opcao"><input type="radio" name="gds15" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Não</span></label>
+      </div>
+    </fieldset>
+    </div>
+    </div>
+    <div class="mgf-resposta">
+    <div class="mgf-resultado">
+      <div class="mgf-resultado-topo">
+        <h3>Pontuação GDS-15</h3>
+        <div class="mgf-pontuacao" id="gds-pontuacao" aria-live="polite">0<small>/15</small></div>
+      </div>
+      <div class="mgf-resultado-corpo">
+        <div class="mgf-barra" aria-hidden="true"><span id="gds-barra"></span></div>
+        <div class="mgf-interp" id="gds-interp" aria-live="polite" hidden></div>
+        <div class="mgf-tabela-caixa"><table class="mgf-tabela">
+          <thead><tr><th scope="col">Pontuação</th><th scope="col">Rastreio</th><th scope="col">O que fazer</th></tr></thead>
+          <tbody>
+            <tr><td class="mgf-nivel-normal">0 – 4</td><td>Negativo</td><td>Repete se surgirem queixas ou mudanças de vida</td></tr>
+            <tr><td class="mgf-nivel-atencao">5 – 15</td><td>Positivo</td><td>Entrevista clínica para confirmar ou excluir depressão</td></tr>
+          </tbody>
+        </table></div>
+        <p class="mgf-nota"><strong>Ponto de corte.</strong> Nos cuidados de saúde primários portugueses, 5 ou mais teve sensibilidade de 95,7 % e especificidade de 52,6 %: apanha quase todos os casos, mas dá muitos falsos positivos. Em pessoas com défice cognitivo ligeiro a moderado, o melhor corte foi 9 ou mais (90 % e 62 %).</p>
+        <p class="mgf-nota" data-nivel="atencao"><strong>A escala não pergunta por ideação suicida.</strong> Pergunta sempre diretamente, seja qual for a pontuação.</p>
+      </div>
+    </div>
+    <div class="mgf-botoes">
+      <button type="button" class="mgf-botao" data-acao="limpar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 3 3 8 8 8"/></svg>Limpar</button>
+      <button type="button" class="mgf-botao" data-acao="imprimir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>Imprimir</button>
+      <button type="button" class="mgf-botao mgf-botao-principal" data-acao="copiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copiar resultado</button>
+    </div>
+    </div>
+    </div>
+  </section>
+  <section class="mgf-painel" id="painel-mna" role="tabpanel" aria-labelledby="sep-mna" hidden>
+    <div class="mgf-titulo-escala">
+      <h2>Mini Nutritional Assessment (MNA)</h2>
+      <p>Calculadora de pontuação: triagem e avaliação do estado nutricional a partir dos 65 anos</p>
+    </div>
+    <div class="mgf-bancada">
+    <div class="mgf-comandos">
+    <p class="mgf-nota"><strong>Quando aplicar.</strong> Rastreio de desnutrição a partir dos 65 anos, muito útil no domicílio. Começa pela triagem (A a F). Se der 11 ou menos, completa a avaliação global (G a R).</p>
+    <p class="mgf-direitos"><strong>Direitos de autor.</strong> MNA® é marca registada da Société des Produits Nestlé S.A. Esta é só a calculadora: mostramos o tema de cada pergunta. Aplica o formulário oficial em português, gratuito para clínicos (<a href="https://www.mna-elderly.com/sites/default/files/2024-10/MNA_AU2.0_por-PT_nonMapi.pdf" target="_blank" rel="noopener">forma reduzida</a> ou <a href="https://www.mna-elderly.com/sites/default/files/2024-10/Long-MNA_AU1.0_%20por-PT_nonMapi.pdf" target="_blank" rel="noopener">forma completa</a>), e introduz aqui os pontos.</p>
+    <h3 class="ei-seccao">Triagem <span>A a F, máximo 14 pontos</span></h3>
+    <div class="ei-grelha">
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">A. Ingestão alimentar</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="mnaA" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaA" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">1</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaA" value="2"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">2</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">B. Perda de peso</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="mnaB" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaB" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">1</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaB" value="2"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">2</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaB" value="3"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">3</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">C. Mobilidade</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="mnaC" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaC" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">1</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaC" value="2"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">2</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">D. Stress psicológico ou doença aguda</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="mnaD" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaD" value="2"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">2</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">E. Problemas neuropsicológicos</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="mnaE" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaE" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">1</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaE" value="2"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">2</span></label>
+      </div>
+    </fieldset>
+    </div>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">F. Índice de massa corporal</legend>
+      <div class="mgf-cartao-corpo">
+        <div class="mgf-campos">
+          <label class="mgf-campo">Peso (kg)<input type="text" id="mna-peso" inputmode="decimal" autocomplete="off" placeholder="Ex.: 62,5"></label>
+          <label class="mgf-campo">Altura (cm)<input type="text" id="mna-altura" inputmode="decimal" autocomplete="off" placeholder="Ex.: 160"></label>
+          <label class="mgf-campo">Sem IMC: perímetro da perna (cm)<input type="text" id="mna-perna" inputmode="decimal" autocomplete="off" placeholder="Ex.: 32"></label>
+        </div>
+        <p class="ei-f" id="mna-f" aria-live="polite">Escreve o peso e a altura. Se não os conseguires medir, usa o perímetro da perna.</p>
+      </div>
+    </fieldset>
+    <div id="mna-global" hidden>
+    <h3 class="ei-seccao">Avaliação global <span>G a R, máximo 16 pontos</span></h3>
+    <div class="ei-grelha">
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">G. Vive na sua casa</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="mnaG" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaG" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">1</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">H. Mais de 3 medicamentos por dia</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="mnaH" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaH" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">1</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">I. Lesões da pele ou escaras</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="mnaI" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaI" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">1</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">J. Refeições por dia</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="mnaJ" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaJ" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">1</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaJ" value="2"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">2</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">K. Consumo de proteínas</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="mnaK" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaK" value="0.5"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0,5</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaK" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">1</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">L. Fruta ou hortícolas</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="mnaL" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaL" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">1</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">M. Líquidos por dia</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="mnaM" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaM" value="0.5"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0,5</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaM" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">1</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">N. Autonomia a comer</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="mnaN" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaN" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">1</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaN" value="2"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">2</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">O. Opinião sobre a sua nutrição</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="mnaO" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaO" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">1</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaO" value="2"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">2</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">P. Saúde comparada com os da mesma idade</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="mnaP" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaP" value="0.5"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0,5</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaP" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">1</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaP" value="2"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">2</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">Q. Perímetro do braço</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="mnaQ" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaQ" value="0.5"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0,5</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaQ" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">1</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="mgf-cartao">
+      <legend class="mgf-cartao-titulo">R. Perímetro da perna</legend>
+      <div class="mgf-cartao-corpo mgf-em-linha">
+        <label class="mgf-opcao"><input type="radio" name="mnaR" value="0"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">0</span></label>
+        <label class="mgf-opcao"><input type="radio" name="mnaR" value="1"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">1</span></label>
+      </div>
+    </fieldset>
+    </div>
+    </div>
+    <button type="button" class="mgf-botao" id="mna-abrir" aria-expanded="false" aria-controls="mna-global">Fazer também a avaliação global (G a R)</button>
+    </div>
+    <div class="mgf-resposta">
+    <div class="mgf-resultado">
+      <div class="mgf-resultado-topo">
+        <h3>Pontuação MNA</h3>
+        <div class="mgf-pontuacao" id="mna-pontuacao" aria-live="polite">0<small>/14</small></div>
+      </div>
+      <div class="mgf-resultado-corpo">
+        <div class="mgf-barra" aria-hidden="true"><span id="mna-barra"></span></div>
+        <div class="mgf-interp" id="mna-interp" aria-live="polite" hidden></div>
+        <div class="mgf-tabela-caixa"><table class="mgf-tabela">
+          <thead><tr><th scope="col">Triagem (A a F)</th><th scope="col">Estado nutricional</th></tr></thead>
+          <tbody>
+            <tr><td class="mgf-nivel-normal">12 – 14</td><td>Normal</td></tr>
+            <tr><td class="mgf-nivel-atencao">8 – 11</td><td>Risco de desnutrição</td></tr>
+            <tr><td class="mgf-nivel-alerta">0 – 7</td><td>Desnutrição</td></tr>
+          </tbody>
+        </table></div>
+        <div class="mgf-tabela-caixa"><table class="mgf-tabela">
+          <thead><tr><th scope="col">Total (A a R)</th><th scope="col">Estado nutricional</th></tr></thead>
+          <tbody>
+            <tr><td class="mgf-nivel-normal">24 – 30</td><td>Normal</td></tr>
+            <tr><td class="mgf-nivel-atencao">17 – 23,5</td><td>Risco de desnutrição</td></tr>
+            <tr><td class="mgf-nivel-alerta">Menos de 17</td><td>Desnutrição</td></tr>
+          </tbody>
+        </table></div>
+        <p class="mgf-nota" data-nivel="info"><strong>Se houver risco ou desnutrição.</strong> Procura causas tratáveis: dentes e deglutição, medicação, depressão, demência, isolamento, dificuldade em comprar ou cozinhar, doença aguda ou tumor. Regista o peso, reforça a alimentação com a equipa e a família, e pondera referenciar a nutrição.</p>
+      </div>
+    </div>
+    <div class="mgf-botoes">
+      <button type="button" class="mgf-botao" data-acao="limpar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 3 3 8 8 8"/></svg>Limpar</button>
+      <button type="button" class="mgf-botao" data-acao="imprimir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>Imprimir</button>
+      <button type="button" class="mgf-botao mgf-botao-principal" data-acao="copiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copiar resultado</button>
+    </div>
+    </div>
+    </div>
+  </section>
+</main>
+
+<script data-mgf="ferramenta">
+(function () {
+  "use strict";
+  var raiz = document.getElementById("ferramenta");
+  MGF.separadores(raiz);
+
+  MGF.escalas(raiz, {
+    gds: {
+      max: 15, titulo: "GDS-15 — Escala de Depressão Geriátrica (Yesavage)",
+      interp: function (s) {
+        if (s <= 4) return ["normal", "<strong>Rastreio negativo</strong> (" + s + (s === 1 ? " ponto)" : " pontos)")];
+        return ["atencao", "<strong>Rastreio positivo</strong> (" + s + " pontos) — fazer entrevista clínica para confirmar ou excluir depressão"];
+      }
+    }
+  });
+
+  /* ---------- MNA: triagem A–F (14) e avaliação global G–R (16) ---------- */
+  var p = document.getElementById("painel-mna");
+  var TRIAGEM = ["A", "B", "C", "D", "E"], GLOBAL = ["G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R"];
+  function id(x) { return document.getElementById(x); }
+  var interp = id("mna-interp"), aberto = false;   // aberto: a pessoa pediu a avaliação global
+  function numero(x) { var t = id(x).value.trim().replace(",", "."); return /^\d+(\.\d+)?$/.test(t) ? parseFloat(t) : NaN; }
+  function soma(letras) {
+    var s = 0, n = 0;
+    letras.forEach(function (l) { var r = p.querySelector('input[name="mna' + l + '"]:checked'); if (r) { s += parseFloat(r.value); n++; } });
+    return { soma: s, completo: n === letras.length, faltam: letras.length - n };
+  }
+  /* Item F: IMC (F1) ou, só se não houver IMC, perímetro da perna (F2) */
+  function itemF() {
+    var peso = numero("mna-peso"), alt = numero("mna-altura"), perna = numero("mna-perna");
+    if (!isNaN(alt) && alt > 0 && alt < 3) alt *= 100;   // altura escrita em metros
+    if (!isNaN(peso) && !isNaN(alt)) {
+      if (peso < 20 || peso > 300 || alt < 100 || alt > 230) return { erro: "Confirma o peso (kg) e a altura (cm)." };
+      var imc = peso / Math.pow(alt / 100, 2);
+      return { pontos: imc < 19 ? 0 : imc < 21 ? 1 : imc < 23 ? 2 : 3, texto: "IMC " + imc.toFixed(1).replace(".", ",") + " kg/m²", imc: true };
+    }
+    if (!isNaN(perna)) {
+      if (perna < 10 || perna > 80) return { erro: "Confirma o perímetro da perna (cm)." };
+      return { pontos: perna < 31 ? 0 : 3, texto: "Perímetro da perna " + MGF.decimal(perna) + " cm", imc: false };
+    }
+    return null;
+  }
+  function pts(n) { return MGF.decimal(n) + (n === 1 ? " ponto" : " pontos"); }
+  function mostrar(nivel, html) { interp.dataset.nivel = nivel; interp.innerHTML = html; interp.hidden = false; }
+  var ultimo = null;
+  function calcular() {
+    MGF.marcar(p);
+    var t = soma(TRIAGEM), f = itemF(), temF = !!f && !f.erro;
+    id("mna-f").textContent = !f ? "Escreve o peso e a altura. Se não os conseguires medir, usa o perímetro da perna."
+      : f.erro ? f.erro : f.texto + ": " + pts(f.pontos) + ".";
+    var triagem = t.soma + (temF ? f.pontos : 0), completa = t.completo && temF;
+    var verGlobal = aberto || (completa && triagem <= 11);
+    id("mna-global").hidden = !verGlobal;
+    id("mna-abrir").hidden = verGlobal;
+    id("mna-abrir").setAttribute("aria-expanded", verGlobal ? "true" : "false");
+    var g = soma(GLOBAL), comecou = verGlobal && g.faltam < GLOBAL.length;
+    var total = triagem + (comecou ? g.soma : 0), max = comecou ? 30 : 14;
+    id("mna-pontuacao").innerHTML = MGF.decimal(total) + "<small>/" + max + "</small>";
+    id("mna-barra").style.width = (total / max * 100) + "%";
+    interp.hidden = true; interp.innerHTML = ""; ultimo = null;
+    if (!completa) return;
+    var linha = "Triagem: " + MGF.decimal(triagem) + "/14 — ";
+    var rt = triagem >= 12 ? ["normal", "Estado nutricional normal"] : triagem >= 8 ? ["atencao", "Risco de desnutrição"] : ["alerta", "Desnutrição"];
+    ultimo = { triagem: linha + rt[1], f: f.texto };
+    if (!comecou) {
+      mostrar(rt[0], "<strong>" + rt[1] + "</strong> (triagem " + MGF.decimal(triagem) + "/14)" + (triagem <= 11 ? " — completa a avaliação global (G a R)" : " — não é preciso continuar"));
+      return;
+    }
+    if (!f.imc) { mostrar(rt[0], "<strong>" + rt[1] + "</strong> (triagem " + MGF.decimal(triagem) + "/14) — a forma completa só se pontua com o IMC no item F"); return; }
+    if (!g.completo) { mostrar("info", "<strong>Triagem: " + rt[1].toLowerCase() + "</strong> (" + MGF.decimal(triagem) + "/14) — " + (g.faltam === 1 ? "falta 1 item" : "faltam " + g.faltam + " itens") + " da avaliação global"); return; }
+    var r = total >= 24 ? ["normal", "Estado nutricional normal"] : total >= 17 ? ["atencao", "Risco de desnutrição"] : ["alerta", "Desnutrição"];
+    ultimo.total = "Total: " + MGF.decimal(total) + "/30 — " + r[1];
+    mostrar(r[0], "<strong>" + r[1] + "</strong> (total " + MGF.decimal(total) + "/30; triagem " + MGF.decimal(triagem) + "/14)");
+  }
+  p.addEventListener("change", calcular);
+  p.addEventListener("input", calcular);
+  id("mna-abrir").addEventListener("click", function () { aberto = true; calcular(); });
+  p.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-acao]");
+    if (!b) return;
+    if (b.dataset.acao === "limpar") {
+      p.querySelectorAll("input").forEach(function (i) { if (i.type === "radio") i.checked = false; else i.value = ""; });
+      aberto = false; calcular();
+    } else if (b.dataset.acao === "imprimir") window.print();
+    else if (b.dataset.acao === "copiar") {
+      var t = "MNA — Mini Nutritional Assessment\n";
+      t += ultimo ? ultimo.triagem + "\n" + (ultimo.total ? ultimo.total + "\n" : "") + ultimo.f : "Triagem incompleta: responde aos itens A a F.";
+      MGF.copiar(t, b);
+    }
+  });
+  calcular();
+})();
+</script>
+</body>
+</html>
