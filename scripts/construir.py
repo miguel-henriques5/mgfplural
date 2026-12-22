@@ -670,6 +670,8 @@ def barra_completa(f, prefixo, autonomo):
                   "que exportas (cópias de segurança, listas) em locais sem segurança. Num computador partilhado, apaga os dados no fim.</p>")
     b = f.get("barra", {})
     lado = b.get("lado", "direita")
+    n = len(f["bibliografia"])
+    biblio = f'<details><summary>Bibliografia · {n} referência{"" if n == 1 else "s"}</summary><ol>{refs}</ol></details>' if n else ""
     if lado not in ("direita", "esquerda") or not isinstance(b.get("acima", 0), int):
         erro(f"{f['id']}: «barra» inválida na ficha: {b}")
     pos = f' data-lado="{lado}" style="--bc-acima:{b.get("acima", 0)}px"'
@@ -684,7 +686,7 @@ def barra_completa(f, prefixo, autonomo):
 <h2>{e(f["titulo"])}</h2>
 <p class="bc-meta">Criado por {e(f["autor"])} · v{e(f["versao"])} · revisto a {data_pt(f["revisto"])} · licença MIT</p>
 <p class="bc-aviso">{"" if f.get("aviso_clinico") is False else AVISO_CLINICO + " "}{"Os dados que guardas ficam só neste computador (ver em baixo)." if f.get("dados_no_browser") else AVISO_PRIVACIDADE}</p>
-{fotos}<details><summary>Bibliografia · {len(f["bibliografia"])} referência{"" if len(f["bibliografia"]) == 1 else "s"}</summary><ol>{refs}</ol></details>
+{fotos}{biblio}
 <h3>Encontraste um erro?</h3>
 <p>Escreve-nos e corrigimos juntos: <a href="{assunto_feedback(f)}">{SITE["email"]}</a> · <button type="button" class="bc-copiar" data-copiar="{SITE["email"]}">Copiar endereço</button></p>
 <p><a href="{inicio}"{' target="_blank" rel="noopener"' if autonomo else ''}>Todas as ferramentas do MGF no Plural</a></p>
@@ -1080,6 +1082,9 @@ ESCALAS_NAO_INCLUIDAS = [
     ("STOP-Bang", "Só a calculadora de pontuação. O uso precisa de autorização dos autores.", "https://www.stopbang.ca/", "Site oficial"),
     ("GPCOG", "Só a calculadora de pontuação. É gratuito para clínicos, mas não pode ser alterado e não tem versão portuguesa no site oficial.", "https://gpcog.com.au/", "Site oficial"),
     ("Mini-Cog", "Só a calculadora de pontuação. Uso clínico livre, mas não pode ser modificado.", "https://mini-cog.com/", "Site oficial"),
+    ("GDS-15 (Escala de Depressão Geriátrica de Yesavage)", "Só a calculadora de pontuação, com o tema de cada pergunta. A escala original é de domínio público, mas a tradução portuguesa validada pede contacto com o autor.", "https://www.esenfc.pt/en/download/21420/VbWTs3Y6e0mnQEXCH9DZ", "Formulário português (ESEnfC)"),
+    ("MNA (Mini Nutritional Assessment)", "Só a calculadora de pontuação, com o tema de cada pergunta. Marca registada da Nestlé: os clínicos podem usar o formulário original, mas não o alterar.", "https://mna-elderly.com/mna-forms", "Formulários oficiais"),
+    ("IIFE-5 (Índice Internacional de Função Erétil)", "Só a calculadora de pontuação, com o tema de cada pergunta. Não encontrámos autorização para reproduzir o texto.", "https://www.elsevier.es/es-revista-revista-internacional-andrologia-262-pdf-download-X1698031X1103052X", "Validação portuguesa"),
     ("M-CHAT", "Só a indicação de quando aplicar e a contagem das falhas (por número de item, na Saúde infantil e juvenil). O texto das perguntas não é reproduzido: a reprodução eletrónica precisa de autorização.", "https://mchatscreen.com/", "Site oficial (versão M-CHAT-R/F)"),
 ]
 
