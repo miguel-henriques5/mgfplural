@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contraceção</title>
+
+<!-- Ficha da ferramenta: lida pelo script de construção do site. -->
+<script type="application/json" id="mgf-ficha">
+{
+  "id": "contracecao",
+  "titulo": "Contraceção",
+  "descricao": "Escolhe as situações clínicas da mulher e vê que métodos contracetivos pode usar, com as categorias 1 a 4 da OMS. Inclui cada método em detalhe (indicações, contraindicações, eficácia, duração, início), a contraceção de emergência, o que fazer nos esquecimentos, as interações e o que está disponível em Portugal e no SNS. Baseada no Consenso sobre Contraceção adotado pela DGS.",
+  "resumo": "Que método pode usar, contraindicações e o que há no SNS",
+  "area": "recursos-medicos",
+  "grupo": "cabulas",
+  "icone": "mulher",
+  "autor": "Miguel Henriques",
+  "versao": "1.0",
+  "revisto": "2026-12-28",
+  "layout": "normal",
+  "ordem": 5,
+  "palavras": [
+    "contraceção",
+    "contracepção",
+    "contracetivo",
+    "anticoncecional",
+    "pílula",
+    "pílula do dia seguinte",
+    "contraceção de emergência",
+    "planeamento familiar",
+    "critérios de elegibilidade",
+    "OMS",
+    "implante",
+    "Implanon",
+    "etonogestrel",
+    "SIU",
+    "Mirena",
+    "Kyleena",
+    "Jaydess",
+    "DIU",
+    "cobre",
+    "adesivo",
+    "anel vaginal",
+    "injetável",
+    "medroxiprogesterona",
+    "desogestrel",
+    "drospirenona",
+    "ulipristal",
+    "levonorgestrel",
+    "preservativo",
+    "laqueação",
+    "vasectomia",
+    "esquecimento da pílula",
+    "enxaqueca com aura",
+    "pós-parto",
+    "amamentação",
+    "LARC",
+    "SNS"
+  ],
+  "bibliografia": [
+    "Sociedade Portuguesa da Contraceção, Sociedade Portuguesa de Ginecologia e Sociedade Portuguesa de Medicina da Reprodução. Consenso sobre Contraceção 2020. Versão adotada pela Direção-Geral da Saúde (2023)."
+  ],
+  "corpo": "bancada"
+}
+</script>
+
+<!-- Só para pré-visualizar este ficheiro. O site e a versão descarregável já trazem estes estilos e o MGF.js. -->
+<link rel="stylesheet" href="../../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../../assets/css/ferramenta.css">
+<script src="../../../../assets/js/ferramenta.js"></script>
+
+<style data-mgf="ferramenta">
+/* Contraceção */
+.ct-rotulo { font-size: 15px; font-weight: 700; margin: 0 0 6px; }
+.ct-escolha { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; align-items: start; margin: 0 0 12px; }
+.ct-escolha select, .ct-escolha input { width: 100%; }
+.ct-sugestoes { list-style: none; margin: 6px 0 0; padding: 0; border: 1px solid var(--cor-linha); border-radius: var(--raio-p); background: var(--cor-branco); max-height: 300px; overflow-y: auto; }
+.ct-sugestoes li + li { border-top: 1px solid var(--cor-linha-suave); }
+.ct-sugestoes button { font: inherit; font-size: 15px; text-align: left; width: 100%; min-height: 44px; padding: 8px 12px; background: none; border: 0; color: var(--cor-tinta); cursor: pointer; }
+.ct-sugestoes button:hover, .ct-sugestoes button:focus-visible { background: var(--cor-menta-clara); outline: none; }
+.ct-sugestoes .ct-nada { padding: 10px 12px; font-size: 15px; color: var(--cor-texto-3); }
+.ct-escolhidas { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.ct-escolhidas button { font: inherit; font-size: 14px; font-weight: 700; text-align: left; min-height: 40px; padding: 6px 12px; border-radius: var(--raio-p); border: 1px solid var(--cor-verde-medio); background: var(--cor-menta-clara); color: var(--cor-verde-fundo); cursor: pointer; }
+.ct-escolhidas button:hover { border-color: var(--cor-verde-fundo); }
+.ct-escolhidas .ct-limpar { background: var(--cor-branco); border-color: var(--cor-linha); color: var(--cor-verde); }
+.ct-escolhidas button:focus-visible { outline: 3px solid var(--cor-menta); outline-offset: 2px; }
+.ct-linhas { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ct-linha { display: grid; grid-template-columns: 52px minmax(150px, 210px) 1fr; gap: 4px 14px; align-items: center; padding: 10px 14px 10px 10px; background: var(--cor-branco); border: 1px solid var(--cor-linha-suave); border-radius: var(--raio-p); }
+.ct-linha strong { font-size: 16px; }
+.ct-linha .ct-estado { display: block; font-size: 14px; color: var(--cor-texto-3); }
+.ct-linha .ct-motivos { font-size: 15px; line-height: 1.45; color: var(--cor-texto-2); }
+.ct-linha .ct-motivos p { margin: 0; }
+.ct-cat { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 8px; border: 1px solid; font-weight: 700; font-size: 16px; }
+.ct-linha > .ct-cat { min-width: 44px; height: 44px; font-size: 20px; justify-self: center; }
+.ct-cat[data-c="1"] { background: var(--clin-normal-fundo); color: var(--clin-normal); border-color: var(--clin-normal-borda); }
+.ct-cat[data-c="2"] { background: var(--clin-info-fundo); color: var(--clin-info); border-color: var(--clin-info-borda); }
+.ct-cat[data-c="3"] { background: var(--clin-elevado-fundo); color: var(--clin-elevado); border-color: var(--clin-elevado-borda); }
+.ct-cat[data-c="4"] { background: var(--clin-alerta-fundo); color: var(--clin-alerta); border-color: var(--clin-alerta-borda); }
+.ct-cat[data-c="0"] { background: var(--cor-papel); color: var(--cor-texto-3); border-color: var(--cor-linha); }
+.ct-legenda { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 12px 0 0; padding: 0; font-size: 14px; color: var(--cor-texto-2); }
+.ct-corpo { display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.5; }
+.ct-corpo p, .ct-corpo .mgf-nota, .ct-corpo .mgf-tabela-caixa { margin: 0; }
+.ct-corpo h4 { font-size: 16px; margin: 4px 0 0; }
+.ct-dados { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 6px 14px; margin: 0; }
+.ct-dados dt { font-weight: 700; color: var(--cor-texto-2); }
+.ct-dados dd { margin: 0; }
+.ct-lista { margin: 0; padding-left: 18px; }
+.ct-lista li { margin: 0 0 4px; }
+.ct-contra { display: flex; flex-direction: column; gap: 10px; }
+.ct-contra h5 { font-size: 15px; margin: 0 0 4px; display: flex; gap: 8px; align-items: center; }
+.ct-contra ul { margin: 0; padding-left: 18px; font-size: 15px; }
+.ct-tabela tbody th { text-align: left; font-weight: 700; background: none; color: var(--cor-tinta); font-size: 15px; text-transform: none; letter-spacing: 0; border-bottom: 1px solid var(--cor-linha-suave); padding: 8px 12px; vertical-align: top; min-width: 130px; }
+.ct-tabela td { min-width: 90px; }
+.ct-tabela small { font-weight: 400; color: var(--cor-texto-3); }
+.ct-fonte { font-size: 14px; color: var(--cor-texto-3); margin: 0; }
+#ct-eficacia { margin: 0 0 16px; }
+#ct-eficacia .ct-fonte { margin-top: 6px; }
+@media (max-width: 700px) {
+  .ct-linha { grid-template-columns: 52px 1fr; }
+  .ct-linha .ct-motivos { grid-column: 1 / -1; padding-left: 6px; }
+  .ct-dados { grid-template-columns: 1fr; gap: 2px; }
+  .ct-dados dd { margin-bottom: 8px; }
+  .ct-tab3 thead { display: none; }
+  .ct-tab3 tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--cor-linha-suave); }
+  .ct-tab3 tbody th, .ct-tab3 td { display: block; padding: 0 4px; border: 0; min-width: 0; }
+  .ct-tab3 td:nth-child(2) { font-weight: 700; color: var(--cor-texto-2); }
+}
+@media print {
+  .ct-escolha, .ct-limpar { display: none !important; }
+}
+</style>
+</head>
+<body>
+<main class="mgf-ferramenta" id="ferramenta">
+  <div class="mgf-bancada mgf-bancada-guia">
+  <div class="mgf-comandos">
+    <p class="mgf-guia-intro">Junta as situações da mulher e vê que métodos pode usar. Mais abaixo tens cada método em detalhe.</p>
+    <div class="mgf-guia-controlos">
+      <label class="mgf-pesquisa" for="ct-pesquisa"><span class="mgf-so-leitor">Pesquisar na cábula</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.6-4.6"/></svg>
+        <input type="search" id="ct-pesquisa" placeholder="Pesquisar nas fichas (ex.: anel)" autocomplete="off">
+      </label>
+      <div>
+        <p class="ct-rotulo" id="ct-rotulo-tipo">Mostrar</p>
+        <div class="mgf-filtros" id="ct-filtros" role="group" aria-labelledby="ct-rotulo-tipo">
+          <button type="button" data-tipo="" aria-pressed="true">Tudo</button>
+          <button type="button" data-tipo="situacao" aria-pressed="false">Que métodos pode usar</button>
+          <button type="button" data-tipo="metodo" aria-pressed="false">Métodos</button>
+          <button type="button" data-tipo="emergencia" aria-pressed="false">Emergência</button>
+          <button type="button" data-tipo="pratica" aria-pressed="false">Na prática</button>
+          <button type="button" data-tipo="disponivel" aria-pressed="false">Disponível em Portugal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mgf-resposta">
+    <section class="mgf-seccao" data-sec="situacao" aria-labelledby="ct-t-sit">
+      <div class="mgf-seccao-titulo"><h3 id="ct-t-sit">Que métodos pode usar?</h3><span>categorias da OMS</span></div>
+      <div class="ct-escolha">
+        <label class="mgf-campo" for="ct-situacao">Situação clínica
+          <select id="ct-situacao"><option value="">Escolher da lista…</option></select>
+        </label>
+        <div>
+          <label class="mgf-campo" for="ct-procura">Ou procurar pelo nome
+            <input type="search" id="ct-procura" placeholder="ex.: enxaqueca, HTA, amamentar" autocomplete="off">
+          </label>
+          <ul class="ct-sugestoes" id="ct-sugestoes" aria-label="Situações encontradas" hidden></ul>
+        </div>
+      </div>
+      <div class="ct-escolhidas" id="ct-escolhidas" hidden></div>
+      <div id="ct-quadro" aria-live="polite"></div>
+      <ul class="ct-legenda" aria-label="Legenda das categorias">
+        <li><span class="ct-cat" data-c="1">1</span> Sem restrições</li><li><span class="ct-cat" data-c="2">2</span> Pode usar</li>
+        <li><span class="ct-cat" data-c="3">3</span> Evitar, salvo sem alternativa</li><li><span class="ct-cat" data-c="4">4</span> Não usar</li>
+      </ul>
+    </section>
+
+    <section class="mgf-seccao" data-sec="metodo" aria-labelledby="ct-t-met">
+      <div class="mgf-seccao-titulo"><h3 id="ct-t-met">Métodos</h3><span>do mais ao menos eficaz</span></div>
+      <div id="ct-eficacia"><div class="mgf-tabela-caixa"><table class="mgf-tabela ct-tabela "><caption class="mgf-so-leitor">Eficácia, duração e acesso</caption><thead><tr><th scope="col">Método</th><th scope="col">Uso corrente</th><th scope="col">Uso correto</th><th scope="col">Frequência ou duração</th><th scope="col">SNS</th></tr></thead><tbody><tr><th scope="row">Implante</th><td>0,05 %</td><td>0,05 %</td><td>3 anos</td><td>Sim</td></tr><tr><th scope="row">Vasectomia</th><td>0,15 %</td><td>0,10 %</td><td>Definitiva</td><td>—</td></tr><tr><th scope="row">SIU</th><td>0,2 %</td><td>0,2 %</td><td>3 a 8 anos</td><td>Sim</td></tr><tr><th scope="row">Laqueação</th><td>0,5 %</td><td>0,5 %</td><td>Definitiva</td><td>—</td></tr><tr><th scope="row">DIU de cobre</th><td>0,8 %</td><td>0,6 %</td><td>10 anos</td><td>Sim</td></tr><tr><th scope="row">Injetável</th><td>6 %</td><td>0,2 %</td><td>12 semanas</td><td>Sim</td></tr><tr><th scope="row">Pílula combinada</th><td>9 %</td><td>0,3 %</td><td>Diária</td><td>Sim, algumas</td></tr><tr><th scope="row">Pílula só com progestativo</th><td>9 %</td><td>0,3 %</td><td>Diária</td><td>Sim, desogestrel</td></tr><tr><th scope="row">Anel</th><td>9 %</td><td>0,3 %</td><td>Mensal</td><td>Sim</td></tr><tr><th scope="row">Adesivo</th><td>9 %</td><td>0,3 %</td><td>Semanal</td><td>Não consta</td></tr><tr><th scope="row">Preservativo masculino</th><td>18 %</td><td>2 %</td><td>Cada relação</td><td>Sim</td></tr><tr><th scope="row">Preservativo feminino</th><td>21 %</td><td>5 %</td><td>Cada relação</td><td>Não</td></tr><tr><th scope="row">Coito interrompido</th><td>22 %</td><td>4 %</td><td>Cada relação</td><td>—</td></tr><tr><th scope="row">Métodos naturais</th><td>24 %</td><td>0,4 a 5 %</td><td>Diária</td><td>—</td></tr><tr><th scope="row">Sem método</th><td>85 %</td><td>85 %</td><td>—</td><td>—</td></tr></tbody></table></div>
+      <p class="ct-fonte">Percentagem de mulheres que engravidam no 1.º ano de uso. Consenso sobre Contraceção, p. 12 e 132.</p></div>
+      <div class="mgf-grelha">
+        <div class="mgf-dobra" id="ct-chc" data-tipo="metodo">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="ct-chc-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Combinada: pílula, adesivo e anel</span>
+            <span class="mgf-dobra-sub">Estrogénio e progestativo · depende da utilizadora</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo ct-corpo" id="ct-chc-c" hidden>
+            <dl class="ct-dados"><dt>Boa opção para</dt><dd>Quem quer um método reversível, independente da relação sexual, e não tem contraindicação ao estrogénio. Também ajuda em dismenorreia, síndrome pré-menstrual, hemorragia abundante, acne e hirsutismo.</dd><dt>Pílula</dt><dd>21 comprimidos e 7 dias de pausa, 21+7, 24+4 ou contínua. Prefere a menor dose de etinilestradiol. A de 35 µg fica para casos de acne.</dd><dt>Adesivo</dt><dd>1 por semana, 3 semanas, e 1 semana sem adesivo. Braço, nádega, região deltoide ou abdómen inferior.</dd><dt>Anel</dt><dd>3 semanas na vagina e 1 semana sem anel. Não pode estar fora mais de 3 horas.</dd><dt>Adesivo ou anel em vez da pílula</dt><dd>Dificuldade em tomar todos os dias ou em engolir, cirurgia bariátrica malabsortiva, doença inflamatória intestinal, diarreia crónica.</dd><dt>Antes de iniciar</dt><dd>História clínica e medição da tensão arterial. Análises e exame ginecológico não são precisos. Não pedir estudo de trombofilias por rotina.</dd><dt>Benefícios</dt><dd>Menos cancro do ovário, do endométrio e colorretal.</dd><dt>Riscos</dt><dd>Tromboembolismo venoso: raro, mas mais frequente do que sem contraceção. Suspender 4 semanas antes de cirurgia eletiva com mais de 30 minutos.</dd><dt>Não protege</dt><dd>Infeções sexualmente transmissíveis.</dd></dl><h4>Contraindicações e situações a evitar</h4><div class="ct-contra" data-metodo="chc"></div>
+            <p class="ct-fonte">Consenso sobre Contraceção, p. 12–27</p>
+          </div>
+        </div>
+        <div class="mgf-dobra" id="ct-po" data-tipo="metodo">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="ct-po-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Pílula só com progestativo</span>
+            <span class="mgf-dobra-sub">Desogestrel ou drospirenona · sem estrogénio</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo ct-corpo" id="ct-po-c" hidden>
+            <dl class="ct-dados"><dt>Boa opção para</dt><dd>Quem não pode ou não quer estrogénio, prefere a via oral e toma bem todos os dias. Pode usar-se logo após o parto e a amamentar. É o método a iniciar quando há urgência e não é possível um aconselhamento completo.</dd><dt>Desogestrel 75 µg</dt><dd>1 por dia, sem pausa. Hemorragia imprevisível: ao fim de 1 ano, metade tem amenorreia ou perdas pouco frequentes.</dd><dt>Drospirenona 4 mg</dt><dd>24 comprimidos ativos e 4 placebos, sem pausa. Padrão mais previsível e cíclico.</dd><dt>Não é boa opção</dt><dd>Má adesão à toma diária, má absorção intestinal, medicação com indutores enzimáticos.</dd><dt>Antes de iniciar</dt><dd>História clínica. A tensão arterial pode ajudar, mas não é obrigatória.</dd><dt>Efeitos possíveis</dt><dd>Cefaleias, tensão mamária, acne, aumento ligeiro de peso (menos de 2 kg num ano).</dd><dt>Fertilidade</dt><dd>Volta logo que se suspende.</dd></dl><h4>Contraindicações e situações a evitar</h4><div class="ct-contra" data-metodo="po"></div>
+            <p class="ct-fonte">Consenso sobre Contraceção, p. 13, 30–33</p>
+          </div>
+        </div>
+        <div class="mgf-dobra" id="ct-inj" data-tipo="metodo">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="ct-inj-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Injetável</span>
+            <span class="mgf-dobra-sub">Medroxiprogesterona 150 mg · de 12 em 12 semanas</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo ct-corpo" id="ct-inj-c" hidden>
+            <dl class="ct-dados"><dt>Boa opção para</dt><dd>Quem não pode usar estrogénio e quer um método de longa duração. Útil em anemia de células falciformes, epilepsia e em quem toma indutores enzimáticos (não perde eficácia).</dd><dt>Como</dt><dd>150 mg por via intramuscular, de 12 em 12 semanas.</dd><dt>Hemorragia</dt><dd>Perdas irregulares nos primeiros meses. Cerca de metade tem amenorreia ao fim de 1 ano.</dd><dt>A avisar</dt><dd>Reduz um pouco a densidade óssea, de forma reversível. A fertilidade pode demorar 6 a 9 meses a voltar.</dd><dt>Antes de iniciar</dt><dd>História clínica. A tensão arterial pode ajudar, mas não é obrigatória.</dd></dl><h4>Contraindicações e situações a evitar</h4><div class="ct-contra" data-metodo="inj"></div>
+            <p class="ct-fonte">Consenso sobre Contraceção, p. 13, 40–43</p>
+          </div>
+        </div>
+        <div class="mgf-dobra" id="ct-imp" data-tipo="metodo">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="ct-imp-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Implante</span>
+            <span class="mgf-dobra-sub">Etonogestrel 68 mg · 3 anos</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo ct-corpo" id="ct-imp-c" hidden>
+            <dl class="ct-dados"><dt>Boa opção para</dt><dd>Quem quer muita eficácia sem depender da toma, ou não pode usar estrogénio. É o método reversível com menor taxa de falha.</dd><dt>Duração</dt><dd>Aprovado para 3 anos. O consenso refere eficácia demonstrada até 5 anos. O peso não altera a eficácia.</dd><dt>Hemorragia</dt><dd>Padrão imprevisível. Os primeiros 3 meses dão uma ideia do que se segue. Amenorreia em 19 a 25 % no 1.º ano.</dd><dt>Menos indicado</dt><dd>Acne ou hirsutismo (não é 1.ª linha) e hemorragia uterina anómala da perimenopausa.</dd><dt>Indutores enzimáticos</dt><dd>Reduzem a eficácia: juntar outro método enquanto os tomar e nas 4 semanas seguintes.</dd><dt>Se não se palpa</dt><dd>Não tentar tirar: referenciar para a consulta de planeamento familiar do hospital.</dd><dt>Fertilidade</dt><dd>Volta em cerca de 21 dias.</dd></dl><h4>Contraindicações e situações a evitar</h4><div class="ct-contra" data-metodo="imp"></div>
+            <p class="ct-fonte">Consenso sobre Contraceção, p. 12, 40–45, 75, 78</p>
+          </div>
+        </div>
+        <div class="mgf-dobra" id="ct-siu" data-tipo="metodo">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="ct-siu-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">SIU com levonorgestrel</span>
+            <span class="mgf-dobra-sub">52, 19,5 ou 13,5 mg · 3 a 8 anos</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo ct-corpo" id="ct-siu-c" hidden>
+            <div class="mgf-tabela-caixa"><table class="mgf-tabela ct-tabela "><caption class="mgf-so-leitor">Tipos de SIU</caption><thead><tr><th scope="col">SIU</th><th scope="col">Duração</th><th scope="col">Amenorreia no 1.º ano</th><th scope="col">Para que serve melhor</th></tr></thead><tbody><tr><th scope="row">52 mg</th><td>8 anos (5 na hemorragia abundante e na proteção do endométrio)</td><td>20 %</td><td>Hemorragia abundante, dismenorreia, endometriose ou adenomiose, anticoagulação, proteção do endométrio com estrogénios</td></tr><tr><th scope="row">19,5 mg</th><td>5 anos</td><td>20 %</td><td>Dispositivo mais pequeno, adequado a quem nunca engravidou</td></tr><tr><th scope="row">13,5 mg</th><td>3 anos</td><td>6 %</td><td>O mesmo, para quem prefere manter ciclos com menos fluxo</td></tr></tbody></table></div><dl class="ct-dados"><dt>Colocação</dt><dd>Em qualquer dia do ciclo, depois de excluir gravidez. Exame ginecológico antes. Sem profilaxia antibiótica.</dd><dt>Complicações</dt><dd>Expulsão 3 a 6 %, sobretudo nos primeiros 6 meses. Perfuração 0,06 a 0,16 %. Infeção cerca de 1 %, nos primeiros 20 dias.</dd><dt>Fios não visíveis</dt><dd>Ecografia para localizar. Se não se vir, radiografia.</dd><dt>Doença inflamatória pélvica</dt><dd>Tratar com antibiótico. Só se retira se não melhorar em 48 a 72 horas.</dd></dl><p class="mgf-nota" data-nivel="alerta"><strong>Não colocar</strong> se houver gravidez ou suspeita, malformação ou distorção da cavidade uterina, doença inflamatória pélvica ativa (e até 3 meses depois), hemorragia uterina por esclarecer, doença maligna do trofoblasto ou cancro da mama.</p><h4>Contraindicações e situações a evitar</h4><div class="ct-contra" data-metodo="siu"></div>
+            <p class="ct-fonte">Consenso sobre Contraceção, p. 13, 40–41, 45–50, 78</p>
+          </div>
+        </div>
+        <div class="mgf-dobra" id="ct-diu" data-tipo="metodo">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="ct-diu-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">DIU de cobre</span>
+            <span class="mgf-dobra-sub">Sem hormonas · 10 anos</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo ct-corpo" id="ct-diu-c" hidden>
+            <dl class="ct-dados"><dt>Boa opção para</dt><dd>Quem não quer ou não pode usar hormonas e quer manter o ciclo natural. É também a contraceção de emergência mais eficaz.</dd><dt>Duração</dt><dd>10 anos. Se for colocado depois dos 40 anos, pode ficar até à menopausa.</dd><dt>A avisar</dt><dd>Pode aumentar o fluxo e a dismenorreia: não é boa opção com hemorragia uterina anómala.</dd><dt>Colocação</dt><dd>Em qualquer dia do ciclo, depois de excluir gravidez. Funciona logo. Exame ginecológico antes. Sem profilaxia antibiótica.</dd><dt>Complicações</dt><dd>Expulsão 3 a 10 %, sobretudo nos primeiros 6 meses. Perfuração 0,06 a 0,16 %. Infeção cerca de 1 %, nos primeiros 20 dias.</dd></dl><p class="mgf-nota" data-nivel="alerta"><strong>Não colocar</strong> se houver gravidez ou suspeita, malformação ou distorção da cavidade uterina, doença inflamatória pélvica ativa (e até 3 meses depois), hemorragia uterina por esclarecer, doença maligna do trofoblasto, doença de Wilson ou alergia ao cobre.</p><h4>Contraindicações e situações a evitar</h4><div class="ct-contra" data-metodo="diu"></div>
+            <p class="ct-fonte">Consenso sobre Contraceção, p. 13, 40, 45–50, 78</p>
+          </div>
+        </div>
+        <div class="mgf-dobra" id="ct-barreira" data-tipo="metodo">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="ct-barreira-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Preservativo masculino e feminino</span>
+            <span class="mgf-dobra-sub">Os únicos que protegem de infeções sexualmente transmissíveis</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo ct-corpo" id="ct-barreira-c" hidden>
+            <ul class="ct-lista"><li><strong>Dupla proteção:</strong> o ideal é juntar o preservativo a um método mais eficaz.</li><li><strong>Masculino de látex:</strong> só com lubrificante aquoso. Os oleosos estragam-no.</li><li><strong>Masculino de poliuretano:</strong> para alergia ao látex. Aceita qualquer lubrificante, mas rompe mais e protege menos das infeções.</li><li><strong>Feminino:</strong> de poliuretano, pode ser colocado até 8 horas antes. Não usar ao mesmo tempo que o masculino. Não está disponível no SNS.</li></ul>
+            <p class="ct-fonte">Consenso sobre Contraceção, p. 55–57, 132</p>
+          </div>
+        </div>
+        <div class="mgf-dobra" id="ct-naturais" data-tipo="metodo">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="ct-naturais-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Métodos naturais e amamentação</span>
+            <span class="mgf-dobra-sub">Falham em cerca de 1 em cada 4 no uso corrente</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo ct-corpo" id="ct-naturais-c" hidden>
+            <ul class="ct-lista"><li><strong>Predição do período fértil:</strong> calendário, temperatura, muco, sintotérmico. Exigem ciclos regulares, aprendizagem e abstinência ou barreira nos dias férteis.</li><li><strong>Dias standard:</strong> só com ciclos de 26 a 32 dias. Período fértil do 8.º ao 19.º dia.</li><li><strong>Não aconselhar</strong> com hemorragias irregulares, antes das 6 semanas pós-parto a amamentar ou das 4 semanas sem amamentar.</li></ul><h4>Amenorreia da amamentação: as três condições em simultâneo</h4><ul class="ct-lista"><li>Parto há menos de 6 meses.</li><li>Sem menstruação.</li><li>Amamentação exclusiva ou quase, de dia e de noite, com intervalos inferiores a 6 horas.</li></ul><p>Falha em 1 a 2 %. Se faltar uma das condições, começar logo outro método.</p>
+            <p class="ct-fonte">Consenso sobre Contraceção, p. 12, 57–60, 72</p>
+          </div>
+        </div>
+        <div class="mgf-dobra" id="ct-definitiva" data-tipo="metodo">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="ct-definitiva-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Laqueação e vasectomia</span>
+            <span class="mgf-dobra-sub">Contraceção definitiva</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo ct-corpo" id="ct-definitiva-c" hidden>
+            <dl class="ct-dados"><dt>Condições na lei</dt><dd>Mais de 25 anos e declaração escrita assinada. O limite de idade não se aplica se houver razão terapêutica.</dd><dt>Laqueação ou salpingectomia</dt><dd>Eficaz logo após a cirurgia. Precisa de bloco e anestesia geral. No pós-parto, nos primeiros 7 dias ou depois dos 42. A salpingectomia reduz o risco de cancro do ovário.</dd><dt>Vasectomia</dt><dd>Mais simples, segura e eficaz do que a laqueação, com anestesia local. Só é eficaz depois de confirmada a azoospermia: 20 ejaculações ou 3 meses, e espermograma. Até lá, usar outro método.</dd><dt>Arrependimento</dt><dd>Entre 2 e 26 %, mais antes dos 30 anos, no pós-parto e quando há instabilidade conjugal. Lembrar que os métodos de longa duração são tão eficazes e reversíveis.</dd></dl>
+            <p class="ct-fonte">Consenso sobre Contraceção, p. 12, 61–65, 72</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mgf-seccao" data-sec="emergencia" aria-labelledby="ct-t-eme">
+      <div class="mgf-seccao-titulo"><h3 id="ct-t-eme">Contraceção de emergência</h3></div>
+      <div class="mgf-grelha">
+        <div class="mgf-dobra" id="ct-ce" data-tipo="emergencia">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="ct-ce-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Que método de emergência escolher</span>
+            <span class="mgf-dobra-sub">DIU de cobre, ulipristal ou levonorgestrel</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo ct-corpo" id="ct-ce-c" hidden>
+            <div class="mgf-tabela-caixa"><table class="mgf-tabela ct-tabela "><caption class="mgf-so-leitor">Contraceção de emergência</caption><thead><tr><th scope="col">Método</th><th scope="col">Até quando</th><th scope="col">Onde</th><th scope="col">Prefere quando</th></tr></thead><tbody><tr><th scope="row">DIU de cobre<br><small>o mais eficaz</small></th><td>5 dias</td><td>Gratuito no SNS</td><td>IMC elevado, indutores enzimáticos, quer continuar com o DIU</td></tr><tr><th scope="row">Ulipristal 30 mg</th><td>120 horas (5 dias)</td><td>Farmácia, sem receita. Não disponível no SNS</td><td>Passaram mais de 72 horas, ou peso acima de 70 kg</td></tr><tr><th scope="row">Levonorgestrel 1,5 mg</th><td>72 horas (3 dias)</td><td>Gratuito no SNS. Farmácia e outros locais autorizados, sem receita</td><td>Quer começar já contraceção hormonal, ou toma inibidores da bomba de protões</td></tr></tbody></table></div><ul class="ct-lista"><li>Quanto mais cedo, melhor. Não é preciso exame nem análise antes, e o uso repetido é seguro.</li><li>Vómito nas primeiras 3 horas: repetir a toma.</li><li><strong>Peso:</strong> o levonorgestrel perde eficácia com IMC acima de 26 ou mais de 70 kg; o ulipristal com IMC acima de 30 ou mais de 85 kg. Não se duplica a dose, mas também não se recusa.</li><li><strong>Ulipristal:</strong> não usar na doença hepática grave; precaução na asma não controlada. A amamentar, retirar e não usar o leite durante 24 horas.</li><li>Teste de gravidez se a menstruação atrasar mais de 5 dias.</li></ul>
+            <p class="ct-fonte">Consenso sobre Contraceção, p. 35–39, 124</p>
+          </div>
+        </div>
+        <div class="mgf-dobra" id="ct-ce-quando" data-tipo="emergencia">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="ct-ce-quando-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Quando está indicada</span>
+            <span class="mgf-dobra-sub">Sem contraceção ou com falha do método</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo ct-corpo" id="ct-ce-quando-c" hidden>
+            <ul class="ct-lista"><li>Relação desprotegida a partir do 3.º dia do ciclo, ou rotura ou retenção do preservativo.</li><li><strong>Combinada:</strong> esquecimento de 3 ou mais dias, ou relação antes de completar 7 dias de uso (se não começou no início do ciclo).</li><li><strong>Desogestrel:</strong> mais de 36 horas desde o último comprimido.</li><li><strong>Drospirenona isolada:</strong> mais de 48 horas desde o último comprimido.</li><li><strong>Injetável:</strong> última injeção há mais de 16 semanas.</li><li><strong>Implante:</strong> colocado há mais de 5 anos.</li><li><strong>DIU ou SIU:</strong> expulsão parcial ou total, ou relação nos primeiros 7 dias do SIU (se não foi colocado no início do ciclo).</li><li><strong>Indutores enzimáticos:</strong> relação durante o tratamento e até 28 dias depois, com método hormonal afetado.</li><li>Crime contra a liberdade ou autodeterminação sexual, sem contraceção.</li></ul>
+            <p class="ct-fonte">Consenso sobre Contraceção, p. 35–38</p>
+          </div>
+        </div>
+        <div class="mgf-dobra" id="ct-ce-depois" data-tipo="emergencia">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="ct-ce-depois-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">O que fazer a seguir</span>
+            <span class="mgf-dobra-sub">Quando começar o método regular</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo ct-corpo" id="ct-ce-depois-c" hidden>
+            <div class="mgf-tabela-caixa"><table class="mgf-tabela ct-tabela "><caption class="mgf-so-leitor">Início da contraceção após emergência</caption><thead><tr><th scope="col">Tomou</th><th scope="col">Pílula, adesivo ou anel</th><th scope="col">Proteção adicional</th></tr></thead><tbody><tr><th scope="row">Levonorgestrel</th><td>No próprio dia</td><td>Combinada: 7 dias (9 com valerato de estradiol e dienogeste). Só progestativo: 2 dias</td></tr><tr><th scope="row">Ulipristal</th><td>Esperar 5 dias</td><td>Durante a espera e depois os mesmos dias que no levonorgestrel</td></tr></tbody></table></div><p>Injetável, implante ou SIU: esperar pela menstruação. Se não der para esperar, pode começar-se (5 dias depois, se foi ulipristal), com teste de gravidez dentro de 4 semanas.</p>
+            <p class="ct-fonte">Consenso sobre Contraceção, p. 39, 42–44, 50</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mgf-seccao" data-sec="pratica" aria-labelledby="ct-t-pra">
+      <div class="mgf-seccao-titulo"><h3 id="ct-t-pra">Na prática</h3></div>
+      <div class="mgf-grelha">
+        <div class="mgf-dobra" id="ct-iniciar" data-tipo="pratica">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="ct-iniciar-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Começar e trocar de método</span>
+            <span class="mgf-dobra-sub">Em qualquer dia, depois de excluir gravidez</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo ct-corpo" id="ct-iniciar-c" hidden>
+            <p>Pode começar no dia da consulta. A tabela diz se precisa de preservativo nos primeiros dias.</p><div class="mgf-tabela-caixa"><table class="mgf-tabela ct-tabela "><caption class="mgf-so-leitor">Início de cada método</caption><thead><tr><th scope="col">Método</th><th scope="col">Sem proteção adicional se começar</th><th scope="col">Noutro dia</th></tr></thead><tbody><tr><th scope="row">Combinada</th><td>até ao 5.º dia do ciclo</td><td>7 dias de preservativo</td></tr><tr><th scope="row">Pílula só com progestativo</th><td>no 1.º dia do ciclo</td><td>2 dias de preservativo</td></tr><tr><th scope="row">Injetável</th><td>até ao 5.º dia</td><td>7 dias</td></tr><tr><th scope="row">Implante</th><td>até ao 5.º dia</td><td>7 dias</td></tr><tr><th scope="row">SIU</th><td>até ao 5.º dia</td><td>7 dias</td></tr><tr><th scope="row">DIU de cobre</th><td>em qualquer dia</td><td>não precisa</td></tr></tbody></table></div><p>Ao trocar de um método hormonal bem usado para outro, sem intervalo, em regra não é precisa proteção adicional. Exceção: ao passar de SIU ou DIU para a pílula só com progestativo, 2 dias.</p>
+            <p class="ct-fonte">Consenso sobre Contraceção, p. 21, 33, 42–44, 49</p>
+          </div>
+        </div>
+        <div class="mgf-dobra" id="ct-esquecimento" data-tipo="pratica">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="ct-esquecimento-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Esquecimentos</span>
+            <span class="mgf-dobra-sub">Pílula, adesivo, anel e injeção</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo ct-corpo" id="ct-esquecimento-c" hidden>
+            <div class="mgf-tabela-caixa"><table class="mgf-tabela ct-tabela ct-tab3"><caption class="mgf-so-leitor">O que fazer nos esquecimentos</caption><thead><tr><th scope="col">Método</th><th scope="col">O que aconteceu</th><th scope="col">O que fazer</th></tr></thead><tbody><tr><th scope="row">Combinada</th><td>1 comprimido</td><td>Tomar logo que se lembre. Não precisa de mais nada</td></tr><tr><th scope="row">Combinada</th><td>2 ou mais na 1.ª ou 2.ª semana</td><td>Preservativo 7 dias. Emergência se houve relação desprotegida</td></tr><tr><th scope="row">Combinada</th><td>2 na 3.ª semana</td><td>Acabar a embalagem, começar logo a seguinte sem pausa e usar preservativo 7 dias</td></tr><tr><th scope="row">Adesivo</th><td>1.ª semana</td><td>Aplicar já, preservativo 7 dias e mudar o dia da troca</td></tr><tr><th scope="row">Adesivo</th><td>2.ª ou 3.ª semana, até 48 h</td><td>Aplicar um novo. Não precisa de mais nada</td></tr><tr><th scope="row">Adesivo</th><td>2.ª ou 3.ª semana, mais de 48 h</td><td>Começar novo ciclo, preservativo 7 dias. Emergência se houve relação desprotegida</td></tr><tr><th scope="row">Anel</th><td>Fora menos de 3 h</td><td>Lavar com água tépida e voltar a pôr</td></tr><tr><th scope="row">Anel</th><td>Fora mais de 3 h</td><td>Pôr um anel novo</td></tr><tr><th scope="row">Anel</th><td>Posto entre 3 e 4 semanas</td><td>Tirar e fazer a pausa normal de 7 dias</td></tr><tr><th scope="row">Anel</th><td>Posto mais de 4 semanas</td><td>Anel novo, preservativo 7 dias. Emergência se houve relação desprotegida</td></tr><tr><th scope="row">Desogestrel</th><td>Mais de 36 h desde o último</td><td>Perdeu eficácia: retomar, preservativo 2 dias. Emergência se houve relação desprotegida</td></tr><tr><th scope="row">Injetável</th><td>Mais de 16 semanas</td><td>Emergência se houve relação desprotegida</td></tr></tbody></table></div><p>Placebos esquecidos não contam. Pílulas com estradiol ou valerato de estradiol e as bifásicas ou trifásicas têm regras próprias no folheto. Vómito até 2 horas depois da pílula só com progestativo: tomar outra.</p>
+            <p class="ct-fonte">Consenso sobre Contraceção, p. 21–22, 33, 36</p>
+          </div>
+        </div>
+        <div class="mgf-dobra" id="ct-posparto" data-tipo="pratica">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="ct-posparto-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Depois do parto e depois do aborto</span>
+            <span class="mgf-dobra-sub">O tempo e a amamentação decidem</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo ct-corpo" id="ct-posparto-c" hidden>
+            <div class="mgf-tabela-caixa"><table class="mgf-tabela ct-tabela "><caption class="mgf-so-leitor">Métodos após o parto</caption><thead><tr><th scope="col">Método</th><th scope="col">A amamentar</th><th scope="col">Sem amamentar</th></tr></thead><tbody><tr><th scope="row">Pílula só com progestativo, implante</th><td>Logo após o parto</td><td>Logo após o parto</td></tr><tr><th scope="row">Injetável</th><td>Logo após o parto (categoria 2 até às 6 semanas)</td><td>Logo após o parto</td></tr><tr><th scope="row">Combinada</th><td>A partir dos 6 meses. Até às 6 semanas é categoria 4</td><td>A partir das 3 semanas, ou das 6 se houver fatores de risco de tromboembolismo</td></tr><tr><th scope="row">SIU ou DIU</th><td>Nas primeiras 48 horas ou a partir das 4 semanas</td><td>Nas primeiras 48 horas ou a partir das 4 semanas</td></tr><tr><th scope="row">Laqueação</th><td>Até 7 dias ou depois dos 42</td><td>Até 7 dias ou depois dos 42</td></tr></tbody></table></div><p><strong>Fatores de risco:</strong> imobilização, transfusão no parto, IMC de 30 ou mais, hemorragia pós-parto, cesariana, pré-eclâmpsia, tabaco.</p><h4>Depois do aborto</h4><ul class="ct-lista"><li>Todos os métodos são possíveis, a começar no próprio dia ou até 5 dias, sem proteção adicional.</li><li>SIU ou DIU não se colocam após aborto séptico.</li><li>No aborto medicamentoso, adiar o injetável para depois: no dia do mifepristone pode reduzir a eficácia do tratamento.</li></ul>
+            <p class="ct-fonte">Consenso sobre Contraceção, p. 43, 67–73</p>
+          </div>
+        </div>
+        <div class="mgf-dobra" id="ct-adolescente" data-tipo="pratica">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="ct-adolescente-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Adolescentes</span>
+            <span class="mgf-dobra-sub">Todos os métodos são possíveis</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo ct-corpo" id="ct-adolescente-c" hidden>
+            <ul class="ct-lista"><li>Incentivar os métodos de longa duração: não dependem da toma e têm mais continuação e satisfação.</li><li>Juntar sempre o preservativo (dupla proteção).</li><li>Combinada: nas mais novas ou com IMC abaixo de 18, preferir 30 µg de etinilestradiol.</li><li>Injetável: o uso prolongado reduz a densidade óssea, de forma reversível.</li><li>Implante: não é 1.ª linha se houver acne ou hirsutismo.</li><li>SIU ou DIU: rastrear clamídia e gonorreia ao colocar. Se vier positivo, tratar sem retirar.</li><li>Falar da contraceção de emergência na consulta.</li></ul>
+            <p class="ct-fonte">Consenso sobre Contraceção, p. 74–75</p>
+          </div>
+        </div>
+        <div class="mgf-dobra" id="ct-perimenopausa" data-tipo="pratica">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="ct-perimenopausa-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Depois dos 40 e quando parar</span>
+            <span class="mgf-dobra-sub">Até à menopausa ou aos 55 anos</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo ct-corpo" id="ct-perimenopausa-c" hidden>
+            <div class="mgf-tabela-caixa"><table class="mgf-tabela ct-tabela "><caption class="mgf-so-leitor">Quando parar a contraceção</caption><thead><tr><th scope="col">Método</th><th scope="col">Até quando</th></tr></thead><tbody><tr><th scope="row">Combinada</th><td>Até aos 50 anos em mulheres saudáveis e não fumadoras. Depois, avaliar caso a caso</td></tr><tr><th scope="row">Só progestativo, SIU, DIU, preservativo</th><td>Até à menopausa ou aos 55 anos</td></tr></tbody></table></div><ul class="ct-lista"><li>Prefere métodos só com progestativo. Se for combinada, com 30 µg ou menos de etinilestradiol, ou com estradiol.</li><li>O SIU de 52 mg trata a hemorragia abundante e protege o endométrio em quem faz estrogénios (trocar aos 5 anos nesse caso). Os mais pequenos não protegem.</li><li>Não dosear FSH a quem está a usar contraceção combinada ou progestativa, por regra.</li><li>Exceção: depois dos 50 anos, em amenorreia com pílula só de progestativo, implante ou SIU, uma FSH acima de 30 UI/L permite parar ao fim de 1 ano.</li><li>Sem hormonas e com mais de 45 anos: 12 meses sem menstruação e sintomas vasomotores fazem o diagnóstico, sem FSH.</li></ul>
+            <p class="ct-fonte">Consenso sobre Contraceção, p. 77–79</p>
+          </div>
+        </div>
+        <div class="mgf-dobra" id="ct-interacoes" data-tipo="pratica">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="ct-interacoes-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Medicamentos que interferem</span>
+            <span class="mgf-dobra-sub">Indutores enzimáticos, lamotrigina, ulipristal</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo ct-corpo" id="ct-interacoes-c" hidden>
+            <dl class="ct-dados"><dt>Reduzem a eficácia</dt><dd>Carbamazepina, oxcarbazepina, eslicarbazepina, fenitoína, fenobarbital, primidona, rufinamida, felbamato, topiramato acima de 200 mg por dia, rifampicina, rifabutina, griseofulvina, ritonavir e hipericão (erva-de-são-joão).</dd><dt>O que fazer</dt><dd>Preferir DIU, SIU ou injetável. Se mantiver o método afetado, juntar preservativo durante o tratamento e nos 28 dias seguintes.</dd><dt>Lamotrigina</dt><dd>A combinada baixa os níveis e pode descontrolar a epilepsia; na pausa sobem, com risco de toxicidade. Se se usar, em regime contínuo.</dd><dt>Drospirenona</dt><dd>Risco de hipercaliemia com espironolactona, IECA ou AINE em uso prolongado.</dd><dt>Antibióticos de largo espetro</dt><dd>Não reduzem a eficácia. Se causarem diarreia, o consenso sugere proteção adicional com a pílula combinada, durante o tratamento e 7 dias depois.</dd><dt>Micofenolato</dt><dd>Pode interferir com a pílula, o adesivo e o anel.</dd><dt>Orlistato, vómitos ou diarreia</dt><dd>Considerar um método não oral.</dd><dt>Sem interferência</dt><dd>Valproato, levetiracetam, gabapentina, pregabalina, benzodiazepinas, ISRS, bupropiona, metotrexato, azatioprina.</dd></dl>
+            <p class="ct-fonte">Consenso sobre Contraceção, p. 27, 45, 122–124</p>
+          </div>
+        </div>
+        <div class="mgf-dobra" id="ct-hemorragia" data-tipo="pratica">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="ct-hemorragia-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Perdas de sangue incomodativas</span>
+            <span class="mgf-dobra-sub">Primeiro excluir causas, depois tratar</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo ct-corpo" id="ct-hemorragia-c" hidden>
+            <p>Antes de atribuir ao método, pensar em gravidez, falhas na toma, outros medicamentos, má absorção, infeção sexualmente transmissível e patologia do colo.</p><div class="mgf-tabela-caixa"><table class="mgf-tabela ct-tabela "><caption class="mgf-so-leitor">Perdas problemáticas</caption><thead><tr><th scope="col">Método em uso</th><th scope="col">Opções do consenso (prova limitada)</th></tr></thead><tbody><tr><th scope="row">Combinada</th><td>Esperar 3 meses. Se persistir, aumentar a dose de etinilestradiol</td></tr><tr><th scope="row">Pílula só com progestativo</th><td>Ácido tranexâmico 500 mg, 2 vezes por dia, 5 dias. Aumentar a dose do progestativo não ajuda</td></tr><tr><th scope="row">Injetável, implante, SIU: pode fazer estrogénio</th><td>Pílula combinada com 30 µg durante 3 meses, ou estradiol 2 mg durante 7 dias</td></tr><tr><th scope="row">Injetável, implante, SIU: não pode</th><td>AINE durante 5 dias, ou doxiciclina 100 mg, 2 vezes por dia, 5 dias</td></tr><tr><th scope="row">Injetável</th><td>Encurtar o intervalo para 10 semanas</td></tr></tbody></table></div>
+            <p class="ct-fonte">Consenso sobre Contraceção, p. 22, 119</p>
+          </div>
+        </div>
+        <div class="mgf-dobra" id="ct-risco" data-tipo="pratica">
+          <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="ct-risco-c">
+            <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Quando engravidar é um risco grave</span>
+            <span class="mgf-dobra-sub">Preferir longa duração ou definitiva</span></span>
+            <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mgf-dobra-corpo ct-corpo" id="ct-risco-c" hidden>
+            <p>Nestas situações, uma gravidez não planeada tem risco elevado para a mulher ou para o feto. Aconselhar implante, SIU, DIU, injetável ou método definitivo, e consulta pré-concecional se quiser engravidar.</p><ul class="ct-lista"><li>Cancro em tratamento; doença trofoblástica gestacional.</li><li>Cardiopatia isquémica, valvular complicada ou cardiomiopatia periparto; hipertensão grave não controlada; AVC.</li><li>Diabetes tipo 1 com complicações ou mais de 20 anos de evolução; obesidade de classe 3; cirurgia bariátrica há menos de 1 a 2 anos.</li><li>Cirrose descompensada; adenoma hepatocelular; esquistossomose com fibrose hepática.</li><li>Epilepsia não controlada ou com fármaco teratogénico; qualquer medicação teratogénica, incluindo isotretinoína.</li><li>Lúpus grave não controlado; transplante há menos de 2 anos; anemia de células falciformes; fibrose quística; tuberculose; sida.</li></ul><p class="mgf-nota" data-nivel="atencao"><strong>Implante com indutores enzimáticos:</strong> nestas mulheres, confirmar que não toma nenhum.</p>
+            <p class="ct-fonte">Consenso sobre Contraceção, p. 14</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mgf-seccao" data-sec="disponivel" aria-labelledby="ct-t-dis">
+      <div class="mgf-seccao-titulo"><h3 id="ct-t-dis">Disponível em Portugal</h3></div>
+      <p class="mgf-nota" data-nivel="atencao"><strong>Confirma antes de prescrever.</strong> A lista é a dos anexos do consenso, e a parte do SNS vem de uma orientação da DGS de 2015. «Não consta» quer dizer que o consenso não diz se o SNS o fornece.</p>
+      <div class="mgf-tabela-caixa"><table class="mgf-tabela ct-tabela "><caption class="mgf-so-leitor">Contracetivos disponíveis em Portugal e no SNS</caption><thead><tr><th scope="col">Contracetivo</th><th scope="col">Dose</th><th scope="col">Gratuito no SNS</th></tr></thead><tbody><tr><th scope="row">Etinilestradiol + levonorgestrel</th><td>20/100 · 30/150 µg · trifásica</td><td><span class="mgf-etiqueta" data-nivel="normal">Sim</span></td></tr><tr><th scope="row">Etinilestradiol + gestodeno</th><td>20/75 · 30/75 µg · trifásica</td><td><span class="mgf-etiqueta" data-nivel="normal">Sim</span></td></tr><tr><th scope="row">Etinilestradiol + gestodeno</th><td>15/60 µg</td><td><span class="mgf-etiqueta" data-nivel="alerta">Não</span></td></tr><tr><th scope="row">Etinilestradiol + desogestrel</th><td>20/150 µg · bifásica</td><td><span class="mgf-etiqueta" data-nivel="normal">Sim</span></td></tr><tr><th scope="row">Etinilestradiol 35 µg + ciproterona</th><td>2 mg</td><td><span class="mgf-etiqueta" data-nivel="normal">Sim</span></td></tr><tr><th scope="row">Etinilestradiol + drospirenona</th><td>20 µg/3 mg · 30 µg/3 mg</td><td><span class="mgf-etiqueta" data-nivel="alerta">Não</span></td></tr><tr><th scope="row">Etinilestradiol 30 µg + dienogeste</th><td>2 mg</td><td><span class="mgf-etiqueta" data-nivel="alerta">Não</span></td></tr><tr><th scope="row">Etinilestradiol 30 µg + clormadinona</th><td>2 mg</td><td><span class="mgf-etiqueta" data-nivel="atencao">Não consta</span></td></tr><tr><th scope="row">Valerato de estradiol + dienogeste</th><td>quadrifásica</td><td><span class="mgf-etiqueta" data-nivel="alerta">Não</span></td></tr><tr><th scope="row">Estradiol + nomegestrol</th><td>1,5 mg/2,5 mg</td><td><span class="mgf-etiqueta" data-nivel="alerta">Não</span></td></tr><tr><th scope="row">Estetrol + drospirenona</th><td>14,2 mg/3 mg</td><td><span class="mgf-etiqueta" data-nivel="alerta">Não</span></td></tr><tr><th scope="row">Desogestrel isolado</th><td>75 µg</td><td><span class="mgf-etiqueta" data-nivel="normal">Sim</span></td></tr><tr><th scope="row">Drospirenona isolada</th><td>4 mg</td><td><span class="mgf-etiqueta" data-nivel="atencao">Não consta</span></td></tr><tr><th scope="row">Anel vaginal</th><td>mensal</td><td><span class="mgf-etiqueta" data-nivel="normal">Sim</span></td></tr><tr><th scope="row">Adesivo (etinilestradiol + norelgestromina)</th><td>semanal</td><td><span class="mgf-etiqueta" data-nivel="atencao">Não consta</span></td></tr><tr><th scope="row">Injetável (medroxiprogesterona)</th><td>150 mg</td><td><span class="mgf-etiqueta" data-nivel="normal">Sim</span></td></tr><tr><th scope="row">Implante (etonogestrel)</th><td>68 mg</td><td><span class="mgf-etiqueta" data-nivel="normal">Sim</span></td></tr><tr><th scope="row">SIU com levonorgestrel</th><td>52 · 19,5 · 13,5 mg</td><td><span class="mgf-etiqueta" data-nivel="normal">Sim</span></td></tr><tr><th scope="row">DIU de cobre</th><td>T380 e U375</td><td><span class="mgf-etiqueta" data-nivel="normal">Sim</span></td></tr><tr><th scope="row">Emergência: levonorgestrel</th><td>1,5 mg</td><td><span class="mgf-etiqueta" data-nivel="normal">Sim</span></td></tr><tr><th scope="row">Emergência: ulipristal</th><td>30 mg</td><td><span class="mgf-etiqueta" data-nivel="alerta">Não</span></td></tr><tr><th scope="row">Preservativo masculino</th><td>—</td><td><span class="mgf-etiqueta" data-nivel="normal">Sim</span></td></tr><tr><th scope="row">Preservativo feminino</th><td>—</td><td><span class="mgf-etiqueta" data-nivel="alerta">Não</span></td></tr></tbody></table></div>
+      <p class="ct-fonte">Consenso sobre Contraceção, anexos 2 e 3, p. 132–133.</p>
+    </section>
+
+    <p class="mgf-vazio" id="ct-vazio" hidden>Nenhuma ficha corresponde à pesquisa.</p>
+  </div>
+  </div>
+</main>
+
+<script data-mgf="ferramenta">
+(function () {
+  "use strict";
+  /* Contraceção. Categorias do Consenso sobre Contraceção (critérios de elegibilidade da OMS).
+     Cada grupo: [nome, páginas, [[situação, [combinada, progestativo oral, injetável, implante, SIU, DIU], nota]]].
+     "2i/3c" = 2 a iniciar, 3 a continuar; "3/4" = 3 ou 4 conforme a gravidade; null = o quadro não dá valor. */
+  var ELEG = [["Idade, tabaco e cirurgia","19, 31, 74, 77",[["Adolescente",["1","1","2","1","2","2"],"O SIU de 13,5 mg é categoria 1."],
+      ["Perimenopausa (saudável)",["2","1","2","1","1","1"]],
+      ["Fuma, 35 anos ou mais: 15 ou mais cigarros por dia",["4","1","1","1","1",null]],
+      ["Fuma, 35 anos ou mais: menos de 15 por dia, ou parou há menos de 1 ano",["3",null,null,null,null,null]],
+      ["Cirurgia major com imobilização prolongada",["4","2","2","2","2",null]]]],
+    ["Pós-parto e pós-aborto","67, 71",[["Pós-parto a amamentar: menos de 6 semanas",["4","1","2","1",null,null],"SIU e DIU: escolhe também o tempo desde o parto, mais abaixo."],
+      ["Pós-parto a amamentar: 6 semanas a 6 meses",["3","1","1","1","1","1"]],
+      ["Pós-parto a amamentar: 6 meses ou mais",["1","1","1","1","1","1"]],
+      ["Pós-parto sem amamentar: menos de 3 semanas, sem fatores de risco de TEV",["3","1","2","1",null,null]],
+      ["Pós-parto sem amamentar: menos de 3 semanas, com fatores de risco de TEV",["4","1","1","1",null,null],"Injetável: o quadro dá 1 com fatores de risco e 2 sem eles, o que parece trocado."],
+      ["Pós-parto sem amamentar: 3 a 6 semanas, sem fatores de risco de TEV",["2","1","1","1",null,null]],
+      ["Pós-parto sem amamentar: 3 a 6 semanas, com fatores de risco de TEV",["3","1","2","1",null,null]],
+      ["Pós-parto sem amamentar: 6 semanas ou mais",["1","1","1","1","1","1"]],
+      ["Colocar SIU ou DIU nas primeiras 48 h após o parto",[null,null,null,null,"2","2"],"Categoria 1 se não amamentar."],
+      ["Colocar SIU ou DIU entre as 48 h e as 4 semanas após o parto",[null,null,null,null,"3","3"]],
+      ["Colocar SIU ou DIU depois das 4 semanas após o parto",[null,null,null,null,"1","1"]],
+      ["Sépsis puerperal",[null,null,null,null,"4","4"]],
+      ["Pós-aborto do 1.º trimestre",["1","1","1","1","1","1"]],
+      ["Pós-aborto do 2.º trimestre",["1","1","1","1","2","2"]],
+      ["Aborto séptico",["1","1","1","1","4","4"]]]],
+    ["Trombose e coagulação","31, 81–82",[["Trombose venosa ou embolia pulmonar aguda",["4","2","3","2","2","2"]],
+      ["Trombose venosa ou embolia prévia, sem anticoagulante, alto risco",["4","2","3","2","2","1"]],
+      ["Trombose venosa ou embolia prévia, sem anticoagulante, baixo risco",["3","2","2","2","2","1"]],
+      ["Trombose venosa ou embolia prévia, anticoagulada há 3 meses ou mais, alto risco",["4","2","3","2","2","2"]],
+      ["Trombose venosa ou embolia prévia, anticoagulada há 3 meses ou mais, baixo risco",["3","1","2","1","1","1"]],
+      ["Familiar de 1.º grau com trombose venosa antes dos 45 anos",["2","1","1","1","1","1"],"O quadro dá 2 antes dos 45 anos e 3 depois, o que parece trocado: prudência com a combinada."],
+      ["Familiar de 1.º grau com trombose venosa aos 45 anos ou mais",["3","1","1","1","1","1"],"O quadro dá 2 antes dos 45 anos e 3 depois, o que parece trocado."],
+      ["Mutação trombogénica (fator V de Leiden, protrombina, défices de proteína C, S ou antitrombina)",["4","2","2","2","2","1"]],
+      ["Trombose venosa superficial, atual ou prévia",["3","1","1","1","1","1"]],
+      ["Varizes",["1","1","1","1","1","1"]]]],
+    ["Autoimunes","81–82",[["Lúpus com anticorpos antifosfolipídicos positivos ou desconhecidos",["4","2","2","2","2","1"],"A síndrome antifosfolipídica é categoria 4 na combinada (p. 20)."],
+      ["Lúpus com trombocitopenia grave",["2","2","3i/2c","3i/2c","3i/2c","3i/2c"]],
+      ["Lúpus com imunossupressão",["2","2","2","2","2","2i/1c"]],
+      ["Lúpus sem nenhuma destas",["2","2","2","2","2","1"]],
+      ["Artrite reumatoide com imunossupressão",["2","1","2/3","1","1","1"]],
+      ["Artrite reumatoide sem imunossupressão",["2","1","2","1","1","1"]],
+      ["Raynaud primário",["1","1","1","1","1","1"]],
+      ["Raynaud secundário sem anticoagulante lúpico",["2","1","1","1","1","1"]],
+      ["Raynaud secundário com anticoagulante lúpico",["4","2","2","2","2","1"]]]],
+    ["Coração, tensão arterial e AVC","19, 86–87",[["Vários fatores de risco cardiovascular (idade, tabaco, diabetes, HTA)",["3/4","2","3","2","2","1"]],
+      ["HTA controlada, menos de 35 anos",["2","1","2","1","1","1"]],
+      ["HTA controlada, 35 anos ou mais",["3","1","2","1","1","1"]],
+      ["HTA 140–159 ou 90–99 mmHg",["3","1","3","1","1","1"],"Limites da p. 19. O quadro da p. 86 põe a fronteira da diastólica em 95 mmHg."],
+      ["HTA 160 ou mais, ou 100 ou mais mmHg",["4","2","3","2","2","1"]],
+      ["HTA com doença vascular",["4","2","3","2","2","1"]],
+      ["HTA gestacional ou pré-eclâmpsia prévia, tensão normal",["2","1","1","1","1","1"]],
+      ["Cardiopatia isquémica, atual ou prévia",["4","2i/3c","3","2i/3c","2i/3c","1"]],
+      ["AVC prévio",["4","2i/3c","3","2i/3c","2","1"]],
+      ["Valvulopatia não complicada",["1","1","1","1","1","1"]],
+      ["Valvulopatia complicada (hipertensão pulmonar, fibrilhação auricular, endocardite prévia)",["4","1","1","1","1","1"]],
+      ["Cardiomiopatia periparto, função normal ou pouco alterada",["3","1","1","1","2","2"]],
+      ["Cardiomiopatia periparto, função moderada ou gravemente alterada",["4","1","1","1","2","2"]]]],
+    ["Diabetes, peso, lípidos e tiroide","20, 31, 89",[["Diabetes sem complicações vasculares",["2","2","2","2","2","1"]],
+      ["Diabetes com nefropatia, retinopatia ou neuropatia",["3/4","2","3","2","2","1"]],
+      ["Diabetes com outra doença vascular ou mais de 20 anos de evolução",["3/4","2","3","2","2","1"]],
+      ["Diabetes gestacional prévia",["1","1","1","1","1","1"]],
+      ["Dislipidemia sem outros fatores de risco",["2","2","2","2","2","1"]],
+      ["IMC 25 a 29,9",["1","1","1","1","1","1"]],
+      ["IMC 30 a 34,9",["2","1","1","1","1","1"]],
+      ["IMC 30 ou mais e menos de 18 anos",["2","1","2","1","1","1"]],
+      ["IMC 35 ou mais",["3","1","1","1","1","1"],"Injetável: 1 no quadro da p. 89 e 2 no da p. 31."],
+      ["Obesidade com outros fatores de risco cardiovascular",["3","1","3","1","1","1"]],
+      ["Cirurgia bariátrica restritiva",["1","1","1","1","1","1"]],
+      ["Cirurgia bariátrica malabsortiva (bypass)",["3","3","1","1","1","1"],"A combinada em adesivo ou anel é categoria 1."],
+      ["Bócio, hipotiroidismo ou hipertiroidismo",["1","1","1","1","1","1"]],
+      ["Hiperprolactinemia",["1","1","1","1","1","1"]]]],
+    ["Fígado, vesícula e intestino","20, 31, 92–94",[["Hepatite viral aguda",["3/4i/2c","1","1","1","1","1"]],
+      ["Hepatite viral crónica ou portadora",["1","1","1","1","1","1"]],
+      ["Cirrose compensada",["1","1","1","1","1","1"]],
+      ["Cirrose descompensada",["4","3","3","3","3","1"]],
+      ["Hiperplasia nodular focal",["2","2","2","2","2","1"]],
+      ["Adenoma hepático",["4","3","3","3","3","1"]],
+      ["Carcinoma hepatocelular",["4","3","3","3","3","1"]],
+      ["Litíase biliar sintomática, com colecistectomia",["2","2","2","2","2","1"]],
+      ["Litíase biliar sintomática, com ou sem tratamento médico",["3","2","2","2","2","1"]],
+      ["Litíase biliar assintomática",["2","1","1","1","1","1"]],
+      ["Colestase da gravidez prévia",["2","1","1","1","1","1"]],
+      ["Colestase causada por contraceção combinada",["3","2","2","2","2","1"]],
+      ["Doença inflamatória intestinal",["2/3","2","2","1","1","1"],"Combinada: oral 3, adesivo e anel 2."]]],
+    ["Ginecologia","95",[["Hemorragia irregular, sem ser abundante",["1","2","2","2","1","1"]],
+      ["Hemorragia uterina abundante ou prolongada",["1","2","2","2","1i/2c","2"]],
+      ["Hemorragia vaginal inexplicada, suspeita de doença grave",["2","2","3","3","4i/2c","4i/2c"]],
+      ["Mioma submucoso (tipo 0 ou 1)",["1","1","1","1","4","4"]],
+      ["Mioma de tipo 2 a 7",["1","1","1","1","1","1"]],
+      ["Anomalia da cavidade uterina",["1","1","1","1","4","4"]],
+      ["Dismenorreia",["1","1","1","1","1","2"]],
+      ["Endometriose",["1","1","1","1","1","2"]],
+      ["Ectrópio",["1","1","1","1","1","1"]],
+      ["Lesão cervical de baixo grau (LSIL)",["2","1","2","2","2","1"]],
+      ["Lesão cervical de alto grau (HSIL), a aguardar tratamento",["2","1","2","2","4i/2c","4i/2c"]],
+      ["Hiperplasia do endométrio",["1","1","1","1","1","1"]],
+      ["Cancro do endométrio",["1","1","1","1","4i/2c","4i/2c"]],
+      ["Tumor benigno do ovário",["1","1","1","1","1","1"]],
+      ["Cancro do ovário",["1","1","1","1","3i/2c","3i/2c"]],
+      ["Doença trofoblástica gestacional prévia",["1","1","1","1","1","1"]],
+      ["Doença trofoblástica gestacional em vigilância",["1","1","1","1","3","3"]],
+      ["Doença trofoblástica gestacional persistente",["1","1","1","1","4","4"]]]],
+    ["Infeções sexualmente transmissíveis e pélvicas","48, 95",[["Cervicite purulenta, clamídia ou gonorreia atual",["1","1","1","1","4i/2c","4i/2c"]],
+      ["Outra infeção sexualmente transmissível, vaginose ou tricomonas, ou risco aumentado",["1","1","1","1","2","2"]],
+      ["Doença inflamatória pélvica ativa",["1","1","1","1","4i/2c","4i/2c"]],
+      ["Doença inflamatória pélvica prévia, com gravidez depois",["1","1","1","1","1","1"]],
+      ["Doença inflamatória pélvica prévia, sem gravidez depois",["1","1","1","1","2","2"]]]],
+    ["Mama","100",[["Nódulo da mama por esclarecer",["2","2","2","2","2","1"],"Estudar rapidamente."],
+      ["Doença benigna da mama",["1","1","1","1","1","1"]],
+      ["História familiar de cancro da mama",["1","1","1","1","1","1"]],
+      ["Cancro da mama atual",["4","4","4","4","4","1"]],
+      ["Cancro da mama há 5 anos ou mais, sem recorrência",["3","3","3","3","3","1"]]]],
+    ["Cefaleias, epilepsia e neurologia","102",[["Enxaqueca com aura",["4","2i/3c","2i/3c","2i/3c","2i/3c","1"]],
+      ["Enxaqueca com aura há mais de 5 anos",["3","2","2","2","2","1"]],
+      ["Enxaqueca sem aura, menos de 35 anos",["2i/3c","1i/2c","2","2","2","1"]],
+      ["Enxaqueca sem aura, 35 anos ou mais",["3i/4c","1i/2c","2","2","2","1"]],
+      ["Cefaleia que não é enxaqueca",["1i/2c","1","1","1","1","1"]],
+      ["Epilepsia",["1","1","1","1","1","1"],"Escolhe também a medicação."],
+      ["Hipertensão intracraniana idiopática",["2","1","1","1","1","1"]],
+      ["Esclerose múltipla com imobilidade prolongada",["3","1","2/3","1","1","1"]],
+      ["Esclerose múltipla sem imobilidade",["1","1","2","1","1","1"]]]],
+    ["Medicação","102, 108, 111, 123",[["Antiepilético indutor (carbamazepina, fenitoína, fenobarbital, primidona, oxcarbazepina, topiramato)",["3","3","1","2","1","1"],"Com o implante, juntar outro método (p. 45)."],
+      ["Lamotrigina",["3","1","1","1","1","1"]],
+      ["Rifampicina ou rifabutina",["3","3","1","2","1","1"],"Com o implante, juntar outro método (p. 45)."],
+      ["Griseofulvina",["3","3","1","3","1","1"]],
+      ["Antirretroviral: efavirenz ou nevirapina",["2","2","1","2","1/2i/1c","1/2i/1c"]],
+      ["Antirretroviral: inibidor da protease com ritonavir",["2","2","1","2","1/2i/1c","1/2i/1c"]],
+      ["Antirretroviral: NRTI, etravirina, rilpivirina ou inibidor da integrase",["1","1","1","1","1/2i/1c","1/2i/1c"]]]],
+    ["VIH, tuberculose e transplante","108–112",[["Risco elevado de VIH",["1","1","1","1","1","1"]],
+      ["VIH assintomático ou doença ligeira",["1","1","1","1","1","1"],"Escolhe também a medicação."],
+      ["VIH com doença avançada",["1","1","2/3","1","1","1"],"Iniciar SIU ou DIU é categoria 3 para a OMS (texto do consenso)."],
+      ["Tuberculose não pélvica",["1","1","1","1","1","1"],"Escolhe também a medicação."],
+      ["Tuberculose pélvica",["1","1","1","1","4i/3c","4i/3c"]],
+      ["Transplante com complicações",["4","2","2","2","3i/2c","3i/2c"]],
+      ["Transplante sem complicações",["2","2","2","2","2","2"],"Na síndrome de Budd-Chiari, a combinada é categoria 4."]]],
+    ["Saúde mental","105",[["Depressão, doença bipolar ou esquizofrenia",["1","1","1","1","1","1"]],
+      ["Perturbação do comportamento alimentar",["1","1","2/3","1","1","1"]]]]];
+  var METODOS = [["chc", "Combinada", "pílula, adesivo ou anel"], ["po", "Pílula só com progestativo", "desogestrel ou drospirenona"], ["inj", "Injetável", "de 12 em 12 semanas"], ["imp", "Implante", "3 anos"], ["siu", "SIU com levonorgestrel", "3 a 8 anos"], ["diu", "DIU de cobre", "10 anos"]];
+  var TEXTO = { 0: "Sem valor no consenso", 1: "Sem restrições", 2: "Pode usar", 3: "Evitar, salvo sem alternativa", 4: "Não usar" };
+
+  var raiz = document.getElementById("ferramenta");
+  function id(x) { return document.getElementById(x); }
+  function semAcentos(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+  function pior(t) { return Math.max.apply(null, t.match(/\d/g).map(Number)); }
+  function ler(v) {
+    if (v === null) return null;
+    var m = /^(.+)i\/(.+)c$/.exec(v);
+    return m ? { i: pior(m[1]), c: pior(m[2]), ti: m[1], tc: m[2] } : { i: pior(v), c: pior(v), ti: v, tc: v };
+  }
+  function ou(t) { return t.replace("/", " ou "); }
+  function descrever(x) { return x.ti === x.tc ? ou(x.ti) : ou(x.ti) + " a iniciar, " + ou(x.tc) + " a continuar"; }
+
+  var SIT = [];
+  ELEG.forEach(function (g) { g[2].forEach(function (s) { SIT.push({ nome: s[0], cat: s[1].map(ler), nota: s[2] || "", grupo: g[0], pag: g[1] }); }); });
+
+  /* ---------- Contraindicações de cada método, tiradas do mesmo quadro ---------- */
+  raiz.querySelectorAll(".ct-contra").forEach(function (el) {
+    var k = METODOS.findIndex(function (m) { return m[0] === el.dataset.metodo; });
+    var grupos = { 4: [], 3: [] };
+    SIT.forEach(function (s) {
+      var x = s.cat[k];
+      if (!x) return;
+      var p = Math.max(x.i, x.c);
+      if (p >= 3) grupos[p].push(s.nome + (x.ti !== x.tc || x.ti.length > 1 ? " (" + descrever(x) + ")" : ""));
+    });
+    el.innerHTML = [4, 3].map(function (c) {
+      if (!grupos[c].length) return "";
+      return '<div><h5><span class="ct-cat" data-c="' + c + '">' + c + "</span>" + TEXTO[c] + "</h5><ul>" + grupos[c].map(function (n) { return "<li>" + n + "</li>"; }).join("") + "</ul></div>";
+    }).join("") || "<p>Nenhuma situação dos quadros é de categoria 3 ou 4.</p>";
+  });
+
+  /* ---------- Que métodos pode usar ---------- */
+  var escolha = [], sel = id("ct-situacao"), procura = id("ct-procura"), sug = id("ct-sugestoes");
+  ELEG.forEach(function (g) {
+    var o = document.createElement("optgroup");
+    o.label = g[0];
+    SIT.forEach(function (s, n) {
+      if (s.grupo !== g[0]) return;
+      var op = document.createElement("option");
+      op.value = n; op.textContent = s.nome; o.appendChild(op);
+    });
+    sel.appendChild(o);
+  });
+
+  function juntar(n) { if (escolha.indexOf(n) === -1) escolha.push(n); mostrar(); }
+  sel.addEventListener("change", function () { if (sel.value !== "") juntar(Number(sel.value)); sel.value = ""; });
+
+  function sugerir() {
+    var termos = semAcentos(procura.value.trim()).split(/\s+/).filter(Boolean);
+    sug.hidden = !termos.length;
+    if (!termos.length) { sug.innerHTML = ""; return; }
+    var r = [];
+    SIT.forEach(function (s, n) {
+      var t = semAcentos(s.nome + " " + s.grupo + " " + sinonimos(s.nome));
+      if (escolha.indexOf(n) === -1 && termos.every(function (x) { return t.indexOf(x) !== -1; })) r.push(n);
+    });
+    sug.innerHTML = r.length ? r.map(function (n) { return '<li><button type="button" data-n="' + n + '">' + SIT[n].nome + "</button></li>"; }).join("")
+      : '<li class="ct-nada">Sem resultados. Procura na lista ao lado.</li>';
+  }
+  function sinonimos(n) {
+    var s = "";
+    if (/HTA/.test(n)) s += " hipertensão arterial tensão alta";
+    if (/Trombose|trombogénica|embolia/i.test(n)) s += " TVP TEV EP tromboembolismo trombofilia";
+    if (/Fuma/.test(n)) s += " fumadora tabaco tabagismo";
+    if (/IMC|Obesidade/.test(n)) s += " obesidade excesso de peso";
+    if (/amamentar/.test(n)) s += " amamentação aleitamento puerpério";
+    if (/Pós-parto|após o parto/.test(n)) s += " puerpério parto";
+    if (/Enxaqueca|Cefaleia/.test(n)) s += " enxaqueca cefaleia dor de cabeça migraine";
+    if (/Lúpus/.test(n)) s += " LES SAAF";
+    if (/intestinal/.test(n)) s += " Crohn colite ulcerosa DII";
+    if (/pélvica/.test(n)) s += " DIP";
+    if (/AVC/.test(n)) s += " acidente vascular cerebral";
+    if (/isquémica/.test(n)) s += " enfarte EAM angina";
+    if (/tiroidismo/.test(n)) s += " tiroide";
+    if (/biliar/.test(n)) s += " vesícula cálculos";
+    if (/Diabetes/.test(n)) s += " diabética DM1 DM2";
+    if (/abundante/.test(n)) s += " HUA menorragia";
+    return s;
+  }
+  procura.addEventListener("input", sugerir);
+  sug.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-n]");
+    if (!b) return;
+    procura.value = ""; sugerir(); juntar(Number(b.dataset.n)); procura.focus();
+  });
+
+  function mostrar() {
+    var caixa = id("ct-escolhidas");
+    caixa.hidden = !escolha.length;
+    caixa.innerHTML = escolha.map(function (n) { return '<button type="button" data-tirar="' + n + '" aria-label="Retirar: ' + SIT[n].nome + '">' + SIT[n].nome + ' <span aria-hidden="true">×</span></button>'; }).join("")
+      + (escolha.length > 1 ? '<button type="button" class="ct-limpar" data-tirar="todas">Limpar tudo</button>' : "");
+    if (!escolha.length) {
+      id("ct-quadro").innerHTML = '<p class="mgf-nota" data-nivel="info"><strong>Escolhe uma ou mais situações.</strong> Para cada método aparece a categoria mais restritiva e o motivo. Sem doença nem fatores de risco, todos os métodos são possíveis.</p>';
+      return;
+    }
+    var linhas = METODOS.map(function (m, k) {
+      var i = 0, c = 0, motivos = [], semValor = 0;
+      escolha.forEach(function (n) {
+        var x = SIT[n].cat[k];
+        if (!x) { semValor++; return; }
+        i = Math.max(i, x.i); c = Math.max(c, x.c);
+        if (Math.max(x.i, x.c) > 1) motivos.push([Math.max(x.i, x.c), "<p>" + SIT[n].nome + ": <strong>" + descrever(x) + "</strong></p>"]);
+      });
+      motivos.sort(function (a, b) { return b[0] - a[0]; });
+      if (semValor) motivos.push([0, "<p>O quadro não dá valor para " + (semValor === escolha.length ? "este método" : semValor === 1 ? "uma das situações" : semValor + " das situações") + ".</p>"]);
+      return '<li class="ct-linha" data-metodo="' + m[0] + '" data-i="' + i + '" data-c="' + c + '"><span class="ct-cat" data-c="' + i + '">' + (i || "—") + "</span><span><strong>" + m[1] + '</strong><span class="ct-estado">' + TEXTO[i]
+        + (c !== i ? ". Se já usa: " + c + ", " + TEXTO[c].toLowerCase() : "") + '</span></span><div class="ct-motivos">' + motivos.map(function (x) { return x[1]; }).join("") + "</div></li>";
+    });
+    var notas = escolha.filter(function (n) { return SIT[n].nota; }).map(function (n) { return "<li><strong>" + SIT[n].nome + ":</strong> " + SIT[n].nota + "</li>"; });
+    var pags = escolha.map(function (n) { return SIT[n].pag; }).filter(function (p, n, a) { return a.indexOf(p) === n; });
+    id("ct-quadro").innerHTML = '<ul class="ct-linhas">' + linhas.join("") + "</ul>"
+      + (notas.length ? '<div class="mgf-nota" data-nivel="atencao"><strong>A ter em conta</strong><ul class="ct-lista">' + notas.join("") + "</ul></div>" : "")
+      + (escolha.length > 1 ? '<p class="mgf-nota">Mostra a pior categoria, não uma soma. Vários fatores de categoria 2 juntos podem pesar mais: decide tu.</p>' : "")
+      + '<p class="ct-fonte">Consenso sobre Contraceção, p. ' + pags.join("; ") + ". O preservativo e a emergência ficam fora deste quadro.</p>";
+  }
+  id("ct-escolhidas").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-tirar]");
+    if (!b) return;
+    escolha = b.dataset.tirar === "todas" ? [] : escolha.filter(function (n) { return n !== Number(b.dataset.tirar); });
+    mostrar(); procura.focus();
+  });
+
+  /* ---------- Filtros e pesquisa das fichas ---------- */
+  var pesquisa = id("ct-pesquisa"), tipo = "";
+  var dobras = Array.prototype.slice.call(raiz.querySelectorAll(".mgf-dobra[data-tipo]"));
+  dobras.forEach(function (d) { d.dataset.busca = semAcentos(d.textContent.replace(/\s+/g, " ")); });
+  var seccoes = Array.prototype.slice.call(raiz.querySelectorAll("section[data-sec]"));
+  var textoDisp = semAcentos(raiz.querySelector('section[data-sec="disponivel"]').textContent);
+  MGF.dobras(raiz);
+
+  function filtrar() {
+    var termo = semAcentos(pesquisa.value.trim()), total = 0;
+    dobras.forEach(function (d) { d.hidden = !!termo && d.dataset.busca.indexOf(termo) === -1; });
+    id("ct-eficacia").hidden = !!termo;
+    seccoes.forEach(function (s) {
+      var t = s.dataset.sec, ok = !tipo || t === tipo;
+      if (ok && termo) ok = t === "situacao" ? false : t === "disponivel" ? textoDisp.indexOf(termo) !== -1 : !!s.querySelector(".mgf-dobra:not([hidden])");
+      s.hidden = !ok;
+      if (ok) total++;
+    });
+    id("ct-vazio").hidden = total > 0;
+    var v = dobras.filter(function (d) { return !d.hidden && !d.closest("section").hidden; });
+    if (termo && v.length === 1) MGF.abrir(v[0], true);
+  }
+  raiz.querySelectorAll("#ct-filtros button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      tipo = b.dataset.tipo;
+      raiz.querySelectorAll("#ct-filtros button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      filtrar();
+    });
+  });
+  pesquisa.addEventListener("input", filtrar);
+
+  mostrar();
+  filtrar();
+})();
+</script>
+</body>
+</html>
