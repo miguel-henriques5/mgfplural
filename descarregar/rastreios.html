@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Rastreios · MGF no Plural</title>
 <!--
-  Rastreios — versão 1.0, revista em 2026-12-09
+  Rastreios — versão 1.1, revista em 2026-12-28
   Criado por Miguel Henriques para o projeto MGF no Plural.
   Versão mais recente: https://mgfplural.pt/ferramentas/recursos-medicos/cabulas/rastreios.html
   Licença MIT. Podes usar, adaptar e partilhar, mantendo o nome de quem criou.
@@ -527,6 +527,7 @@ body { margin: 0; background: var(--cor-papel); color: var(--cor-tinta); font-fa
 .rs-tabela td { vertical-align: top; }
 .rs-tabela td:first-child { min-width: 150px; font-weight: 700; }
 .rs-tabela td:last-child { white-space: nowrap; }
+#rs-prostata-c .rs-tabela td:last-child, #rs-vih-c .rs-tabela td:last-child { white-space: normal; }
 .rs-fonte { font-size: 14px; color: var(--cor-texto-3); margin: 0; }
 .rs-fonte a, .rs-corpo a { color: var(--cor-verde); font-weight: 700; }
 .rs-resultado ul { margin: 6px 0 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
@@ -537,6 +538,8 @@ body { margin: 0; background: var(--cor-papel); color: var(--cor-tinta); font-fa
   .rs-dados { grid-template-columns: 1fr; gap: 2px; }
   .rs-dados dd { margin-bottom: 8px; }
   .rs-tabela td:last-child { white-space: normal; }
+  .rs-tabela td, .rs-tabela th { padding: 8px 6px; }
+  .rs-tabela td:first-child { min-width: 90px; }
 }
 @media print {
   .rs-pessoa, .rs-destaque { display: none !important; }
@@ -548,7 +551,7 @@ body { margin: 0; background: var(--cor-papel); color: var(--cor-tinta); font-fa
 <header class="autonomo-topo">
 <span class="autonomo-marca"><svg viewBox="-3 -3 378 262" aria-hidden="true" focusable="false"><path d="M5.2 86.6L10.8 63.4Q16.0 42.0 30.2 25.2L33.8 20.8Q48.0 4.0 70.0 2.9L108.0 1.1Q130.0 0.0 150.9 7.0L157.1 9.0Q178.0 16.0 186.0 36.5L198.0 67.5Q206.0 88.0 209.0 103.0L209.0 103.0Q212.0 118.0 204.9 138.8L203.1 144.2Q196.0 165.0 177.8 177.3L168.2 183.7Q150.0 196.0 128.9 202.1L126.1 202.9Q105.0 209.0 88.5 203.0L88.5 203.0Q72.0 197.0 54.0 184.3L26.0 164.7Q8.0 152.0 4.1 130.4L3.9 129.6Q0.0 108.0 5.2 86.6Z" fill="none" stroke="#0F6E64" stroke-width="14" stroke-linejoin="round"/><path d="M56.9 112.7L61.1 102.3Q70.0 80.0 86.6 62.7L103.4 45.3Q120.0 28.0 143.8 25.3L166.2 22.7Q190.0 20.0 210.6 32.3L249.4 55.7Q270.0 68.0 277.9 90.7L280.1 97.3Q288.0 120.0 284.1 143.7L279.9 168.3Q276.0 192.0 264.9 213.3L263.1 216.7Q252.0 238.0 228.3 241.9L173.7 251.1Q150.0 255.0 127.6 246.4L117.4 242.6Q95.0 234.0 82.3 213.6L67.7 190.4Q55.0 170.0 51.5 152.5L51.5 152.5Q48.0 135.0 56.9 112.7Z" fill="#DE9B2C"/><path d="M169.0 97.5L169.0 97.5Q175.0 75.0 194.2 60.6L195.8 59.4Q215.0 45.0 238.2 38.7L246.8 36.3Q270.0 30.0 292.2 39.2L307.8 45.8Q330.0 55.0 344.9 73.8L357.1 89.2Q372.0 108.0 368.2 131.7L365.8 146.3Q362.0 170.0 349.0 190.2L335.0 211.8Q322.0 232.0 298.4 236.5L293.6 237.5Q270.0 242.0 247.0 235.3L245.0 234.7Q222.0 228.0 201.8 215.1L198.2 212.9Q178.0 200.0 173.0 182.5L173.0 182.5Q168.0 165.0 165.5 142.5L165.5 142.5Q163.0 120.0 169.0 97.5Z" fill="none" stroke="#13201E" stroke-width="14" stroke-linejoin="round"/></svg><span><span style="font-weight:400">mgf no </span><b>plural</b></span></span>
 <h1>Rastreios</h1>
-<p class="autonomo-meta">Quem rastrear, com que teste e o que fazer com o resultado · <strong>Miguel Henriques</strong> · v1.0 · 9 dez 2026</p>
+<p class="autonomo-meta">Quem rastrear, com que teste e o que fazer com o resultado · <strong>Miguel Henriques</strong> · v1.1 · 28 dez 2026</p>
 </header>
 <div class="autonomo-ferramenta corpo-bancada">
 <main class="mgf-ferramenta" id="ferramenta">
@@ -644,7 +647,7 @@ body { margin: 0; background: var(--cor-papel); color: var(--cor-tinta); font-fa
                 </tbody>
               </table>
             </div>
-            <p class="mgf-nota" data-nivel="atencao"><strong>Alto risco (Norma 010/2024).</strong> Pessoas com VIH, transplante de órgão sólido ou de células hematopoiéticas, ou doença autoimune sob imunossupressão começam aos 25 anos (até aos 69), com regras próprias de periodicidade e seguimento. Confirma na norma o esquema a seguir.</p>
+            <p class="mgf-nota" data-nivel="atencao"><strong>Alto risco (Norma 010/2024).</strong> Pessoas com VIH, transplante de órgão sólido ou de células hematopoiéticas, ou doença autoimune sob imunossupressão entram mais cedo, dos 25 aos 69 anos. O teste, o intervalo (5 anos se negativo) e a orientação por resultado são os mesmos da tabela.</p>
             <p class="mgf-nota"><strong>Sintomas não são rastreio.</strong> Hemorragia pós-coital ou fora do ciclo, ou alterações do colo ao exame, pedem avaliação clínica e referenciação, sem esperar pelo convite.</p>
             <p class="rs-fonte">DGS, Normas 009/2024 e 010/2024.</p>
           </div>
@@ -760,11 +763,12 @@ body { margin: 0; background: var(--cor-papel); color: var(--cor-tinta); font-fa
           <div class="mgf-dobra-corpo rs-corpo" id="rs-oral-c" hidden>
             <p>Não há rastreio populacional. Há o Projeto de Intervenção Precoce no Cancro Oral (PIPCO), integrado no Programa Nacional de Promoção da Saúde Oral.</p>
             <ul class="rs-lista">
-              <li>Observa a boca (língua, pavimento, gengivas, mucosa jugal, lábios) sobretudo em quem fuma ou bebe álcool em excesso.</li>
-              <li>Perante lesão suspeita (úlcera, mancha branca ou vermelha, nódulo) que não cura em cerca de 2 a 3 semanas, emite pelo SISO um cheque-diagnóstico para médico dentista ou estomatologista aderente.</li>
-              <li>Se for preciso, segue-se o cheque-biópsia. Os valores pagos ao prestador estão na Portaria n.º 123/2026 (20 € o diagnóstico e 50 € a biópsia).</li>
+              <li>Observa a boca (língua, pavimento, gengivas, mucosa jugal, lábios) sobretudo em homens fumadores com 40 ou mais anos e hábitos alcoólicos, o grupo de risco do projeto.</li>
+              <li>Perante lesão suspeita (úlcera, mancha branca ou vermelha, nódulo) que não cura, emite um cheque-diagnóstico para médico dentista ou estomatologista aderente.</li>
+              <li>Se for preciso, segue-se o cheque-biópsia. Os valores pagos ao prestador estão na Portaria n.º 123/2026/1 (20 € o diagnóstico e 50 € a biópsia).</li>
               <li>Lesão muito sugestiva de malignidade: referenciação hospitalar direta (estomatologia ou cirurgia maxilofacial).</li>
             </ul>
+            <p class="rs-fonte">Portaria n.º 123/2026/1, de 20 de março.</p>
           </div>
         </div>
 
@@ -776,11 +780,21 @@ body { margin: 0; background: var(--cor-papel); color: var(--cor-tinta); font-fa
           </button>
           <div class="mgf-dobra-corpo rs-corpo" id="rs-prostata-c" hidden>
             <ul class="rs-lista">
-              <li>Não há rastreio populacional com PSA em Portugal. O PSA em homens assintomáticos não deve ser pedido por rotina.</li>
-              <li>Se um homem de 50 a 69 anos (45 se tiver pai ou irmão com cancro da próstata, ou ascendência africana) pedir o PSA, decide com ele: explica o benefício modesto na mortalidade e o risco de sobrediagnóstico, biópsias e tratamentos com incontinência ou disfunção erétil.</li>
+              <li>Não há rastreio populacional com PSA em Portugal. As recomendações internacionais não coincidem: vê a tabela.</li>
+              <li>Se o homem quiser fazer o PSA, decide com ele: explica o benefício pequeno na mortalidade e o risco de falsos positivos, biópsias, sobrediagnóstico e tratamentos com incontinência ou disfunção erétil.</li>
               <li>A recomendação europeia de 2022 propõe estudar programas organizados com PSA seguido de ressonância magnética até aos 70 anos. Portugal prepara um projeto-piloto nesse modelo.</li>
-              <li>Acima dos 70 anos, ou com esperança de vida inferior a 10 a 15 anos, não rastreies.</li>
             </ul>
+            <div class="mgf-tabela-caixa">
+              <table class="mgf-tabela rs-tabela">
+                <caption class="mgf-so-leitor">PSA em homens sem sintomas: o que dizem as recomendações</caption>
+                <thead><tr><th scope="col">Idade</th><th scope="col">USPSTF (2018, em atualização)</th><th scope="col">EAU</th></tr></thead>
+                <tbody>
+                  <tr><td>Início</td><td>55 a 69 anos: decisão individual, depois de falar dos benefícios e dos riscos (grau C).</td><td>50 anos<br>45 anos: familiar com cancro da próstata ou ascendência africana<br>40 anos: mutação BRCA2</td></tr>
+                  <tr><td>Quando não fazer</td><td>70 ou mais anos (grau D).</td><td>esperança de vida inferior a 15 anos</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="rs-fonte">USPSTF 2018; European Association of Urology (EAU), Guidelines on Prostate Cancer.</p>
           </div>
         </div>
 
@@ -802,15 +816,20 @@ body { margin: 0; background: var(--cor-papel); color: var(--cor-tinta); font-fa
         <div class="mgf-dobra" id="rs-bexiga" data-tipo="oncologico">
           <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="rs-bexiga-c">
             <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Cancro da bexiga</span>
-            <span class="mgf-dobra-sub">Não recomendado</span></span>
+            <span class="mgf-dobra-sub">Sem rastreio · prova insuficiente</span></span>
             <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div class="mgf-dobra-corpo rs-corpo" id="rs-bexiga-c" hidden>
             <ul class="rs-lista">
-              <li>Não há rastreio recomendado (nem tira-teste, nem citologia urinária, nem ecografia) em pessoas assintomáticas, mesmo fumadoras: nenhum teste mostrou benefício.</li>
-              <li>Hematúria visível sem causa evidente, sobretudo acima dos 45 anos ou em fumadores, pede investigação (ecografia renovesical, citologia) e referenciação a urologia.</li>
-              <li>Hematúria microscópica confirmada em mais do que uma análise: avalia o risco (idade, tabaco, exposição profissional a aminas aromáticas) e investiga.</li>
+              <li>Não há rastreio organizado. Para a USPSTF, a prova é insuficiente para recomendar a favor ou contra em adultos sem sintomas (grau I): nem a análise de urina, nem a citologia, nem os biomarcadores mostraram reduzir a mortalidade.</li>
+              <li>Tabaco e exposição profissional (borracha, químicos, couro) aumentam o risco. Pergunta por hematúria.</li>
             </ul>
+            <h4>Com hematúria já não é rastreio: quando referenciar com prioridade</h4>
+            <ul class="rs-lista">
+              <li>45 ou mais anos com hematúria visível sem explicação e sem infeção urinária, ou que persiste ou volta depois de tratada a infeção.</li>
+              <li>60 ou mais anos com hematúria não visível sem explicação e disúria ou leucocitose.</li>
+            </ul>
+            <p class="rs-fonte">USPSTF 2011 (sem nova prova na revisão de 2024); critérios de referenciação do NICE (NG12), usados no Reino Unido.</p>
           </div>
         </div>
 
@@ -821,12 +840,15 @@ body { margin: 0; background: var(--cor-papel); color: var(--cor-tinta); font-fa
             <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div class="mgf-dobra-corpo rs-corpo" id="rs-outros-onc-c" hidden>
+            <p>Recomendações da USPSTF para pessoas sem sintomas. Não se aplicam a quem tem risco hereditário conhecido, que segue em consulta própria.</p>
             <ul class="rs-lista">
-              <li><strong>Pele:</strong> sem rastreio populacional. Observa a pele de quem tem muitos nevos, nevos atípicos, pele clara com queimaduras solares, imunossupressão ou familiar com melanoma; ensina a regra ABCDE.</li>
-              <li><strong>Ovário:</strong> CA-125 e ecografia transvaginal não reduzem a mortalidade e causam cirurgias desnecessárias. Mutações BRCA ou síndrome de Lynch: consulta de risco familiar.</li>
-              <li><strong>Tiroide:</strong> não pedir ecografia a pessoas sem queixas nem nódulos palpáveis (sobrediagnóstico). Exceção: radiação na infância ou síndromes hereditárias.</li>
-              <li><strong>Pâncreas e testículo:</strong> sem rastreio fora de contextos hereditários específicos.</li>
+              <li><strong>Pele (2023):</strong> prova insuficiente a favor ou contra o exame visual da pele por rotina (grau I). Não se aplica a quem tem história pessoal ou familiar de cancro da pele, nem a quem refere um sinal que mudou.</li>
+              <li><strong>Ovário (2018):</strong> não rastrear mulheres sem sintomas (grau D).</li>
+              <li><strong>Tiroide (2017):</strong> não rastrear, nem por palpação nem por ecografia (grau D). O risco é maior com radiação da cabeça e pescoço na infância, familiar de 1.º grau com cancro da tiroide ou síndromes como a neoplasia endócrina múltipla tipo 2.</li>
+              <li><strong>Pâncreas (2019):</strong> não rastrear (grau D). Exceção: síndromes hereditárias ou cancro do pâncreas familiar. A diabetes de novo, por si só, não é exceção.</li>
+              <li><strong>Testículo (2011):</strong> não rastrear, nem por exame clínico nem por autoexame (grau D).</li>
             </ul>
+            <p class="rs-fonte">US Preventive Services Task Force (USPSTF), recomendações de 2011 a 2023.</p>
           </div>
         </div>
 
@@ -856,13 +878,14 @@ body { margin: 0; background: var(--cor-papel); color: var(--cor-tinta); font-fa
                 <thead><tr><th scope="col">Diâmetro</th><th scope="col">O que fazer (modelo do NHS)</th><th scope="col">Vigilância</th></tr></thead>
                 <tbody>
                   <tr><td>Menos de 30 mm</td><td>Normal. Não repete.</td><td>—</td></tr>
-                  <tr><td>30 a 44 mm</td><td>Aneurisma pequeno: ecografia de vigilância, controlo da PA, estatina, deixar de fumar.</td><td>anual</td></tr>
-                  <tr><td>45 a 54 mm</td><td>Aneurisma médio: vigilância mais apertada; referenciação a cirurgia vascular.</td><td>3 em 3 meses</td></tr>
-                  <tr><td>55 mm ou mais (ou crescimento &gt;10 mm/ano, ou sintomas)</td><td>Referenciação urgente a cirurgia vascular.</td><td>até 2 semanas</td></tr>
+                  <tr><td>30 a 44 mm</td><td>Aneurisma pequeno: vigilância por ecografia.</td><td>anual</td></tr>
+                  <tr><td>45 a 54 mm</td><td>Aneurisma médio: vigilância por ecografia mais apertada.</td><td>3 em 3 meses</td></tr>
+                  <tr><td>55 mm ou mais, ou crescimento superior a 10 mm num ano</td><td>Referenciação a cirurgia vascular.</td><td>até 2 semanas</td></tr>
                 </tbody>
               </table>
             </div>
             <p class="mgf-nota" data-nivel="alerta"><strong>Dor abdominal ou lombar súbita com aneurisma conhecido, ou massa pulsátil dolorosa:</strong> suspeita de rotura, envia ao serviço de urgência.</p>
+            <p class="rs-fonte">USPSTF 2019; NHS Abdominal Aortic Aneurysm Screening Programme (2025). Em Portugal não há circuito definido: combina a vigilância com a cirurgia vascular do teu hospital.</p>
           </div>
         </div>
 
@@ -930,10 +953,11 @@ body { margin: 0; background: var(--cor-papel); color: var(--cor-tinta); font-fa
             <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div class="mgf-dobra-corpo rs-corpo" id="rs-diabetes-c" hidden>
-            <ul class="rs-lista">
-              <li>Avalia o risco com o FINDRISC em adultos sem diabetes conhecida. Pontuação de 15 ou mais (risco alto ou muito alto) pede glicemia em jejum e/ou HbA1c.</li>
-              <li>Pede logo análises a quem tem excesso de peso com outro fator de risco (hipertensão, dislipidemia, doença cardiovascular, diabetes gestacional prévia, síndrome do ovário poliquístico, familiar de 1.º grau com diabetes).</li>
-            </ul>
+            <dl class="rs-dados">
+              <dt>Quem</dt><dd>Adultos (18 ou mais anos) sem diabetes conhecida.</dd>
+              <dt>Teste</dt><dd>Questionário FINDRISC (risco de diabetes tipo 2 a 10 anos).</dd>
+              <dt>Resultado</dt><dd><ul><li>Até 11 (baixo ou ligeiro): repete pelo menos de 3 em 3 anos.</li><li>12 a 14 (moderado): estilo de vida e nova avaliação ao fim de 1 ano.</li><li>15 ou mais (alto ou muito alto): análises para diagnóstico.</li></ul></dd>
+            </dl>
             <div class="mgf-tabela-caixa">
               <table class="mgf-tabela rs-tabela">
                 <caption class="mgf-so-leitor">Critérios de diagnóstico da DGS</caption>
@@ -946,26 +970,39 @@ body { margin: 0; background: var(--cor-papel); color: var(--cor-tinta); font-fa
                 </tbody>
               </table>
             </div>
-            <p class="mgf-nota">Sem sintomas, confirma com uma segunda análise. Na hiperglicemia intermédia, regista o diagnóstico, intervém no estilo de vida e repete a avaliação anualmente.</p>
-            <p class="rs-fonte">DGS, Norma 002/2011.</p>
+            <p class="mgf-nota">Sem sintomas, um só valor alterado não chega: confirma com uma segunda análise 1 a 2 semanas depois. Se a glicemia em jejum e a HbA1c, pedidas ao mesmo tempo, derem ambas diabetes, o diagnóstico fica feito. A hiperglicemia intermédia também se regista no processo.</p>
+            <p class="rs-fonte">DGS, Programa Nacional para a Diabetes (2026) e Norma 002/2011.</p>
           </div>
         </div>
 
         <div class="mgf-dobra" id="rs-vih" data-tipo="nao-oncologico">
           <button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="rs-vih-c">
             <span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">VIH, hepatite B, hepatite C e sífilis</span>
-            <span class="mgf-dobra-sub">VIH: 18–64 anos, pelo menos uma vez<span class="mgf-rotulo" data-tom="menta">Norma 058/2011</span></span></span>
+            <span class="mgf-dobra-sub">VIH dos 18 aos 64 e hepatites B e C em adultos: pelo menos uma vez</span></span>
             <svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div class="mgf-dobra-corpo rs-corpo" id="rs-vih-c" hidden>
             <ul class="rs-lista">
-              <li><strong>VIH:</strong> todas as pessoas dos 18 aos 64 anos devem fazer o teste pelo menos uma vez, independentemente da exposição. Repete anualmente (ou mais vezes) se houver comportamentos de risco.</li>
-              <li><strong>Hepatites B e C:</strong> pede-as com o VIH sempre que haja fatores de risco (uso de drogas, parceiros múltiplos, HSH, reclusão, origem de país de prevalência elevada, transfusões antes de 1992, tatuagens sem condições, contactos de infetados). A hepatite C cura-se: considera o teste uma vez na vida em adultos.</li>
-              <li><strong>Sífilis:</strong> com o VIH nas pessoas com risco sexual e em todas as grávidas.</li>
-              <li><strong>Gravidez:</strong> VIH, VHB (AgHBs), VHC e sífilis no 1.º trimestre; VIH e sífilis de novo no 3.º trimestre.</li>
-              <li>Teste anónimo e gratuito também nas organizações da Rede de Rastreio Comunitário e, como teste rápido, em farmácias e laboratórios aderentes.</li>
+              <li><strong>VIH:</strong> todas as pessoas dos 18 aos 64 anos, pelo menos uma vez, mesmo sem fatores de risco. Repete se houver nova exposição de risco.</li>
+              <li><strong>Hepatite C:</strong> todos os adultos, pelo menos uma vez na vida, com anti-VHC (se positivo, ARN do VHC, de preferência na mesma amostra). Reavalia quem mantém risco.</li>
+              <li><strong>Hepatite B:</strong> o Programa Nacional para as Hepatites Virais recomenda o teste (AgHBs) pelo menos uma vez na vida.</li>
             </ul>
-            <p class="rs-fonte">DGS, Norma 058/2011 (atualizada a 10/12/2014).</p>
+            <h4>Risco acrescido de hepatite C (Norma 003/2026)</h4>
+            <p>Doença hepática por esclarecer, consumo de substâncias injetadas ou inaladas, práticas sexuais de risco, VIH, hepatite B ou outra IST, profilaxia do VIH, reclusão, hemodiálise, exposição profissional ou origem em país de prevalência intermédia ou elevada.</p>
+            <h4>Na gravidez</h4>
+            <div class="mgf-tabela-caixa">
+              <table class="mgf-tabela rs-tabela">
+                <caption class="mgf-so-leitor">Análises de rastreio de infeções na gravidez de baixo risco</caption>
+                <thead><tr><th scope="col">Análise</th><th scope="col">Antes das 13 semanas</th><th scope="col">32 a 34 semanas</th></tr></thead>
+                <tbody>
+                  <tr><td>VIH</td><td>Todas</td><td>Todas</td></tr>
+                  <tr><td>Sífilis (VDRL)</td><td>Todas</td><td>Todas</td></tr>
+                  <tr><td>AgHBs</td><td>Todas</td><td>Não vacinadas com 1.º teste negativo</td></tr>
+                  <tr><td>Anti-VHC</td><td>Se nunca testada (idealmente antes da gravidez)</td><td>—</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="rs-fonte">DGS, Normas 058/2011 (atualizada a 10/12/2014), 003/2026 (hepatite C) e 037/2011 (gravidez, atualizada a 20/12/2013); Programa Nacional para as Hepatites Virais.</p>
           </div>
         </div>
 
@@ -978,10 +1015,11 @@ body { margin: 0; background: var(--cor-papel); color: var(--cor-tinta); font-fa
           <div class="mgf-dobra-corpo rs-corpo" id="rs-visao-c" hidden>
             <ul class="rs-lista">
               <li><strong>Visão (Rastreio de Saúde Visual Infantil):</strong> fotorrastreio aos 2 e aos 4 anos, nos cuidados de saúde primários, para detetar fatores de risco de ambliopia. Positivo: consulta de oftalmologia. Não entram as crianças já seguidas em oftalmologia ou com óculos.</li>
-              <li><strong>Audição:</strong> rastreio auditivo neonatal universal na maternidade (otoemissões ou potenciais evocados). Sem registo, ou com fatores de risco: pede avaliação.</li>
-              <li><strong>Teste do pezinho:</strong> colheita de sangue entre o 3.º e o 6.º dia de vida (Programa Nacional de Rastreio Neonatal). Confirma no boletim de saúde infantil que foi feito.</li>
+              <li><strong>Audição:</strong> rastreio auditivo neonatal universal na maternidade (otoemissões ou potenciais evocados), até aos 30 dias de vida. Metas: diagnóstico até aos 3 meses e intervenção até aos 6 meses.</li>
+              <li><strong>Teste do pezinho:</strong> colheita de sangue entre o 3.º e o 6.º dia de vida, de preferência no 3.º (Programa Nacional de Rastreio Neonatal, 28 doenças). Confirma no boletim de saúde infantil que foi feito.</li>
               <li>Nas consultas de saúde infantil, continua a vigilância clínica (reflexo vermelho, estrabismo, acuidade visual, desenvolvimento).</li>
             </ul>
+            <p class="rs-fonte">Audição: Grupo de Rastreio e Intervenção da Surdez Infantil (GRISI). Teste do pezinho: Instituto Nacional de Saúde Doutor Ricardo Jorge.</p>
           </div>
         </div>
 
@@ -994,7 +1032,7 @@ body { margin: 0; background: var(--cor-papel); color: var(--cor-tinta); font-fa
 </main>
 </div>
 <div class="autonomo-pe">
-<section class="bibliografia bibliografia-longa"><details id="bib"><summary><h2 id="bib-titulo">Bibliografia <span>· 14 referências</span></h2></summary><ol><li>Direção-Geral da Saúde. Norma n.º 009/2024, de 17/10/2024: Programa de rastreio de base populacional do cancro do colo do útero. Lisboa: DGS; 2024.</li><li>Direção-Geral da Saúde. Norma n.º 010/2024, de 12/11/2024: Programa de rastreio de base populacional do cancro do colo do útero em pessoas com condições de alto risco. Lisboa: DGS; 2024.</li><li>Direção-Geral da Saúde. Norma n.º 012/2024: Programa de rastreio de base populacional do cancro da mama. Lisboa: DGS; 2024.</li><li>Direção-Geral da Saúde. Norma n.º 011/2025: Programa de rastreio de base populacional do cancro do cólon e reto. Lisboa: DGS; 2025.</li><li>Direção-Geral da Saúde. Norma n.º 012/2025: Rastreio do cancro do cólon e reto em pessoas com risco acrescido. Lisboa: DGS; 2025.</li><li>Direção-Geral da Saúde. Orientação n.º 003/2025: Projetos-piloto de rastreio do cancro do pulmão. Lisboa: DGS; 2025.</li><li>Direção-Geral da Saúde. Norma n.º 016/2018, de 13/09/2018: Rastreio da retinopatia diabética. Lisboa: DGS; 2018.</li><li>Direção-Geral da Saúde. Norma n.º 058/2011, atualizada a 10/12/2014: Diagnóstico e rastreio laboratorial da infeção pelo VIH. Lisboa: DGS; 2014.</li><li>Direção-Geral da Saúde. Norma n.º 002/2011: Diagnóstico e classificação da diabetes mellitus. Lisboa: DGS; 2011.</li><li>Marques A, Rodrigues AM et al. Recomendações multidisciplinares portuguesas sobre o pedido de DXA e indicação de tratamento de prevenção das fraturas de fragilidade. Rev Port Med Geral Fam. 2016;32(6).</li><li>Portaria n.º 123/2026 (valores do cheque-diagnóstico e do cheque-biópsia do Projeto de Intervenção Precoce no Cancro Oral).</li><li>Conselho da União Europeia. Recomendação de 9 de dezembro de 2022 sobre o reforço da prevenção através da deteção precoce: nova abordagem da UE em matéria de rastreio do cancro (2022/C 473/01).</li><li>US Preventive Services Task Force. Abdominal Aortic Aneurysm: Screening (2019) e Osteoporosis to Prevent Fractures: Screening (2025).</li><li>Governo de Portugal. Saúde preventiva em Portugal: vacinas e programas de rastreio. https://www.gov.pt/guias/saude-preventiva-em-portugal-vacinas-e-programas-de-rastreio</li></ol></details><p>Criado por Miguel Henriques · v1.0 · revisto a 9 dez 2026</p></section>
+<section class="bibliografia bibliografia-longa"><details id="bib"><summary><h2 id="bib-titulo">Bibliografia <span>· 24 referências</span></h2></summary><ol><li>Direção-Geral da Saúde. Norma n.º 009/2024, de 17/10/2024: Programa de rastreio de base populacional do cancro do colo do útero. Lisboa: DGS; 2024.</li><li>Direção-Geral da Saúde. Norma n.º 010/2024, de 12/11/2024: Programa de rastreio de base populacional do cancro do colo do útero em pessoas com condições de alto risco. Lisboa: DGS; 2024.</li><li>Direção-Geral da Saúde. Norma n.º 012/2024: Programa de rastreio de base populacional do cancro da mama. Lisboa: DGS; 2024.</li><li>Direção-Geral da Saúde. Norma n.º 011/2025: Programa de rastreio de base populacional do cancro do cólon e reto. Lisboa: DGS; 2025.</li><li>Direção-Geral da Saúde. Norma n.º 012/2025: Rastreio do cancro do cólon e reto em pessoas com risco acrescido. Lisboa: DGS; 2025.</li><li>Direção-Geral da Saúde. Orientação n.º 003/2025: Projetos-piloto de rastreio do cancro do pulmão. Lisboa: DGS; 2025.</li><li>Direção-Geral da Saúde. Norma n.º 016/2018, de 13/09/2018: Rastreio da retinopatia diabética. Lisboa: DGS; 2018.</li><li>Direção-Geral da Saúde. Norma n.º 058/2011, atualizada a 10/12/2014: Diagnóstico e rastreio laboratorial da infeção pelo VIH. Lisboa: DGS; 2014.</li><li>Direção-Geral da Saúde. Norma n.º 002/2011: Diagnóstico e classificação da diabetes mellitus. Lisboa: DGS; 2011.</li><li>Marques A, Rodrigues AM et al. Recomendações multidisciplinares portuguesas sobre o pedido de DXA e indicação de tratamento de prevenção das fraturas de fragilidade. Rev Port Med Geral Fam. 2016;32(6).</li><li>Portaria n.º 123/2026/1, de 20 de março (valores do cheque-diagnóstico e do cheque-biópsia do Projeto de Intervenção Precoce no Cancro Oral).</li><li>Conselho da União Europeia. Recomendação de 9 de dezembro de 2022 sobre o reforço da prevenção através da deteção precoce: nova abordagem da UE em matéria de rastreio do cancro (2022/C 473/01).</li><li>Direção-Geral da Saúde. Norma n.º 003/2026, de 27/07/2026: Diagnóstico e tratamento da hepatite C em adultos. Lisboa: DGS; 2026.</li><li>Direção-Geral da Saúde. Norma n.º 037/2011, atualizada a 20/12/2013: Exames laboratoriais na gravidez de baixo risco. Lisboa: DGS; 2013.</li><li>Direção-Geral da Saúde. Programa Nacional para as Hepatites Virais: relatório de 2024. Lisboa: DGS; 2024.</li><li>Direção-Geral da Saúde. Programa Nacional para a Diabetes: desafios e estratégias 2026. Lisboa: DGS; 2026.</li><li>US Preventive Services Task Force. Abdominal Aortic Aneurysm: Screening (2019) e Osteoporosis to Prevent Fractures: Screening (2025).</li><li>US Preventive Services Task Force. Recomendações de rastreio do cancro: bexiga (2011), testículo (2011), tiroide (2017), ovário (2018), próstata (2018), pâncreas (2019) e pele (2023).</li><li>European Association of Urology. EAU-EANM-ESTRO-ESUR-ISUP-SIOG Guidelines on Prostate Cancer. https://uroweb.org/guidelines/prostate-cancer</li><li>National Institute for Health and Care Excellence. Suspected cancer: recognition and referral (NG12).</li><li>NHS England. Abdominal aortic aneurysm screening pathway requirements specification; 2025. https://www.gov.uk/government/publications/abdominal-aortic-aneurysm-screening-pathway-requirements-specification</li><li>Grupo de Rastreio e Intervenção da Surdez Infantil (GRISI). Recomendações para o rastreio auditivo neonatal universal. Acta Pediatr Port. https://ojs.pjp.spp.pt/article/download/4698/3521/12178</li><li>Instituto Nacional de Saúde Doutor Ricardo Jorge. Programa Nacional de Rastreio Neonatal. Despacho n.º 7276/2019, de 6 de agosto.</li><li>Governo de Portugal. Saúde preventiva em Portugal: vacinas e programas de rastreio. https://www.gov.pt/guias/saude-preventiva-em-portugal-vacinas-e-programas-de-rastreio</li></ol></details><p>Criado por Miguel Henriques · v1.1 · revisto a 28 dez 2026</p></section>
 <div class="autonomo-avisos">
 <p class="autonomo-rodape">O que escreves nesta ferramenta não sai do teu computador; mesmo assim, não escrevas dados que identifiquem doentes, porque o computador e o browser podem ser usados por outras pessoas.</p>
 <p class="autonomo-rodape">Versão mais recente e outras ferramentas: <a href="https://mgfplural.pt/ferramentas/recursos-medicos/cabulas/rastreios.html">https://mgfplural.pt/ferramentas/recursos-medicos/cabulas/rastreios.html</a> · Feedback: mgfplural@gmail.com · Licença MIT</p>
@@ -1282,8 +1320,9 @@ body { margin: 0; background: var(--cor-papel); color: var(--cor-tinta); font-fa
     if (homem && fuma && a >= 65 && a <= 75) p.push(["rs-aaa", "Aneurisma da aorta abdominal: ecografia abdominal única."]);
     if (a > 50) p.push(["rs-osteoporose", "Osteoporose: calcula o FRAX Port; DXA só se risco intermédio."]);
     if (diab) p.push(["rs-retina", "Retinopatia diabética: retinografia anual (confirma o código T89/T90 na lista de problemas)."]);
-    else if (a >= 18) p.push(["rs-diabetes", "Diabetes: FINDRISC; glicemia ou HbA1c se 15 ou mais, ou se tiver fatores de risco."]);
-    if (a >= 18 && a <= 64) p.push(["rs-vih", "VIH: pelo menos um teste na vida (e hepatites B e C se houver fatores de risco)."]);
+    else if (a >= 18) p.push(["rs-diabetes", "Diabetes: FINDRISC; análises se 15 ou mais."]);
+    if (a >= 18 && a <= 64) p.push(["rs-vih", "VIH e hepatites B e C: pelo menos um teste na vida."]);
+    else if (a > 64) p.push(["rs-vih", "Hepatites B e C: pelo menos um teste na vida. VIH se houver risco."]);
     if (a === 2 || a === 4) p.push(["rs-visao", "Visão: fotorrastreio do RSVI desta idade."]);
     return p;
   }
