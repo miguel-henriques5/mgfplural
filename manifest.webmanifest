@@ -67,6 +67,19 @@
      "type": "image/png"
     }
    ]
+  },
+  {
+   "name": "Ficha de domicílio",
+   "short_name": "Ficha de domicílio",
+   "description": "Folha A4 para levar à visita domiciliária",
+   "url": "./ferramentas/recursos-medicos/registo-e-vigilancia/ficha-domicilio.html",
+   "icons": [
+    {
+     "src": "./assets/img/app-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
   }
  ]
 }

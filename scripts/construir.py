@@ -248,6 +248,7 @@ def menu_ferramentas(prefixo, ferramentas, ativo=False):
 
 def topo(prefixo, ferramentas, atual=""):
     acerca = ' aria-current="page"' if atual == "acerca" else ""
+    pluri = ' aria-current="page"' if atual == "pluri" else ""
     return f"""<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
 <header class="topo"><div class="contentor">
 {logo(prefixo)}
@@ -255,6 +256,7 @@ def topo(prefixo, ferramentas, atual=""):
 {menu_ferramentas(prefixo, ferramentas, atual == "ferramentas")}
 <a href="{prefixo}acerca.html#contribuir">Contribuir</a>
 <a href="{prefixo}acerca.html"{acerca}>Acerca</a>
+<a class="botao-pluri" href="{prefixo}pluri.html"{pluri} title="Pluri, assistente de tarefas para Windows"><img src="{prefixo}assets/img/simbolo.svg" alt="">Pluri</a>
 <a class="botao-escuro" href="{prefixo}acerca.html#offline">{SVG_DESCARREGAR}Usar offline</a>
 </nav>
 </div></header>"""
@@ -273,6 +275,7 @@ def rodape(prefixo):
 <a href="{prefixo}acerca.html#contribuir">Contribuir</a>
 <a href="{prefixo}acerca.html#escalas">Escalas não incluídas</a>
 <a href="{prefixo}acerca.html#offline">Usar offline</a>
+<a href="{prefixo}pluri.html">Pluri</a>
 <a href="{prefixo}acerca.html#privacidade">Privacidade</a>
 <a href="{SITE["repositorio"]}">Código no GitHub</a>
 </nav>
@@ -670,6 +673,8 @@ def barra_completa(f, prefixo, autonomo):
                   "que exportas (cópias de segurança, listas) em locais sem segurança. Num computador partilhado, apaga os dados no fim.</p>")
     b = f.get("barra", {})
     lado = b.get("lado", "direita")
+    n = len(f["bibliografia"])
+    biblio = f'<details><summary>Bibliografia · {n} referência{"" if n == 1 else "s"}</summary><ol>{refs}</ol></details>' if n else ""
     if lado not in ("direita", "esquerda") or not isinstance(b.get("acima", 0), int):
         erro(f"{f['id']}: «barra» inválida na ficha: {b}")
     pos = f' data-lado="{lado}" style="--bc-acima:{b.get("acima", 0)}px"'
@@ -684,7 +689,7 @@ def barra_completa(f, prefixo, autonomo):
 <h2>{e(f["titulo"])}</h2>
 <p class="bc-meta">Criado por {e(f["autor"])} · v{e(f["versao"])} · revisto a {data_pt(f["revisto"])} · licença MIT</p>
 <p class="bc-aviso">{"" if f.get("aviso_clinico") is False else AVISO_CLINICO + " "}{"Os dados que guardas ficam só neste computador (ver em baixo)." if f.get("dados_no_browser") else AVISO_PRIVACIDADE}</p>
-{fotos}<details><summary>Bibliografia · {len(f["bibliografia"])} referência{"" if len(f["bibliografia"]) == 1 else "s"}</summary><ol>{refs}</ol></details>
+{fotos}{biblio}
 <h3>Encontraste um erro?</h3>
 <p>Escreve-nos e corrigimos juntos: <a href="{assunto_feedback(f)}">{SITE["email"]}</a> · <button type="button" class="bc-copiar" data-copiar="{SITE["email"]}">Copiar endereço</button></p>
 <p><a href="{inicio}"{' target="_blank" rel="noopener"' if autonomo else ''}>Todas as ferramentas do MGF no Plural</a></p>
@@ -1080,6 +1085,9 @@ ESCALAS_NAO_INCLUIDAS = [
     ("STOP-Bang", "Só a calculadora de pontuação. O uso precisa de autorização dos autores.", "https://www.stopbang.ca/", "Site oficial"),
     ("GPCOG", "Só a calculadora de pontuação. É gratuito para clínicos, mas não pode ser alterado e não tem versão portuguesa no site oficial.", "https://gpcog.com.au/", "Site oficial"),
     ("Mini-Cog", "Só a calculadora de pontuação. Uso clínico livre, mas não pode ser modificado.", "https://mini-cog.com/", "Site oficial"),
+    ("GDS-15 (Escala de Depressão Geriátrica de Yesavage)", "Só a calculadora de pontuação, com o tema de cada pergunta. A escala original é de domínio público, mas a tradução portuguesa validada pede contacto com o autor.", "https://www.esenfc.pt/en/download/21420/VbWTs3Y6e0mnQEXCH9DZ", "Formulário português (ESEnfC)"),
+    ("MNA (Mini Nutritional Assessment)", "Só a calculadora de pontuação, com o tema de cada pergunta. Marca registada da Nestlé: os clínicos podem usar o formulário original, mas não o alterar.", "https://mna-elderly.com/mna-forms", "Formulários oficiais"),
+    ("IIFE-5 (Índice Internacional de Função Erétil)", "Só a calculadora de pontuação, com o tema de cada pergunta. Não encontrámos autorização para reproduzir o texto.", "https://www.elsevier.es/es-revista-revista-internacional-andrologia-262-pdf-download-X1698031X1103052X", "Validação portuguesa"),
     ("M-CHAT", "Só a indicação de quando aplicar e a contagem das falhas (por número de item, na Saúde infantil e juvenil). O texto das perguntas não é reproduzido: a reprodução eletrónica precisa de autorização.", "https://mchatscreen.com/", "Site oficial (versão M-CHAT-R/F)"),
 ]
 
@@ -1365,6 +1373,60 @@ def pagina_offline(ferramentas):
 """
 
 
+# Pluri, assistente de tarefas para Windows: o zip com o instalador (96 MB) está nas releases do GitHub, não no repositório.
+# Para publicar uma versão nova: criar a release com o ficheiro e mudar aqui os quatro campos.
+PROGRAMA = {
+    "versao": "1.2.0", "tamanho": "96 MB",
+    "url": SITE["repositorio"] + "/releases/download/pluri-v1.2.0/Pluri-1.2.0.zip",
+    "sha256": "69440eb394267dc9ec0501d1cf9cf8e26bcb4f2198fe0ba079729e89f1a74bde",
+}
+
+
+def pagina_programa(ferramentas):
+    p = ""
+    x = PROGRAMA
+    return f"""{cabeca("Pluri, assistente de tarefas · MGF no Plural", p, "Pluri: programa gratuito para Windows com as tarefas do médico de família numa bola flutuante no ecrã.")}
+<body>
+{topo(p, ferramentas, "pluri")}
+<main id="conteudo">
+<section class="contentor area-topo">
+<ol class="migalhas" aria-label="Estás aqui"><li><a href="index.html">Início</a></li><li aria-current="page">Pluri</li></ol>
+<h1 style="font-weight:800;font-size:clamp(2.2rem,5vw,3.2rem);letter-spacing:-0.035em">Pluri, assistente de tarefas</h1>
+<div class="texto-longo">
+<p>Um programa para o teu computador, com as tuas tarefas do dia numa bola flutuante no ecrã, sempre à mão durante a consulta: referenciações, exames a pedir, telefonemas, resultados a ver, receituário, domicílios.</p>
+<p><a class="botao-escuro" href="{x["url"]}">{SVG_DESCARREGAR}Descarregar para Windows</a></p>
+<p class="mono" style="font-size:14px">versão {x["versao"]} · {x["tamanho"]} · Windows 10 ou mais recente, 64 bits</p>
+<h2>O que faz</h2>
+<ul>
+<li>A bola mostra quantas tarefas tens por fazer. Clica para abrir a lista, arrasta para mudar de sítio. Também abre com Ctrl + Shift + Espaço.</li>
+<li>Lembrete no ecrã para as tarefas com hora marcada, 10 minutos antes.</li>
+<li>Atalhos para as ferramentas do site que mais usas.</li>
+</ul>
+<h2>Como instalar</h2>
+<ol>
+<li>Descarrega o ficheiro zip e abre-o.</li>
+<li>Lá dentro, abre «Pluri-{x["versao"]}-instalar». Não precisas de ser administrador do computador.</li>
+<li>O Windows pode mostrar «O Windows protegeu o seu PC», porque o programa não tem assinatura digital. Confirma que o descarregaste desta página e carrega em «Mais informações» e «Executar mesmo assim».</li>
+<li>A bola aparece no ecrã. Para a versão seguinte, instala por cima: as tarefas mantêm-se.</li>
+</ol>
+<p>Nos computadores do trabalho, o antivírus ou as regras da instituição podem bloquear a instalação.</p>
+<h2>Os teus dados</h2>
+<ul>
+<li>As tarefas ficam só neste computador, cifradas com a tua conta do Windows. O programa não envia nada para a internet.</li>
+<li>As tarefas feitas apagam-se ao fim de 30 dias. Podes mudar o prazo.</li>
+<li>Não há cópia automática: se o computador avariar, as tarefas perdem-se. Podes guardar uma cópia nas Definições.</li>
+</ul>
+<p>Tens uma sugestão ou encontraste um erro? Escreve para <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>.</p>
+<details><summary>Verificar o ficheiro zip (SHA-256)</summary><p class="mono" style="font-size:14px;overflow-wrap:anywhere">{x["sha256"]}</p></details>
+</div>
+</section>
+</main>
+{rodape(p)}
+</body>
+</html>
+"""
+
+
 def manifesto(ferramentas):
     atalhos = []
     for a in ESTRUTURA["areas"]:
@@ -1504,6 +1566,7 @@ def main():
         escrever(RAIZ / f"{gid}.html", pagina_guia(ficheiro, gid, titulo, descricao, ferramentas))
         escrever(RAIZ / "descarregar" / f"{gid}.html", guia_autonomo(ficheiro, gid, titulo, descricao))
     escrever(RAIZ / "offline.html", pagina_offline(ferramentas))
+    escrever(RAIZ / "pluri.html", pagina_programa(ferramentas))
     escrever(RAIZ / "manifest.webmanifest", manifesto(ferramentas))
     escrever_catalogo(ferramentas)
     gerar_modelo(css)
