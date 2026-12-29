@@ -13,7 +13,7 @@ Site nacional de recursos para Médicos de Família: escalas, guias de prescriç
 - **Uma ferramenta offline:** em cada ferramenta, carrega em "Descarregar HTML". O ficheiro funciona sozinho, sem internet.
 - **Como aplicação:** no Chrome ou no Edge, instala o site (Acerca → Usar offline → Instalar). Abre numa janela própria e, com «Disponibilizar tudo offline», funciona sem internet. Com ligação, vai sempre buscar a versão mais recente.
 - **O site inteiro offline:** descarrega o [ZIP do repositório](https://github.com/miguel-henriques5/mgfplural/archive/refs/heads/main.zip), descomprime e abre `index.html`.
-- **Tarefas para Windows:** programa com as tarefas do dia numa bola flutuante. Instalador nas [releases](https://github.com/miguel-henriques5/mgfplural/releases) e instruções em [mgfplural.pt/tarefas-windows.html](https://mgfplural.pt/tarefas-windows.html).
+- **Pluri:** assistente de tarefas para Windows, numa bola flutuante. Descarrega-se em [mgfplural.pt/pluri.html](https://mgfplural.pt/pluri.html).
 
 ## Contribuir
 
@@ -30,7 +30,7 @@ Não precisas de saber programar nem de usar o GitHub. Lê o [CONTRIBUIR.md](CON
 | `assets/` | Cores, letras, ícones e o JavaScript do site. |
 | `scripts/construir.py` | Gera o site a partir de `fonte/`. |
 | `scripts/sw.js` | Modelo do service worker da aplicação instalável (o `construir.py` gera o `/sw.js` com a lista de ficheiros e o resumo de cada um). |
-| `index.html`, `acerca.html`, `offline.html`, `tarefas-windows.html`, `ferramentas/`, `descarregar/`, `modelos/`, `sw.js`, `manifest.webmanifest` | **Gerados.** Não editar à mão. |
+| `index.html`, `acerca.html`, `offline.html`, `pluri.html`, `ferramentas/`, `descarregar/`, `modelos/`, `sw.js`, `manifest.webmanifest` | **Gerados.** Não editar à mão. |
 
 Para gerar o site depois de alterar uma ferramenta: `python3 scripts/construir.py` (só precisa de Python 3).
 

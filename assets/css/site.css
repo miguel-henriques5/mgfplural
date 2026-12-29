@@ -37,6 +37,10 @@ h1, h2, h3 { font-family: var(--letra-titulo); letter-spacing: -0.02em; line-hei
 .nav-principal > a, .menu-ferramentas > summary { color: var(--cor-tinta); text-decoration: none; padding: 10px 0; cursor: pointer; border-bottom: 3px solid transparent; }
 .nav-principal > a[aria-current="page"], .menu-ferramentas.ativo > summary { color: var(--cor-verde); font-weight: 700; border-bottom-color: var(--cor-ambar); }
 .botao-escuro { display: inline-flex; align-items: center; gap: 8px; background: var(--cor-tinta); color: var(--cor-papel) !important; text-decoration: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 15px; border-bottom: 0 !important; }
+/* Botão do Pluri no cabeçalho (vence .nav-principal > a) */
+.nav-principal > a.botao-pluri { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1.5px solid var(--cor-verde-medio); border-radius: 10px; background: var(--cor-menta-clara); color: var(--cor-verde-fundo); font-weight: 700; font-size: 15px; }
+.nav-principal > a.botao-pluri:hover, .nav-principal > a.botao-pluri[aria-current="page"] { border-color: var(--cor-verde-fundo); }
+.botao-pluri img { width: auto; height: 18px; }
 .botao-escuro:hover { background: var(--cor-verde-fundo); }
 .botao-escuro svg { width: 16px; height: 16px; }
 

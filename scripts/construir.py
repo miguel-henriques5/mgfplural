@@ -248,6 +248,7 @@ def menu_ferramentas(prefixo, ferramentas, ativo=False):
 
 def topo(prefixo, ferramentas, atual=""):
     acerca = ' aria-current="page"' if atual == "acerca" else ""
+    pluri = ' aria-current="page"' if atual == "pluri" else ""
     return f"""<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
 <header class="topo"><div class="contentor">
 {logo(prefixo)}
@@ -255,6 +256,7 @@ def topo(prefixo, ferramentas, atual=""):
 {menu_ferramentas(prefixo, ferramentas, atual == "ferramentas")}
 <a href="{prefixo}acerca.html#contribuir">Contribuir</a>
 <a href="{prefixo}acerca.html"{acerca}>Acerca</a>
+<a class="botao-pluri" href="{prefixo}pluri.html"{pluri} title="Pluri, assistente de tarefas para Windows"><img src="{prefixo}assets/img/simbolo.svg" alt="">Pluri</a>
 <a class="botao-escuro" href="{prefixo}acerca.html#offline">{SVG_DESCARREGAR}Usar offline</a>
 </nav>
 </div></header>"""
@@ -273,7 +275,7 @@ def rodape(prefixo):
 <a href="{prefixo}acerca.html#contribuir">Contribuir</a>
 <a href="{prefixo}acerca.html#escalas">Escalas não incluídas</a>
 <a href="{prefixo}acerca.html#offline">Usar offline</a>
-<a href="{prefixo}tarefas-windows.html">Tarefas para Windows</a>
+<a href="{prefixo}pluri.html">Pluri</a>
 <a href="{prefixo}acerca.html#privacidade">Privacidade</a>
 <a href="{SITE["repositorio"]}">Código no GitHub</a>
 </nav>
@@ -930,8 +932,6 @@ def pagina_inicio(ferramentas):
                           f'<span class="etiqueta-mono">{n} ferramenta{"s" if n > 1 else ""} →</span></a>')
         else:
             outras.append(f'<div class="cartao-area em-breve">{corpo}<span class="em-breve-texto">Em breve</span></div>')
-    outras.append(f'<a class="cartao-area" href="tarefas-windows.html"><img src="{icone(p, "calendario")}" alt=""><strong>Tarefas para Windows</strong>'
-                  f'<p>Programa para o computador: as tuas tarefas do dia numa bola flutuante no ecrã.</p><span class="etiqueta-mono">Descarregar →</span></a>')
     blocos.append(f'<div class="grelha">{"".join(outras)}</div>')
 
     return f"""{cabeca("MGF no Plural — Ferramentas clínicas feitas por quem as usa", p, "Ferramentas clínicas para Medicina Geral e Familiar, feitas em comunidade. Gratuitas, abertas e sem recolha de dados.")}
@@ -1373,27 +1373,27 @@ def pagina_offline(ferramentas):
 """
 
 
-# Programa «Tarefas» para Windows: o instalador (96 MB) está nas releases do GitHub, não no repositório.
+# Pluri, assistente de tarefas para Windows: o zip com o instalador (96 MB) está nas releases do GitHub, não no repositório.
 # Para publicar uma versão nova: criar a release com o ficheiro e mudar aqui os quatro campos.
 PROGRAMA = {
-    "versao": "1.1.0", "tamanho": "96 MB",
-    "url": SITE["repositorio"] + "/releases/download/tarefas-v1.1.0/MGF-no-Plural-Tarefas-1.1.0-instalar.exe",
-    "sha256": "72927a8f8b2135b25f6b727a4a20413b3edfadccad29bca82494316c6f7d30f4",
+    "versao": "1.2.0", "tamanho": "96 MB",
+    "url": SITE["repositorio"] + "/releases/download/pluri-v1.2.0/Pluri-1.2.0.zip",
+    "sha256": "69440eb394267dc9ec0501d1cf9cf8e26bcb4f2198fe0ba079729e89f1a74bde",
 }
 
 
 def pagina_programa(ferramentas):
     p = ""
     x = PROGRAMA
-    return f"""{cabeca("Tarefas, programa para Windows · MGF no Plural", p, "Programa gratuito para Windows com as tarefas do médico de família numa bola flutuante no ecrã.")}
+    return f"""{cabeca("Pluri, assistente de tarefas · MGF no Plural", p, "Pluri: programa gratuito para Windows com as tarefas do médico de família numa bola flutuante no ecrã.")}
 <body>
-{topo(p, ferramentas)}
+{topo(p, ferramentas, "pluri")}
 <main id="conteudo">
 <section class="contentor area-topo">
-<ol class="migalhas" aria-label="Estás aqui"><li><a href="index.html">Início</a></li><li aria-current="page">Tarefas para Windows</li></ol>
-<h1 style="font-weight:800;font-size:clamp(2.2rem,5vw,3.2rem);letter-spacing:-0.035em">Tarefas para Windows</h1>
+<ol class="migalhas" aria-label="Estás aqui"><li><a href="index.html">Início</a></li><li aria-current="page">Pluri</li></ol>
+<h1 style="font-weight:800;font-size:clamp(2.2rem,5vw,3.2rem);letter-spacing:-0.035em">Pluri, assistente de tarefas</h1>
 <div class="texto-longo">
-<p>As tuas tarefas do dia numa bola flutuante no ecrã, sempre à mão durante a consulta: referenciações, exames a pedir, telefonemas, resultados a ver, receituário, domicílios.</p>
+<p>Um programa para o teu computador, com as tuas tarefas do dia numa bola flutuante no ecrã, sempre à mão durante a consulta: referenciações, exames a pedir, telefonemas, resultados a ver, receituário, domicílios.</p>
 <p><a class="botao-escuro" href="{x["url"]}">{SVG_DESCARREGAR}Descarregar para Windows</a></p>
 <p class="mono" style="font-size:14px">versão {x["versao"]} · {x["tamanho"]} · Windows 10 ou mais recente, 64 bits</p>
 <h2>O que faz</h2>
@@ -1404,21 +1404,20 @@ def pagina_programa(ferramentas):
 </ul>
 <h2>Como instalar</h2>
 <ol>
-<li>Descarrega o ficheiro e abre-o. Não precisas de ser administrador do computador.</li>
+<li>Descarrega o ficheiro zip e abre-o.</li>
+<li>Lá dentro, abre «Pluri-{x["versao"]}-instalar». Não precisas de ser administrador do computador.</li>
 <li>O Windows pode mostrar «O Windows protegeu o seu PC», porque o programa não tem assinatura digital. Confirma que o descarregaste desta página e carrega em «Mais informações» e «Executar mesmo assim».</li>
 <li>A bola aparece no ecrã. Para a versão seguinte, instala por cima: as tarefas mantêm-se.</li>
 </ol>
-<p>Nos computadores do trabalho, o antivírus ou as regras da instituição podem bloquear a instalação. Nesse caso, pergunta à informática: não tentes contornar o bloqueio.</p>
+<p>Nos computadores do trabalho, o antivírus ou as regras da instituição podem bloquear a instalação.</p>
 <h2>Os teus dados</h2>
 <ul>
 <li>As tarefas ficam só neste computador, cifradas com a tua conta do Windows. O programa não envia nada para a internet.</li>
-<li>Não escrevas nomes nem outros dados que identifiquem doentes. Umas iniciais chegam para te lembrares.</li>
 <li>As tarefas feitas apagam-se ao fim de 30 dias. Podes mudar o prazo.</li>
-<li>Não há cópia noutro sítio: se o computador avariar, as tarefas perdem-se.</li>
+<li>Não há cópia automática: se o computador avariar, as tarefas perdem-se. Podes guardar uma cópia nas Definições.</li>
 </ul>
-<h2>Versão recente</h2>
-<p>Este programa é novo e ainda foi pouco usado. Não o uses como única lista para o que não podes esquecer. Se algo falhar, escreve para <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>.</p>
-<details><summary>Verificar o ficheiro (SHA-256)</summary><p class="mono" style="font-size:14px;overflow-wrap:anywhere">{x["sha256"]}</p></details>
+<p>Tens uma sugestão ou encontraste um erro? Escreve para <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>.</p>
+<details><summary>Verificar o ficheiro zip (SHA-256)</summary><p class="mono" style="font-size:14px;overflow-wrap:anywhere">{x["sha256"]}</p></details>
 </div>
 </section>
 </main>
@@ -1567,7 +1566,7 @@ def main():
         escrever(RAIZ / f"{gid}.html", pagina_guia(ficheiro, gid, titulo, descricao, ferramentas))
         escrever(RAIZ / "descarregar" / f"{gid}.html", guia_autonomo(ficheiro, gid, titulo, descricao))
     escrever(RAIZ / "offline.html", pagina_offline(ferramentas))
-    escrever(RAIZ / "tarefas-windows.html", pagina_programa(ferramentas))
+    escrever(RAIZ / "pluri.html", pagina_programa(ferramentas))
     escrever(RAIZ / "manifest.webmanifest", manifesto(ferramentas))
     escrever_catalogo(ferramentas)
     gerar_modelo(css)
