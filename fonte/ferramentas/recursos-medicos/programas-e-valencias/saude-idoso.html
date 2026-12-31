@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saúde do idoso e do dependente</title>
+<!-- Ficha da ferramenta: lida pelo script de construção do site. -->
+<script type="application/json" id="mgf-ficha">
+{
+ "id": "saude-idoso",
+ "titulo": "Saúde do idoso e do dependente",
+ "descricao": "Avaliação da pessoa idosa ou dependente, na consulta e no domicílio: funcionalidade (Barthel, Katz, Lawton), marcha e quedas (Holden, Timed Up and Go, Morse), fragilidade, cognição, delirium e humor, nutrição, pele, continência, dor, sobrecarga do cuidador e cuidados paliativos (PPS, ECOG, ESAS-r, PPI). Com a ficha de domicílio e um resumo para copiar.",
+ "resumo": "Escalas, paliativos e ficha de domicílio",
+ "area": "recursos-medicos",
+ "grupo": "programas-e-valencias",
+ "autor": "Miguel Henriques",
+ "versao": "1.0",
+ "revisto": "2026-12-31",
+ "layout": "completa",
+ "icone": "idoso",
+ "ordem": 3,
+ "dados_no_browser": true,
+ "barra": {
+  "lado": "direita",
+  "acima": 0,
+  "recolhida": true
+ },
+ "palavras": [
+  "idoso",
+  "geriatria",
+  "dependente",
+  "acamado",
+  "domicílio",
+  "visita domiciliária",
+  "avaliação geriátrica",
+  "funcionalidade",
+  "Barthel",
+  "Katz",
+  "Lawton",
+  "Brody",
+  "AVD",
+  "AIVD",
+  "Holden",
+  "Timed Up and Go",
+  "TUG",
+  "quedas",
+  "Morse",
+  "fragilidade",
+  "FRAIL",
+  "Clinical Frailty Scale",
+  "Rockwood",
+  "delirium",
+  "4AT",
+  "demência",
+  "GDS",
+  "Yesavage",
+  "MNA",
+  "Braden",
+  "úlcera de pressão",
+  "incontinência",
+  "ICIQ",
+  "dor",
+  "PAINAD",
+  "Zarit",
+  "cuidador",
+  "paliativos",
+  "PPS",
+  "ECOG",
+  "ESAS",
+  "PPI",
+  "SPICT",
+  "pergunta surpresa"
+ ],
+ "bibliografia": [
+  "Associação Portuguesa de Medicina Geral e Familiar, Grupo de Estudos de Saúde do Idoso. Guia Prático da Avaliação do Idoso na Consulta de Medicina Geral e Familiar. 2.ª edição; 2026. https://apmgf.pt/wp-content/uploads/2026/04/Guia-Pratico-do-Idoso_2a-Edicao.pdf",
+  "Barthel: Mahoney FI, Barthel DW. Functional evaluation: the Barthel Index. Md State Med J. 1965;14:61–65. Usado com a citação pedida pela Maryland State Medical Society.",
+  "Katz: Katz S, et al. Studies of illness in the aged. The index of ADL. JAMA. 1963;185:914–919.",
+  "Lawton e Brody: Lawton MP, Brody EM. Assessment of older people: self-maintaining and instrumental activities of daily living. Gerontologist. 1969;9(3):179–186.",
+  "Holden: Holden MK, et al. Clinical gait assessment in the neurologically impaired. Phys Ther. 1984;64(1):35–40.",
+  "Timed Up and Go: Podsiadlo D, Richardson S. The timed «Up & Go». J Am Geriatr Soc. 1991;39(2):142–148.",
+  "Morse: Direção-Geral da Saúde. Norma n.º 008/2019, de 09/12/2019: Prevenção e intervenção na queda do adulto em cuidados hospitalares. Lisboa: DGS; 2019.",
+  "Morse: Costa-Dias MJ, Ferreira PL, Oliveira AS. Adaptação cultural e linguística e validação da Escala de Quedas de Morse. Rev Enf Ref. 2014;4(2):7–17.",
+  "FRAIL: Morley JE, Malmstrom TK, Miller DK. A simple frailty questionnaire (FRAIL) predicts outcomes in middle aged African Americans. J Nutr Health Aging. 2012;16(7):601–608.",
+  "Clinical Frailty Scale: Rockwood K, Theou O. Using the Clinical Frailty Scale in allocating scarce health care resources. Can Geriatr J. 2020;23(3):210–215. https://www.dal.ca/sites/gmr/our-tools/clinical-frailty-scale.html",
+  "4AT © 2011–2014 Alasdair MacLullich, Tracy Ryan e Helen Cash. Licença CC BY 4.0. Versão oficial: https://www.the4at.com",
+  "Braden: Direção-Geral da Saúde. Orientação n.º 017/2011, de 19/05/2011: Escala de Braden: versão adulto e pediátrica (Braden Q). Lisboa: DGS; 2011.",
+  "ICIQ-UI SF: Avery K, et al. ICIQ: a brief and robust measure for evaluating the symptoms and impact of urinary incontinence. Neurourol Urodyn. 2004;23(4):322–330.",
+  "PAINAD: Batalha LMC, et al. Adaptação cultural e propriedades psicométricas da versão portuguesa da escala Pain Assessment in Advanced Dementia. Rev Enf Ref. 2012;3(8):7–16.",
+  "Zarit: Sequeira C. Adaptação e validação da Escala de Sobrecarga do Cuidador de Zarit. Rev Enf Ref. 2010;2(12):9–16.",
+  "PPS: Anderson F, et al. Palliative Performance Scale (PPS): a new tool. J Palliat Care. 1996;12(1):5–11. PPS v2 © Victoria Hospice Society.",
+  "ECOG: Oken MM, et al. Toxicity and response criteria of the Eastern Cooperative Oncology Group. Am J Clin Oncol. 1982;5(6):649–655.",
+  "ESAS-r: Watanabe SM, et al. A multicenter study comparing two numerical versions of the Edmonton Symptom Assessment System in palliative care patients. J Pain Symptom Manage. 2011;41(2):456–468.",
+  "ESAS-r: Oldenmenger WH, et al. Cut points on 0–10 numeric rating scales for symptoms included in the Edmonton Symptom Assessment Scale in cancer patients: a systematic review. J Pain Symptom Manage. 2013;45(6):1083–1093.",
+  "PPI: Morita T, et al. The Palliative Prognostic Index: a scoring system for survival prediction of terminally ill cancer patients. Support Care Cancer. 1999;7(3):128–133.",
+  "SPICT-PT (2019). https://medicine.st-andrews.ac.uk/spict/wp-content/uploads/sites/74/2025/05/20250519-SPICT-2019-PT.pdf",
+  "Lei n.º 25/2012, de 16 de julho (diretivas antecipadas de vontade, procurador de cuidados de saúde e RENTEV)."
+ ]
+}
+</script>
+<style data-mgf="ferramenta">
+#ferramenta,#ferramenta *{box-sizing:border-box}
+#ferramenta{font-size:17px;line-height:1.5;color:var(--cor-tinta)}
+:where(#ferramenta) :is(h1,h2,h3){font-family:var(--letra-titulo);letter-spacing:-.02em;line-height:1.15;margin:0}
+:where(#ferramenta) p{margin:0}
+#ferramenta a{color:var(--cor-verde)}
+#ferramenta :is(button,input,select,textarea,a,summary):focus-visible{outline:3px solid var(--cor-ambar);outline-offset:2px}
+.si{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+.si-nav{background:var(--cor-branco);border-right:1px solid var(--cor-linha);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.si-nav h1{font-size:23px;font-weight:800;padding:0 10px}
+.si-nav .sub{font-size:15px;color:var(--cor-texto-3);padding:4px 10px 12px}
+.si-nav h2{font:700 14px/1.3 var(--letra-texto)!important;letter-spacing:0!important;color:var(--cor-texto-3);padding:14px 10px 4px}
+.si-nav button{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;text-align:left;font:inherit;font-size:16px;color:var(--cor-tinta);background:none;border:0;border-radius:var(--raio-p);padding:8px 10px;min-height:40px;cursor:pointer}
+.si-nav button:hover{background:var(--cor-papel)}
+.si-nav button[aria-current="page"]{background:var(--cor-verde);color:var(--cor-branco);font-weight:700}
+.si-nav button span{font-size:14px;font-weight:700;color:var(--cor-verde)}.si-nav button[aria-current="page"] span{color:inherit}
+.si-saltar{display:none}
+.si-main{padding:28px 32px 90px;min-width:0}
+.si-vista{max-width:1080px}.si-vista[hidden]{display:none}
+.si-vista.larga{max-width:none}
+.si-cab{margin-bottom:18px}.si-cab h2{font-size:30px;font-weight:800;margin-bottom:6px}.si-cab p{color:var(--cor-texto-2);max-width:760px}
+.si-esc{border-top:1px solid var(--cor-linha);padding:22px 0 30px}
+.si-esc>h3{font-size:23px;font-weight:800;margin-bottom:4px}
+.si-esc .quando{color:var(--cor-texto-2);max-width:780px;margin-bottom:12px}
+.si-dir{background:var(--clin-info-fundo);color:var(--clin-info);border-radius:var(--raio-p);padding:10px 14px;font-size:15px;margin-bottom:14px;max-width:780px}
+#ferramenta .si-dir a{color:inherit;font-weight:700}
+.si-grelha{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+.si-item{border:0;margin:0;padding:10px 0;border-bottom:1px solid var(--cor-linha-suave);min-width:0}
+.si-item legend{font-weight:700;padding:0;margin-bottom:6px;font-size:16px}
+.si-ops{display:flex;flex-wrap:wrap;gap:6px}
+.si-ops.coluna{flex-direction:column}
+.si-op{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--cor-campo);border-radius:var(--raio-p);padding:7px 11px;min-height:40px;font-size:16px;cursor:pointer;background:var(--cor-branco);line-height:1.35}
+.si-op:hover{border-color:var(--cor-verde)}
+.si-op input{accent-color:var(--cor-verde);width:18px;height:18px;margin:0;flex:none}
+.si-op:has(input:checked){background:var(--cor-menta-clara);border-color:var(--cor-verde)}
+.si-op b{margin-left:auto;color:var(--cor-texto-3);font-weight:700;padding-left:6px}
+.si-campo{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:16px;max-width:260px;padding:10px 0}
+.si-campo input,.si-campo select{font:inherit;font-size:17px;font-weight:400;padding:9px 12px;border:1.5px solid var(--cor-campo);border-radius:var(--raio-p);background:var(--cor-branco);color:var(--cor-tinta);width:100%}
+.si-res{position:sticky;top:20px;background:var(--cor-branco);border:2px solid var(--cor-verde);border-radius:var(--raio);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.si-pont{font-size:36px;font-weight:700;line-height:1}.si-pont small{font-size:16px;font-weight:400;color:var(--cor-texto-3)}
+.si-interp{border-left:5px solid;border-radius:var(--raio-p);padding:9px 12px;font-weight:700}
+.si-interp small{display:block;font-weight:400;font-size:15px;margin-top:3px}
+.n-normal{background:var(--clin-normal-fundo);color:var(--clin-normal);border-color:var(--clin-normal-borda)}
+.n-atencao{background:var(--clin-atencao-fundo);color:var(--clin-atencao);border-color:var(--clin-atencao-borda)}
+.n-elevado{background:var(--clin-elevado-fundo);color:var(--clin-elevado);border-color:var(--clin-elevado-borda)}
+.n-alerta{background:var(--clin-alerta-fundo);color:var(--clin-alerta);border-color:var(--clin-alerta-borda)}
+.n-info{background:var(--clin-info-fundo);color:var(--clin-info);border-color:var(--clin-info-borda)}
+.si-espera{color:var(--cor-texto-3);font-size:16px}
+.si-t{width:100%;border-collapse:collapse;font-size:15px}.si-t th{text-align:left;padding:7px 8px 7px 0;border-bottom:1.5px solid var(--cor-linha)}.si-t td{padding:7px 8px 7px 0;border-bottom:1px solid var(--cor-linha-suave);vertical-align:top}
+.si-tc{overflow-x:auto}
+.si-geral .si-t{font-size:16px;background:var(--cor-branco)}.si-geral .si-t :is(td,th){padding:10px 12px}
+.si-b{font:inherit;font-size:16px;font-weight:700;min-height:42px;padding:8px 16px;border-radius:var(--raio-p);border:1.5px solid var(--cor-tinta);background:var(--cor-branco);color:var(--cor-tinta);cursor:pointer}
+.si-b:hover{background:var(--cor-papel)}.si-b.p{background:var(--cor-verde);border-color:var(--cor-verde);color:var(--cor-branco)}.si-b.p:hover{background:var(--cor-verde-fundo)}
+.si-bs{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.si-lig{font:inherit;font-weight:700;color:var(--cor-verde);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;text-align:left}
+.si-geral h3{font-size:22px;font-weight:800;margin:26px 0 10px}
+.si-geral ul{margin:0;padding-left:20px}.si-geral li{margin-bottom:6px}
+.si-geral .tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px 32px}
+.si-geral h4{font:700 17px/1.3 var(--letra-texto);margin:0 0 6px}
+.si-nota{font-size:15px;color:var(--cor-texto-3);margin-top:10px!important;max-width:780px}
+.si-frame{width:100%;height:calc(100vh - 150px);min-height:640px;border:1px solid var(--cor-linha);border-radius:var(--raio);background:var(--cor-papel);display:block}
+.si-resumo-l{background:var(--cor-branco);border:1px solid var(--cor-linha);border-radius:var(--raio);overflow:hidden}
+.si-resumo-l>div{display:grid;grid-template-columns:230px 1fr;gap:4px 16px;padding:10px 16px;border-bottom:1px solid var(--cor-linha-suave)}
+.si-resumo-l>div:last-child{border:0}.si-resumo-l b{font-weight:700}
+@media(max-width:1100px){.si-grelha{grid-template-columns:1fr;gap:16px}.si-res{position:static}}
+@media(max-width:820px){.si{display:block}.si-nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--cor-linha);padding:16px}.si-nav h1,.si-nav .sub{padding-left:0}.si-nav nav{display:none}.si-saltar{display:block;font:inherit;font-weight:700}.si-saltar select{display:block;width:100%;font:inherit;font-weight:400;padding:10px 12px;margin-top:4px;border:1.5px solid var(--cor-campo);border-radius:var(--raio-p);background:var(--cor-branco);color:var(--cor-tinta)}.si-main{padding:20px 16px 90px}.si-cab h2{font-size:26px}.si-resumo-l>div{grid-template-columns:1fr}}
+@page{size:A4;margin:14mm}
+@media print{#ferramenta{font-size:14px;line-height:1.35}.si-item{padding:4px 0}.si-op{padding:3px 9px;min-height:0;font-size:14px}.si{display:block}.si-nav,.si-bs,.si-dir{display:none!important}.si-main{padding:0}body.pagina-completa{background:#fff}.si-grelha{display:block}.si-res{border-width:1px;margin-top:10px;break-inside:avoid}.si-esc{break-inside:avoid;padding:10px 0}.si-esc.so-esta~.si-esc,.si-vista.uma .si-esc:not(.so-esta),.si-vista.uma .si-cab{display:none}.si-op:not(:has(input:checked)){display:none}}
+</style>
+</head>
+<body>
+<main class="mgf-ferramenta" id="ferramenta"><div id="si-app"></div></main>
+
+<script data-mgf="ferramenta">
+(function () {
+"use strict";
+var raiz = document.getElementById("ferramenta");
+var FERR = { idoso: "{{FERRAMENTA:escalas-idoso}}", mental: "{{FERRAMENTA:escalas-saude-mental}}", ficha: "{{FERRAMENTA:ficha-domicilio}}" };
+function $(x) { return document.getElementById(x); }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function dec(n) { return String(Math.round(n * 10) / 10).replace(".", ","); }
+function lig(u, t) { return '<a href="' + u + '" target="_blank" rel="noopener">' + t + "</a>"; }
+function pts(max) { var r = []; for (var i = 0; i <= max; i++) r.push([i, String(i)]); return r; }
+var SN = function (a, b) { return [[a, "Não"], [b, "Sim"]]; };
+
+/* ---------- Escalas ----------
+   itens: [tema, [[pontos, texto], ...]]; faixas: [mínimo, nível, título, o que fazer] por ordem decrescente do mínimo */
+var FREQ = [[1, "Nunca"], [2, "Quase nunca"], [3, "Às vezes"], [4, "Muitas vezes"], [5, "Quase sempre"]];
+var E = {
+barthel: { v: "func", t: "Índice de Barthel", sub: "Atividades básicas da vida diária", q: "Regista o que a pessoa faz de facto, não o que conseguiria fazer. Repete quando o estado mudar.", max: 100,
+  itens: [["Alimentação", [[0, "Dependente"], [5, "Precisa de ajuda (cortar, barrar)"], [10, "Independente"]]],
+    ["Vestir", [[0, "Dependente"], [5, "Precisa de ajuda, faz cerca de metade"], [10, "Independente"]]],
+    ["Banho", [[0, "Dependente"], [5, "Independente"]]],
+    ["Higiene pessoal", [[0, "Precisa de ajuda"], [5, "Independente (cara, cabelo, dentes, barba)"]]],
+    ["Uso da sanita", [[0, "Dependente"], [5, "Precisa de alguma ajuda"], [10, "Independente"]]],
+    ["Controlo intestinal", [[0, "Incontinente"], [5, "Acidentes ocasionais"], [10, "Continente"]]],
+    ["Controlo vesical", [[0, "Incontinente ou algaliado sem autonomia"], [5, "Acidentes ocasionais"], [10, "Continente"]]],
+    ["Transferência cama–cadeira", [[0, "Incapaz, sem equilíbrio sentado"], [5, "Grande ajuda, mas senta-se"], [10, "Pequena ajuda ou supervisão"], [15, "Independente"]]],
+    ["Mobilidade", [[0, "Imóvel"], [5, "Independente em cadeira de rodas"], [10, "Anda com ajuda de uma pessoa"], [15, "Independente, com ou sem auxiliar"]]],
+    ["Escadas", [[0, "Incapaz"], [5, "Precisa de ajuda"], [10, "Independente"]]]],
+  faixas: [[100, "normal", "Independente"], [76, "atencao", "Dependência ligeira"], [51, "atencao", "Dependência moderada"], [26, "elevado", "Dependência grave"], [0, "alerta", "Dependência total"]],
+  lim: ["100", "76 – 99", "51 – 75", "26 – 50", "0 – 25"], n: "Olha também para cada atividade: não pesam todas o mesmo na dependência." },
+katz: { v: "func", t: "Índice de Katz", sub: "Forma rápida, seis atividades básicas", q: "Conta em quantas atividades a pessoa é independente.", max: 6,
+  itens: ["Banho", "Vestir", "Uso da sanita", "Transferência", "Continência", "Alimentação"].map(function (x) { return [x, [[0, "Dependente"], [1, "Independente"]]]; }),
+  faixas: [[6, "normal", "Independente nas seis atividades"], [1, "atencao", "Dependente em parte das atividades"], [0, "alerta", "Dependente em todas as atividades"]], lim: ["6", "1 – 5", "0"] },
+lawton: { v: "func", t: "Escala de Lawton e Brody", sub: "Atividades instrumentais da vida diária", q: "Mede a capacidade de viver sozinho na comunidade. Costuma alterar-se antes da Barthel. Escolhe a forma de cotar: 8 atividades, ou 5 para homens que nunca fizeram as tarefas da casa.", modos: ["8 atividades", "5 atividades (sem refeições, tarefas da casa e roupa)"], max: 8,
+  itens: [["Usar o telefone"], ["Fazer compras"], ["Preparar refeições", 0, 1], ["Tarefas da casa", 0, 1], ["Lavar a roupa", 0, 1], ["Usar transportes"], ["Tomar a medicação"], ["Gerir o dinheiro"]].map(function (x) { return [x[0], [[0, "Não consegue"], [1, "Consegue"]], x[2]]; }),
+  faixas: [[8, "normal", "Independente"], [6, "atencao", "Dependência ligeira"], [4, "atencao", "Dependência moderada"], [2, "elevado", "Dependência grave"], [0, "alerta", "Dependência total"]], lim: ["8", "6 – 7", "4 – 5", "2 – 3", "0 – 1"],
+  faixas5: [[5, "normal", "Independente"], [4, "atencao", "Dependência ligeira"], [2, "atencao", "Dependência moderada"], [1, "elevado", "Dependência grave"], [0, "alerta", "Dependência total"]], lim5: ["5", "4", "2 – 3", "1", "0"] },
+holden: { v: "marcha", t: "Classificação da marcha de Holden", sub: "Autonomia na marcha", q: "Observa a pessoa a andar e escolhe a categoria.", max: 5, uma: 1, sufixo: "/5",
+  itens: [["Categoria", [[0, "Marcha ineficaz: não anda ou precisa de duas pessoas"], [1, "Dependente, nível II: apoio firme e contínuo de uma pessoa"], [2, "Dependente, nível I: toque leve, contínuo ou intermitente"], [3, "Precisa de supervisão, sem contacto"], [4, "Independente em piso plano"], [5, "Independente em qualquer piso e nas escadas"]]]],
+  faixas: [[5, "normal", "Independente"], [4, "atencao", "Independente só em piso plano"], [3, "atencao", "Dependente, com supervisão"], [1, "elevado", "Dependente, com apoio físico"], [0, "alerta", "Marcha ineficaz"]], lim: ["5", "4", "3", "1 – 2", "0"] },
+tug: { v: "marcha", t: "Timed Up and Go", sub: "Levantar e andar 3 metros", q: "A pessoa levanta-se da cadeira, anda 3 metros ao ritmo normal, dá a volta, regressa e senta-se. Usa o auxiliar de marcha habitual. Conta o tempo em segundos.", campo: ["Tempo (segundos)", "Ex.: 13,5", 1, 300], sufixo: " s",
+  faixas: [[12, "atencao", "Risco de queda aumentado", "Revê medicação, visão, calçado, casa e hipotensão ortostática."], [0, "normal", "Sem aumento do risco neste teste"]], lim: ["12 s ou mais", "Menos de 12 s"] },
+morse: { v: "marcha", t: "Escala de Quedas de Morse", sub: "Risco de queda", q: "Feita e validada para o internamento. Em casa ou na consulta serve só de apoio: o Timed Up and Go informa mais.", max: 125,
+  d: "O uso pede autorização da autora. Itens resumidos a partir da " + lig("https://normas.dgs.min-saude.pt/wp-content/uploads/2019/12/prevencao-e-intervencao-na-queda-do-adulto-em-cuidados-hospitalares.pdf", "Norma 008/2019 da DGS") + ", que tem o formulário completo.",
+  itens: [["Queda nos últimos 3 meses", SN(0, 25)], ["Mais de um diagnóstico", SN(0, 15)], ["Ajuda para andar", [[0, "Nenhuma, ajuda de pessoa, cadeira de rodas ou acamado"], [15, "Canadianas, bengala ou andarilho"], [30, "Apoia-se na mobília"]]], ["Terapia intravenosa", SN(0, 20)], ["Postura a andar e na transferência", [[0, "Normal, acamado ou imóvel"], [10, "Debilitada"], [20, "Dependente de ajuda"]]], ["Estado mental", [[0, "Consciente das suas capacidades"], [15, "Esquece-se das suas limitações"]]]],
+  faixas: [[51, "alerta", "Alto risco"], [25, "atencao", "Baixo risco"], [0, "normal", "Sem risco"]], lim: ["51 ou mais", "25 – 50", "0 – 24"] },
+frail: { v: "frag", t: "Escala FRAIL", sub: "Rastreio de fragilidade em cinco perguntas", q: "Um ponto por cada resposta afirmativa.", max: 5,
+  itens: [["Cansaço na maior parte do tempo, nas últimas 4 semanas", SN(0, 1)], ["Dificuldade em subir um lanço de escadas sozinho e sem ajudas", SN(0, 1)], ["Dificuldade em andar algumas centenas de metros sozinho e sem ajudas", SN(0, 1)], ["Cinco ou mais doenças (HTA, diabetes, cancro, doença pulmonar crónica, enfarte, insuficiência cardíaca, angina, asma, artrite, AVC, doença renal)", SN(0, 1)], ["Perda de mais de 5 % do peso num ano", SN(0, 1)]],
+  faixas: [[3, "elevado", "Frágil", "Avaliação global, revisão da medicação, nutrição e exercício."], [1, "atencao", "Pré-frágil"], [0, "normal", "Sem fragilidade"]], lim: ["3 – 5", "1 – 2", "0"] },
+cfs: { v: "frag", t: "Clinical Frailty Scale", sub: "Registo do nível, de 1 a 9", q: "Resume o estado habitual da pessoa, como estava há duas semanas, e não como está na doença aguda. Validada a partir dos 65 anos.", max: 9, uma: 1,
+  d: "Os direitos são da Universidade de Dalhousie. Escolhe o nível na " + lig("https://www.dal.ca/sites/gmr/our-tools/clinical-frailty-scale.html", "escala oficial") + " e regista-o aqui.",
+  itens: [["Nível", [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) { return [i, String(i)]; })]],
+  faixas: [[9, "info", "Doença terminal"], [7, "alerta", "Fragilidade grave ou muito grave"], [6, "elevado", "Fragilidade moderada"], [5, "atencao", "Fragilidade ligeira"], [4, "atencao", "Fragilidade muito ligeira"], [1, "normal", "Sem fragilidade"]], lim: ["9", "7 – 8", "6", "5", "4", "1 – 3"] },
+quatroat: { v: "cog", t: "4AT", sub: "Rastreio de delirium", q: "Para confusão de início recente ou alteração brusca do comportamento. Demora menos de dois minutos.", max: 12,
+  d: "4AT © 2011–2014 MacLullich, Ryan e Cash, licença CC BY 4.0. Texto adaptado. " + lig("https://www.the4at.com", "Versão oficial"),
+  itens: [["Estado de alerta", [[0, "Normal, ou sonolento menos de 10 segundos ao acordar"], [4, "Claramente anormal"]]], ["AMT4: idade, data de nascimento, local e ano", [[0, "Sem erros"], [1, "1 erro"], [2, "2 ou mais erros, ou não testável"]]], ["Atenção: meses do ano de trás para a frente", [[0, "Diz 7 ou mais certos"], [1, "Começa, mas diz menos de 7, ou recusa"], [2, "Não testável"]]], ["Mudança aguda ou curso flutuante", SN(0, 4)]],
+  faixas: [[4, "alerta", "Delirium possível", "Procura a causa: infeção, fármacos, dor, retenção urinária, obstipação, desidratação."], [1, "atencao", "Défice cognitivo possível"], [0, "normal", "Delirium e défice grave improváveis", "Mantém a suspeita se não souberes se houve mudança aguda."]], lim: ["4 ou mais", "1 – 3", "0"] },
+braden: { v: "pele", t: "Escala de Braden", sub: "Risco de úlcera de pressão, a partir dos 18 anos", q: "No domicílio, aplica-se na primeira visita e repete-se todas as semanas. Quanto menor a pontuação, maior o risco.", max: 23,
+  d: "Mostramos só o nome das subescalas. A descrição dos níveis está na " + lig("https://www.spp.pt/UserFiles/file/EVIDENCIAS%20EM%20PEDIATRIA/ORIENTACAO%20DGS_017.2011%20DE%20MAIO.2011.pdf", "Orientação 017/2011 da DGS") + ".",
+  itens: ["Perceção sensorial", "Humidade", "Atividade", "Mobilidade", "Nutrição", "Fricção e forças de deslizamento"].map(function (x, i) { return [x, (i === 5 ? [1, 2, 3] : [1, 2, 3, 4]).map(function (n) { return [n, String(n)]; })]; }),
+  faixas: [[17, "normal", "Baixo risco", "Baixo risco não é ausência de risco."], [0, "alerta", "Alto risco", "Superfície de apoio, reposicionamento, cuidados à pele e nutrição."]], lim: ["17 – 23", "6 – 16"] },
+iciq: { v: "cont", t: "ICIQ-UI SF", sub: "Gravidade e impacto da incontinência urinária", q: "Pergunta uma vez por ano se há perdas de urina. Se houver, aplica o questionário.", max: 21,
+  d: "Mostramos só o tema das perguntas. Os formulários pedem-se em " + lig("https://iciq.net/iciq-ui-sf", "iciq.net") + ".",
+  itens: [["Frequência das perdas", pts(5)], ["Quantidade de urina", [[0, "0"], [2, "2"], [4, "4"], [6, "6"]]], ["Impacto na vida diária", pts(10)]],
+  faixas: [[19, "alerta", "Muito grave"], [13, "elevado", "Grave"], [6, "atencao", "Moderada"], [1, "atencao", "Ligeira"], [0, "normal", "Sem incontinência"]], lim: ["19 – 21", "13 – 18", "6 – 12", "1 – 5", "0"] },
+painad: { v: "dor", t: "PAINAD", sub: "Dor na demência avançada", q: "Para quem não consegue dizer que tem dor. Observa durante alguns minutos, em repouso e durante os cuidados.", max: 10,
+  d: "Mostramos só o tema dos itens. Consulta os comportamentos na " + lig("https://www.redalyc.org/pdf/3882/388239967003.pdf", "validação portuguesa") + ".",
+  itens: ["Respiração", "Vocalização", "Expressão facial", "Linguagem corporal", "Consolabilidade"].map(function (x) { return [x, pts(2)]; }),
+  interp: function (s) { return s === 0 ? ["normal", "Sem sinais observáveis de dor", ""] : ["atencao", "Sinais observáveis de dor", "Trata, repete e compara. O número não equivale a uma escala de autorrelato."]; } },
+zarit: { v: "cuid", t: "Escala de Sobrecarga do Cuidador de Zarit", sub: "22 perguntas ao cuidador", q: "Aplica ao cuidador, a sós. A última pergunta avalia a sobrecarga global.", max: 110, min: 22,
+  d: "Mostramos só o tema de cada pergunta. O uso do questionário pede autorização ao " + lig("https://eprovide.mapi-trust.org/instruments/zarit-burden-interview", "Mapi Research Trust") + ".",
+  itens: ["Pedidos de ajuda a mais", "Falta de tempo para si", "Tensão com outras responsabilidades", "Vergonha", "Irritação", "Efeito noutras relações", "Receio do futuro", "Dependência do familiar", "Tensão junto do familiar", "Saúde do cuidador", "Privacidade", "Vida social", "Desconforto com visitas", "Ser visto como único cuidador", "Dinheiro", "Capacidade de continuar", "Perda de controlo da vida", "Vontade de entregar o cuidado", "Dúvida sobre o que fazer", "Dever de fazer mais", "Poder cuidar melhor", "Sobrecarga global"].map(function (x) { return [x, FREQ]; }),
+  faixas: [[57, "alerta", "Sobrecarga intensa", "Descanso do cuidador, apoio social e avaliação do humor."], [46, "atencao", "Sobrecarga ligeira"], [22, "normal", "Sem sobrecarga"]], lim: ["Mais de 56", "46 – 56", "Menos de 46"] },
+pps: { v: "pal", t: "PPS v2", sub: "Palliative Performance Scale, registo da percentagem", q: "Função global, em passos de 10 %. Repete em cada visita: a descida diz mais do que o valor isolado.", max: 100, uma: 1, sufixo: " %",
+  d: "Os direitos são do Victoria Hospice e o uso profissional pede autorização. Determina o valor na " + lig("https://victoriahospice.org/how-we-can-help/clinical-tools/", "tabela oficial") + " e regista-o aqui.",
+  itens: [["Percentagem", [100, 90, 80, 70, 60, 50, 40, 30, 20, 10].map(function (n) { return [n, n + " %"]; })]],
+  interp: function (s) { return ["info", "PPS " + s + " %", "Entra no cálculo do PPI, mais abaixo."]; } },
+ecog: { v: "pal", t: "ECOG", sub: "Estado funcional", q: "Muito usado em oncologia. Quanto maior, pior.", max: 4, uma: 1,
+  itens: [["Grau", [[0, "Ativo, sem restrições"], [1, "Limitado só no esforço intenso"], [2, "Autónomo no cuidado, não trabalha; de pé mais de metade do dia"], [3, "Cuidado pessoal limitado; na cama ou cadeira mais de metade do dia"], [4, "Totalmente dependente; sempre na cama ou cadeira"]]]],
+  faixas: [[3, "alerta", "Função muito limitada"], [2, "atencao", "Função limitada"], [0, "normal", "Boa função"]], lim: ["3 – 4", "2", "0 – 1"] },
+esas: { v: "pal", t: "ESAS-r", sub: "Intensidade de nove sintomas, neste momento", q: "De 0 (ausente) a 10 (o pior possível). De preferência responde a própria pessoa. Não interessa a soma, mas cada sintoma.", max: 10, esas: 1,
+  itens: ["Dor", "Cansaço", "Sonolência", "Náusea", "Falta de apetite", "Falta de ar", "Depressão", "Ansiedade", "Mal-estar geral"].map(function (x) { return [x, pts(10)]; }) },
+ppi: { v: "pal", t: "PPI", sub: "Palliative Prognostic Index: sobrevivência em semanas", q: "Desenvolvido em doentes com cancro avançado. Usa-o para preparar os cuidados e a família, não para decidir sozinho.", max: 15,
+  itens: [["PPS", [[0, "60 % ou mais"], [2.5, "30 a 50 %"], [4, "10 a 20 %"]]], ["Ingestão oral", [[0, "Normal"], [1, "Reduzida"], [2.5, "Muito reduzida (goles)"]]], ["Edema", SN(0, 1)], ["Dispneia em repouso", SN(0, 3.5)], ["Delirium", SN(0, 4)]],
+  interp: function (s) { return s > 6 ? ["alerta", "Sobrevivência provável inferior a 3 semanas", ""] : s > 4 ? ["elevado", "Sobrevivência provável inferior a 6 semanas", ""] : ["info", "Sobrevivência provável superior a 6 semanas", ""]; },
+  tab: [["Mais de 6", "Menos de 3 semanas"], ["Mais de 4 até 6", "Menos de 6 semanas"], ["0 – 4", "Mais de 6 semanas"]] }
+};
+/* ---------- Vistas ---------- */
+var V = [
+ ["", [["geral", "Visão geral"], ["ficha", "Ficha de domicílio", "Folha A4 para levar à visita. Preenche em cima, imprime e escreve à mão em baixo."], ["resumo", "Resumo da avaliação"]]],
+ ["Funcionalidade", [["func", "Autonomia", "Atividades básicas e instrumentais da vida diária."], ["marcha", "Marcha e quedas", "Como anda e que risco tem de cair."], ["frag", "Fragilidade", "Reserva para aguentar uma doença ou uma cirurgia."]]],
+ ["Cabeça e humor", [["cog", "Delirium", "Alteração aguda da atenção ou da consciência."], ["cogn", "Memória (Mini-Cog, GPCOG)"], ["humor", "Depressão (GDS-15)"]]],
+ ["Corpo", [["nut", "Nutrição (MNA)"], ["pele", "Pele", "Risco de úlcera de pressão."], ["cont", "Continência", "Perdas de urina: frequentes e pouco referidas."], ["dor", "Dor na demência", "Quando a pessoa não consegue queixar-se."]]],
+ ["Quem cuida", [["cuid", "Cuidador", "Sobrecarga de quem cuida."]]],
+ ["Paliativos", [["pal", "Cuidados paliativos", "Identificar necessidades, medir função e sintomas, estimar o tempo."]]]
+];
+var EMB = { ficha: ["ficha", null], cogn: ["mental", "sep-minicog"], humor: ["idoso", "sep-gds"], nut: ["idoso", "sep-mna"] };
+var est = {}, modo = { lawton: 0 };
+
+function chaves(v) { return Object.keys(E).filter(function (k) { return E[k].v === v; }); }
+function itensDe(k) { return E[k].itens.map(function (x, i) { return [x, i]; }).filter(function (x) { return !(modo[k] && x[0][2]); }); }
+function resultado(k) {
+  var e = E[k], s = est[k] || {};
+  if (e.campo) { if (s.v === undefined) return null; return fecha(e, s.v, e.faixas); }
+  var it = itensDe(k), soma = 0, n = 0, alto = [];
+  it.forEach(function (x) { var r = s[x[1]]; if (r !== undefined) { soma += r; n++; if (e.esas && r >= 4) alto.push(x[0][0] + " " + r); } });
+  if (n < it.length) return { n: n, falta: it.length - n, soma: soma };
+  if (e.esas) return { ok: 1, soma: Math.max.apply(null, it.map(function (x) { return s[x[1]]; })), nivel: alto.length ? "atencao" : "normal", t: alto.length ? "A avaliar melhor: " + alto.join(", ") : "Nenhum sintoma com 4 ou mais", f: alto.length ? "Um sintoma com 4 ou mais pede uma avaliação mais completa." : "", txt: it.map(function (x) { return x[0][0] + " " + s[x[1]]; }).join(", ") };
+  return fecha(e, soma, modo[k] ? e.faixas5 : e.faixas);
+}
+function fecha(e, s, fx) {
+  if (e.interp) { var r = e.interp(s); return { ok: 1, soma: s, nivel: r[0], t: r[1], f: r[2] }; }
+  var f = fx.filter(function (x) { return s >= x[0]; })[0]; return { ok: 1, soma: s, nivel: f[1], t: f[2], f: f[3] || "" };
+}
+function sufixo(k) { var e = E[k]; return e.sufixo !== undefined ? e.sufixo : "/" + (modo[k] ? 5 : e.max); }
+function linha(k) {
+  var r = resultado(k); if (!r || !r.ok) return null;
+  if (E[k].esas) return r.txt + (r.nivel === "atencao" ? ". " + r.t : "");
+  if (k === "pps") return r.soma + " %";
+  return dec(r.soma) + sufixo(k) + " — " + r.t;
+}
+function tabela(k) {
+  var e = E[k], l = e.tab || (e.lim && (modo[k] ? e.faixas5 : e.faixas).map(function (f, i) { return [(modo[k] ? e.lim5 : e.lim)[i], f[2]]; }));
+  return l ? '<div class="si-tc"><table class="si-t"><thead><tr><th scope="col">' + (e.campo ? "Tempo" : "Pontos") + '</th><th scope="col">Significado</th></tr></thead><tbody>' + l.map(function (x) { return "<tr><td>" + x[0] + "</td><td>" + x[1] + "</td></tr>"; }).join("") + "</tbody></table></div>" : "";
+}
+function htmlItens(k) {
+  var e = E[k];
+  if (e.campo) return '<label class="si-campo">' + e.campo[0] + '<input type="text" inputmode="decimal" autocomplete="off" id="v-' + k + '" data-campo="' + k + '" placeholder="' + e.campo[1] + '"></label><p class="si-nota" id="e-' + k + '" role="status"></p>';
+  return itensDe(k).map(function (x) {
+    var ops = x[0][1], longa = ops.some(function (o) { return o[1].length > 26; }), nums = ops.every(function (o) { return /^\d+( %)?$/.test(o[1]); });
+    return '<fieldset class="si-item"><legend>' + (e.uma ? "" : (x[1] + 1) + ". ") + esc(x[0][0]) + '</legend><div class="si-ops' + (longa ? " coluna" : "") + '">' + ops.map(function (o) {
+      return '<label class="si-op"><input type="radio" name="' + k + "-" + x[1] + '" data-k="' + k + '" data-i="' + x[1] + '" value="' + o[0] + '"' + ((est[k] || {})[x[1]] === o[0] ? " checked" : "") + "><span>" + esc(o[1]) + "</span>" + (nums ? "" : "<b>" + dec(o[0]) + "</b>") + "</label>"; }).join("") + "</div></fieldset>";
+  }).join("");
+}
+function htmlEscala(k) {
+  var e = E[k];
+  return '<section class="si-esc" id="esc-' + k + '" aria-labelledby="t-' + k + '"><h3 id="t-' + k + '">' + e.t + '</h3><p class="quando"><strong>' + e.sub + ".</strong> " + e.q + "</p>" + (e.d ? '<p class="si-dir"><strong>Direitos de autor.</strong> ' + e.d + "</p>" : "") +
+    '<div class="si-grelha"><div>' + (e.modos ? '<label class="si-campo" style="max-width:480px">Forma de cotar<select data-modo="' + k + '">' + e.modos.map(function (m, i) { return '<option value="' + i + '">' + m + "</option>"; }).join("") + "</select></label>" : "") + '<div id="i-' + k + '">' + htmlItens(k) + '</div></div><div class="si-res"><div id="r-' + k + '" aria-live="polite"></div><div id="tb-' + k + '">' + tabela(k) + "</div>" + (e.n ? '<p style="font-size:15px">' + e.n + "</p>" : "") +
+    '<div class="si-bs"><button type="button" class="si-b p" data-copiar="' + k + '">Copiar</button><button type="button" class="si-b" data-imprimir="' + k + '">Imprimir</button><button type="button" class="si-b" data-limpar="' + k + '">Limpar</button></div></div></div></section>';
+}
+function mostra(k) {
+  var r = resultado(k), alvo = $("r-" + k), h;
+  if (!r || !r.ok) { var n = r ? r.n : 0; h = '<p class="si-espera">' + (E[k].campo ? "Escreve o tempo para ver o resultado." : E[k].uma ? "Escolhe uma opção." : n ? "Falta" + (r.falta === 1 ? " 1 resposta." : "m " + r.falta + " respostas.") : "O resultado aparece aqui quando responderes a tudo.") + "</p>"; }
+  else h = (E[k].esas ? '<div class="si-pont">' + r.soma + "<small>/10 no sintoma mais intenso</small></div>" : '<div class="si-pont">' + dec(r.soma) + "<small>" + sufixo(k) + "</small></div>") + '<p class="si-interp n-' + r.nivel + '" style="margin-top:10px">' + r.t + (r.f ? "<small>" + r.f + "</small>" : "") + "</p>";
+  alvo.innerHTML = h; contar();
+}
+/* a PPS escolhida preenche a primeira linha do PPI */
+function ligarPPI() { var p = (est.pps || {})[0]; if (p === undefined) return; est.ppi = est.ppi || {}; est.ppi[0] = p >= 60 ? 0 : p >= 30 ? 2.5 : 4; $("i-ppi").innerHTML = htmlItens("ppi"); mostra("ppi"); }
+
+var GERAL = '<div class="si-cab"><h2>Avaliar a pessoa idosa ou dependente</h2><p>Escolhe o que faz sentido para esta pessoa. Não é preciso aplicar tudo: começa pela queixa, pela função e por quem cuida.</p></div><div class="si-geral"><div class="si-tc"><table class="si-t"><thead><tr><th scope="col">Área</th><th scope="col">Pergunta de partida</th><th scope="col">Escala</th></tr></thead><tbody>' +
+ [["Autonomia", "O que deixou de conseguir fazer sozinho?", [["func", "Barthel, Katz e Lawton"]]], ["Marcha", "Caiu no último ano? Tem medo de cair?", [["marcha", "Timed Up and Go, Holden e Morse"]]], ["Fragilidade", "Cansa-se mais? Perdeu peso ou força?", [["frag", "FRAIL e Clinical Frailty Scale"]]], ["Memória", "A família notou esquecimentos?", [["cogn", "Mini-Cog e GPCOG"], ["cog", "4AT, se a mudança for aguda"]]], ["Humor", "Tem-se sentido triste ou sem interesse?", [["humor", "GDS-15"]]], ["Nutrição", "Come menos? A roupa está larga?", [["nut", "MNA"]]], ["Pele", "Passa a maior parte do dia na cama ou na cadeira?", [["pele", "Braden"]]], ["Continência", "Tem perdas de urina?", [["cont", "ICIQ-UI SF"]]], ["Dor", "Mostra desconforto nos cuidados?", [["dor", "PAINAD"]]], ["Cuidador", "Quem cuida? Como está essa pessoa?", [["cuid", "Zarit"]]], ["Paliativos", "Ficaria surpreendido se morresse no próximo ano?", [["pal", "PPS, ECOG, ESAS-r e PPI"]]]].map(function (x) { return "<tr><td><strong>" + x[0] + "</strong></td><td>" + x[1] + "</td><td>" + x[2].map(function (y) { return '<button type="button" class="si-lig" data-ir="' + y[0] + '">' + y[1] + "</button>"; }).join("<br>") + "</td></tr>"; }).join("") +
+ '</tbody></table></div><h3>Visita domiciliária</h3><div class="tres"><div><h4>Antes</h4><ul><li>Rever problemas, alergias, medicação e últimos exames.</li><li>Combinar a hora com o cuidador e confirmar a morada.</li><li>Imprimir a <button type="button" class="si-lig" data-ir="ficha">ficha de domicílio</button>.</li></ul></div><div><h4>Durante</h4><ul><li>Falar com a pessoa e, à parte, com quem cuida.</li><li>Ver os medicamentos que estão em casa e como são tomados.</li><li>Observar a pele, a marcha, a casa e o risco de queda.</li><li>Perguntar por perdas de urina, dor, sono, quedas e engasgamento.</li></ul></div><div><h4>Depois</h4><ul><li>Registar no processo e atualizar a medicação.</li><li>Definir quem faz o quê e a data da próxima visita.</li><li>Guardar ou destruir a folha em segurança: tem dados clínicos.</li></ul></div></div>' +
+ '<h3>Medicação</h3><p>Cinco ou mais fármacos são polimedicação. Confronta a lista do processo com o que a pessoa toma de facto e pergunta, para cada um, se ainda tem indicação. Quando for preciso reduzir aos poucos, o guia da APMGF sugere descer 50 % da dose a cada 2 a 4 semanas.</p><h3>Vontade e apoios</h3><ul><li>Pergunta pelas preferências de cuidados enquanto a pessoa consegue decidir. A diretiva antecipada de vontade e o procurador de cuidados de saúde registam-se no RENTEV.</li><li>Pensa na ECCI da UCC, na equipa comunitária de suporte em cuidados paliativos, no serviço social e nos apoios à dependência e ao cuidador informal.</li><li><a data-ferramenta="ferramentas/recursos-medicos/canivete/formularios-seguranca-social.html">Formulários da Segurança Social</a> e <a data-ferramenta="ferramentas/mapa-de-recursos/index.html">Mapa de recursos</a>.</li></ul><p class="si-nota">O que marcas nas escalas não é guardado: desaparece quando fechas a página. Só a ficha de domicílio guarda, e apenas quando carregas em «Guardar».</p></div>';
+var PAL = '<section class="si-esc"><h3>Tem necessidades paliativas?</h3><p class="quando"><strong>Pergunta surpresa.</strong> «Ficaria surpreendido se esta pessoa morresse nos próximos 12 meses?» Se a resposta for não, procura outros sinais: internamentos repetidos, perda de função, perda de peso, sintomas difíceis de controlar, ou um pedido da pessoa ou da família. O SPICT-PT, validado nos cuidados primários portugueses, reúne estes indicadores numa página.</p><div class="si-ops"><label class="si-op"><input type="radio" name="surpresa" value="Não ficaria surpreendido"><span>Não ficaria surpreendido</span></label><label class="si-op"><input type="radio" name="surpresa" value="Ficaria surpreendido"><span>Ficaria surpreendido</span></label></div><p style="margin-top:12px">' + lig("https://medicine.st-andrews.ac.uk/spict/wp-content/uploads/sites/74/2025/05/20250519-SPICT-2019-PT.pdf", "Abrir o SPICT-PT (PDF)") + "</p></section>";
+
+function construir() {
+  var nav = "", sel = "", main = "";
+  V.forEach(function (g) {
+    nav += (g[0] ? "<h2>" + g[0] + "</h2>" : "") + g[1].map(function (x) { return '<button type="button" data-ir="' + x[0] + '">' + x[1] + '<span id="c-' + x[0] + '"></span></button>'; }).join("");
+    var o = g[1].map(function (x) { return '<option value="' + x[0] + '">' + x[1] + "</option>"; }).join(""); sel += g[0] ? '<optgroup label="' + g[0] + '">' + o + "</optgroup>" : o;
+    g[1].forEach(function (x) {
+      var c = x[0] === "geral" ? GERAL : x[0] === "resumo" ? '<div class="si-cab"><h2>Resumo da avaliação</h2><p>Junta os resultados completos das escalas que preencheste.</p></div><div id="resumo"></div>' :
+        '<div class="si-cab"><h2>' + x[1] + "</h2>" + (x[2] ? "<p>" + x[2] + "</p>" : "") + "</div>" + (EMB[x[0]] ? '<iframe class="si-frame" id="f-' + x[0] + '" title="' + x[1] + '"></iframe>' : (x[0] === "pal" ? PAL : "") + chaves(x[0]).map(htmlEscala).join(""));
+      main += '<div class="si-vista' + (EMB[x[0]] ? " larga" : "") + '" id="v_' + x[0] + '" hidden>' + c + "</div>";
+    });
+  });
+  $("si-app").innerHTML = '<div class="si"><aside class="si-nav"><h1>Saúde do idoso e do dependente</h1><p class="sub">Escalas e visita domiciliária</p><label class="si-saltar">Ir para<select id="si-sel">' + sel + '</select></label><nav aria-label="Áreas da avaliação">' + nav + '</nav></aside><div class="si-main">' + main + "</div></div>";
+  Object.keys(E).forEach(mostra);
+  var r = document.documentElement.getAttribute("data-raiz"), site = /^https?:/.test(location.protocol) && !/\/descarregar\//.test(location.pathname) && document.querySelector('link[href$="assets/css/tokens.css"]');
+  raiz.querySelectorAll("a[data-ferramenta]").forEach(function (a) { a.href = (r !== null ? r : site ? "../../../" : "https://mgfplural.pt/") + a.dataset.ferramenta; a.target = "_blank"; a.rel = "noopener"; });
+}
+function embutir(v) {
+  var f = $("f-" + v), e = EMB[v]; if (!f || f.dataset.pronto) return; f.dataset.pronto = "1";
+  f.addEventListener("load", function () {
+    var d = f.contentDocument; if (!d || !d.body) return;
+    var st = d.createElement("style"); st.textContent = ".autonomo-topo{display:none}"; d.head.appendChild(st);
+    if (e[1] && d.getElementById(e[1])) { d.getElementById(e[1]).click(); var l = d.querySelector(".mgf-separadores"); if (l) l.style.display = v === "cogn" ? "" : "none";
+      if (v === "cogn") l.querySelectorAll(".mgf-separador").forEach(function (b) { if (b.id !== "sep-minicog" && b.id !== "sep-gpcog") b.style.display = "none"; }); }
+  });
+  f.srcdoc = FERR[e[0]];
+}
+function ir(v, foco) {
+  raiz.querySelectorAll(".si-vista").forEach(function (x) { x.hidden = x.id !== "v_" + v; });
+  raiz.querySelectorAll(".si-nav button[data-ir]").forEach(function (b) { if (b.dataset.ir === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  $("si-sel").value = v; embutir(v); if (v === "resumo") resumo(); window.scrollTo(0, 0);
+  if (foco) { var h = $("v_" + v).querySelector("h2"); h.tabIndex = -1; h.focus({ preventScroll: true }); }
+}
+function contar() { V.forEach(function (g) { g[1].forEach(function (x) { var c = $("c-" + x[0]); if (!c || EMB[x[0]]) return; var n = chaves(x[0]).filter(function (k) { return linha(k); }).length; c.textContent = n || ""; if (n) c.setAttribute("aria-label", n + (n === 1 ? " escala feita" : " escalas feitas")); else c.removeAttribute("aria-label"); }); }); }
+
+/* ---------- Resumo ---------- */
+function deIframe(v, id, nome) {
+  var f = $("f-" + v), d = f && f.contentDocument, i = d && d.getElementById(id + "-interp"); if (!i || i.hidden) return null;
+  return [nome, d.getElementById(id + "-pontuacao").textContent.trim() + " — " + i.textContent.replace(/\s+/g, " ").trim()];
+}
+function linhas() {
+  var l = Object.keys(E).map(function (k) { var x = linha(k); return x && [E[k].t, x]; });
+  l.push(deIframe("cogn", "minicog", "Mini-Cog"), deIframe("cogn", "gpcog", "GPCOG"), deIframe("humor", "gds", "GDS-15"), deIframe("nut", "mna", "MNA"));
+  var s = raiz.querySelector('input[name="surpresa"]:checked'); if (s) l.push(["Pergunta surpresa (12 meses)", s.value]);
+  return l.filter(Boolean);
+}
+function textoResumo() { var d = new Date(); return "Avaliação da pessoa idosa ou dependente (" + ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + "/" + d.getFullYear() + ")\n" + linhas().map(function (x) { return x[0] + ": " + x[1]; }).join("\n"); }
+function resumo() {
+  var l = linhas();
+  $("resumo").innerHTML = l.length ? '<div class="si-resumo-l">' + l.map(function (x) { return "<div><b>" + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></div>"; }).join("") + '</div><div class="si-bs" style="margin-top:16px"><button type="button" class="si-b p" id="b-copiar">Copiar resumo</button><button type="button" class="si-b" id="b-ficha">Levar para a ficha de domicílio</button><button type="button" class="si-b" id="b-imp">Imprimir</button><button type="button" class="si-b" id="b-limpar">Limpar tudo</button></div><p class="si-nota" id="b-msg" role="status"></p>' : '<p class="si-espera">Ainda não há escalas completas. Escolhe uma área no menu.</p>';
+}
+function copiar(t, b) {
+  var o = b.textContent, ok = function () { b.textContent = "Copiado"; setTimeout(function () { b.textContent = o; }, 1800); };
+  function alt() { var a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); ok(); } catch (e) { b.textContent = "Não foi possível copiar"; } a.remove(); }
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, alt); else alt();
+}
+function paraFicha() {
+  var f = $("f-ficha"), t = linhas().map(function (x) { return x[0] + ": " + x[1]; }).join("\n");
+  function por() { var h = f.contentDocument.getElementById("historia"); h.value = (h.value.trim() ? h.value.trim() + "\n" : "") + "Avaliação: " + t; h.dispatchEvent(new f.contentWindow.Event("input", { bubbles: true })); }
+  if (f.dataset.pronto && f.contentDocument && f.contentDocument.getElementById("historia")) por(); else f.addEventListener("load", function l() { if (!f.contentDocument.getElementById("historia")) return; f.removeEventListener("load", l); por(); });
+  ir("ficha", true);
+}
+function limparEscala(k) { delete est[k]; $("i-" + k).innerHTML = htmlItens(k); mostra(k); }
+
+construir();
+raiz.addEventListener("change", function (e) {
+  var t = e.target;
+  if (t.dataset.k) { (est[t.dataset.k] = est[t.dataset.k] || {})[t.dataset.i] = parseFloat(t.value); mostra(t.dataset.k); if (t.dataset.k === "pps") ligarPPI(); }
+  else if (t.dataset.modo) { modo[t.dataset.modo] = +t.value; $("i-" + t.dataset.modo).innerHTML = htmlItens(t.dataset.modo); $("tb-" + t.dataset.modo).innerHTML = tabela(t.dataset.modo); mostra(t.dataset.modo); }
+  else if (t.id === "si-sel") ir(t.value);
+});
+raiz.addEventListener("input", function (e) {
+  var k = e.target.dataset.campo; if (!k) return;
+  var v = e.target.value.trim().replace(",", "."), c = E[k].campo, n = /^\d+(\.\d+)?$/.test(v) ? parseFloat(v) : NaN;
+  if (n >= c[2] && n <= c[3]) { est[k] = { v: n }; $("e-" + k).textContent = ""; } else { delete est[k]; $("e-" + k).textContent = v ? "Escreve um número entre " + c[2] + " e " + c[3] + "." : ""; }
+  mostra(k);
+});
+raiz.addEventListener("click", function (e) {
+  var b = e.target.closest("button"); if (!b) return; var d = b.dataset;
+  if (d.ir) ir(d.ir, true);
+  else if (d.copiar) { var l = linha(d.copiar); copiar(E[d.copiar].t + ": " + (l || "incompleta"), b); }
+  else if (d.imprimir) { var s = $("esc-" + d.imprimir), v = s.closest(".si-vista"); s.classList.add("so-esta"); v.classList.add("uma"); window.print(); s.classList.remove("so-esta"); v.classList.remove("uma"); }
+  else if (d.limpar) limparEscala(d.limpar);
+  else if (b.id === "b-copiar") copiar(textoResumo(), b);
+  else if (b.id === "b-imp") window.print();
+  else if (b.id === "b-ficha") paraFicha();
+  else if (b.id === "b-limpar") {
+    if (!d.certo) { d.certo = "1"; b.textContent = "Carrega outra vez para limpar"; setTimeout(function () { if (b.isConnected) { delete d.certo; b.textContent = "Limpar tudo"; } }, 4000); return; }
+    Object.keys(E).forEach(limparEscala); raiz.querySelectorAll('input[name="surpresa"]').forEach(function (x) { x.checked = false; }); $("v-tug").value = "";
+    ["cogn", "humor", "nut"].forEach(function (v) { var f = $("f-" + v); if (!f.dataset.pronto) return; var n = document.createElement("iframe"); n.className = f.className; n.id = f.id; n.title = f.title; f.replaceWith(n); }); resumo();
+  }
+});
+ir("geral");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organização e gestão dos CSP</title>
+<!-- Ficha da ferramenta: lida pelo script de construção do site. -->
+<script type="application/json" id="mgf-ficha">
+{
+  "id": "organizacao-csp",
+  "titulo": "Organização e gestão dos CSP",
+  "descricao": "Como se organizam os cuidados de saúde primários e o que quer dizer cada termo de gestão: ULS, USF e UCSP, IDE, IDG e indicadores, contratualização, PAUF e carta de compromisso, SDM, BI-CSP e MIM@UF, SIADAP, documentos de uma USF modelo B, e como se calcula a remuneração de médicos, enfermeiros e assistentes técnicos.",
+  "resumo": "IDE, PAUF, SDM, SIADAP e remuneração na USF",
+  "area": "recursos-medicos",
+  "grupo": "cabulas",
+  "icone": "rede",
+  "autor": "Miguel Henriques",
+  "versao": "1.0",
+  "revisto": "2026-12-31",
+  "layout": "normal",
+  "ordem": 6,
+  "aviso_clinico": false,
+  "palavras": [
+    "glossário",
+    "gestão",
+    "cuidados de saúde primários",
+    "CSP",
+    "ULS",
+    "ACES",
+    "USF",
+    "UCSP",
+    "UCC",
+    "URAP",
+    "USP",
+    "modelo B",
+    "IDE",
+    "IDG",
+    "IDS",
+    "indicadores",
+    "incentivos",
+    "contratualização",
+    "contratação",
+    "PAUF",
+    "PAII",
+    "carta de compromisso",
+    "plano de ação",
+    "regulamento interno",
+    "manual de procedimentos",
+    "manual de articulação",
+    "BI-CSP",
+    "BICSP",
+    "MIM@UF",
+    "SDM",
+    "SIARS",
+    "E-qualidade",
+    "SICA",
+    "SIADAP",
+    "ordenado",
+    "salário",
+    "vencimento",
+    "remuneração",
+    "suplemento",
+    "unidades ponderadas",
+    "UP",
+    "UC",
+    "unidades contratualizadas",
+    "dedicação plena",
+    "conselho geral",
+    "conselho técnico",
+    "coordenador",
+    "ENA",
+    "DiOr-CSP"
+  ],
+  "bibliografia": [
+    "Decreto-Lei n.º 103/2023, de 7 de novembro (regime de dedicação plena e regime jurídico das USF, anexo I), na versão atualizada pelo Decreto-Lei n.º 65/2025, de 10 de abril. https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=3718&tabela=leis",
+    "Portaria n.º 411-A/2023, de 5 de dezembro (índice de desempenho da equipa e incentivos institucionais).",
+    "Administração Central do Sistema de Saúde. Operacionalização da Contratualização Interna 2027. Lisboa: ACSS; outubro de 2026. https://www.acss.min-saude.pt/wp-content/uploads/2026/10/Termos-da-Operacionalizacao-CI_2027_outubro.pdf",
+    "Administração Central do Sistema de Saúde. Termos de Referência para a Contratualização de Cuidados de Saúde no SNS para 2027. Lisboa: ACSS; outubro de 2026.",
+    "Decreto-Lei n.º 102/2023, de 7 de novembro (criação das unidades locais de saúde).",
+    "Decreto-Lei n.º 28/2008, de 22 de fevereiro (unidades funcionais dos centros de saúde).",
+    "Decreto-Lei n.º 52/2022, de 4 de agosto (Estatuto do Serviço Nacional de Saúde).",
+    "Lei n.º 66-B/2007, de 28 de dezembro (SIADAP), com a revisão do Decreto-Lei n.º 12/2024, de 10 de janeiro.",
+    "Portaria n.º 209/2011, de 25 de maio, alterada pela Portaria n.º 130-B/2026/1, de 27 de março (SIADAP 3 dos médicos).",
+    "Portaria n.º 282-A/2026/1, de 30 de junho (SIADAP 3 dos enfermeiros; revoga a Portaria n.º 242/2011).",
+    "Decreto-Lei n.º 29-A/2026, de 30 de janeiro (tabela remuneratória única de 2026), Decreto-Lei n.º 46/2025, de 27 de março (médicos) e Decreto-Lei n.º 111/2024, de 19 de dezembro (enfermeiros).",
+    "Sindicato dos Enfermeiros Portugueses. Tabela salarial para 2026. https://www.sep.org.pt/artigo/enfermeiros-portugal/tabela-salarial-para-2026-2/"
+  ],
+  "corpo": "bancada"
+}
+</script>
+<!-- Só para pré-visualizar este ficheiro. O site e a versão descarregável já trazem estes estilos e o MGF.js. -->
+<link rel="stylesheet" href="../../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../../assets/css/ferramenta.css">
+<script src="../../../../assets/js/ferramenta.js"></script>
+<style data-mgf="ferramenta">
+.og-rotulo{font-size:15px;font-weight:700;margin:0 0 6px}
+.og-corpo{font-size:16px;line-height:1.5}
+.og-corpo ul{margin:0;padding-left:20px}.og-corpo li{margin:0 0 4px}
+.og-corpo h4,.og-calc h4{font-size:18px;margin:6px 0 0}
+.og-corpo small{color:var(--cor-texto-3);font-size:14px}
+.og-corpo a,.og-calc a{font-weight:700}
+.og-fonte{font-size:14px;color:var(--cor-texto-3)}
+.og-corpo .mgf-tabela td:first-child{min-width:110px;font-weight:700}
+.og-valores td,.og-valores th{min-width:120px}
+.og-calc{background:var(--cor-branco);border:1px solid var(--cor-menta);border-radius:var(--raio);padding:16px 18px;margin:0 0 12px;display:flex;flex-direction:column;gap:14px}
+.og-calc .mgf-campos{align-items:start}
+.og-checks{display:flex;flex-wrap:wrap;gap:4px 16px}
+.og-calc [hidden]{display:none}
+.og-total{font-size:34px;font-weight:700;line-height:1.1}
+.og-total small{display:block;font-size:15px;font-weight:400;color:var(--cor-texto-3);margin-top:4px}
+.og-calc .mgf-tabela td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.og-up summary{cursor:pointer;font-weight:700;color:var(--cor-verde);margin-bottom:10px}
+.og-glos{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 24px}
+.og-glos>div{border-bottom:1px solid var(--cor-linha);padding:10px 0}.og-glos>div[hidden]{display:none}
+.og-glos dt{font-weight:700}.og-glos dd{margin:0;font-size:16px;line-height:1.45}
+.og-glos button{font:inherit;font-weight:700;color:var(--cor-verde);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+@media(max-width:600px){.og-cal td{padding:8px 6px}.og-corpo .mgf-tabela td:first-child{min-width:90px}}
+@media print{.og-calc .mgf-campos,.og-grupos,.og-up,.og-glos button{display:none!important}}
+</style>
+</head>
+<body>
+<main class="mgf-ferramenta" id="ferramenta">
+<div class="mgf-bancada mgf-bancada-guia">
+<div class="mgf-comandos">
+<p class="mgf-guia-intro">Os termos de gestão que se ouvem nas reuniões da unidade, explicados. Procura uma sigla ou escolhe um tema.</p>
+<div class="mgf-guia-controlos">
+<label class="mgf-pesquisa" for="og-pesquisa"><span class="mgf-so-leitor">Pesquisar termos</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.6-4.6"/></svg>
+<input type="search" id="og-pesquisa" placeholder="Ex.: IDE, PAUF, SDM" autocomplete="off"></label>
+<div><p class="og-rotulo" id="og-rotulo-tipo">Tema</p>
+<div class="mgf-filtros" id="og-filtros" role="group" aria-labelledby="og-rotulo-tipo"><button type="button" data-tipo="" aria-pressed="true">Todos</button><button type="button" data-tipo="organizacao" aria-pressed="false">Como se organizam os CSP</button><button type="button" data-tipo="indicadores" aria-pressed="false">Indicadores e índices</button><button type="button" data-tipo="contratualizacao" aria-pressed="false">Contratualização e documentos</button><button type="button" data-tipo="remuneracao" aria-pressed="false">Remuneração na USF modelo B</button><button type="button" data-tipo="siadap" aria-pressed="false">SIADAP</button><button type="button" data-tipo="plataformas" aria-pressed="false">Plataformas</button><button type="button" data-tipo="glossario" aria-pressed="false">Glossário</button></div></div>
+</div>
+</div>
+<div class="mgf-resposta">
+<section class="mgf-seccao" data-sec="organizacao"><div class="mgf-seccao-titulo"><h3>Como se organizam os CSP</h3><span>do Ministério à tua equipa</span></div><div class="mgf-grelha"><div class="mgf-dobra" id="og-d-quem" data-tipo="organizacao">
+<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="og-d-quem-c"><span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Quem faz o quê no SNS</span><span class="mgf-dobra-sub">Ministério, DE-SNS, ACSS, SPMS, DGS e ULS</span></span><svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="mgf-dobra-corpo og-corpo" id="og-d-quem-c" hidden>
+<div class="mgf-tabela-caixa"><table class="mgf-tabela "><thead><tr><th scope="col">Entidade</th><th scope="col">O que faz para a tua unidade</th></tr></thead><tbody><tr><td>Ministério da Saúde</td><td>Define a política e homologa os termos de referência da contratualização.</td></tr><tr><td>DE-SNS<br><small>Direção Executiva do SNS</small></td><td>Coordena a resposta das unidades do SNS e divulga as regras de contratualização.</td></tr><tr><td>ACSS<br><small>Administração Central do Sistema de Saúde</small></td><td>Trata do financiamento, das regras dos indicadores e do apuramento do IDE.</td></tr><tr><td>SPMS<br><small>Serviços Partilhados do Ministério da Saúde</small></td><td>Faz e mantém os sistemas informáticos.</td></tr><tr><td>DGS<br><small>Direção-Geral da Saúde</small></td><td>Publica as normas clínicas e os programas de saúde.</td></tr><tr><td>ULS<br><small>Unidade Local de Saúde</small></td><td>Junta os hospitais e os centros de saúde de uma área numa só entidade. É com ela que a unidade contratualiza, e é ela que paga e dá os recursos.</td></tr></tbody></table></div><p><strong>E os ACES?</strong> Os agrupamentos de centros de saúde foram extintos e integrados nas ULS, com a generalização do modelo a partir de janeiro de 2024. A lei das USF ainda diz «ACES ou ULS»: hoje lê-se ULS. Na ULS, quem responde pelos cuidados primários é o diretor clínico para os cuidados de saúde primários.</p>
+<p class="og-fonte">Fonte: Decretos-Leis n.º 102/2023 e 52/2022; Portaria n.º 411-A/2023</p></div></div><div class="mgf-dobra" id="og-d-unidades" data-tipo="organizacao">
+<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="og-d-unidades-c"><span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">As unidades funcionais</span><span class="mgf-dobra-sub">USF, UCSP, UCC, USP e URAP</span></span><svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="mgf-dobra-corpo og-corpo" id="og-d-unidades-c" hidden>
+<div class="mgf-tabela-caixa"><table class="mgf-tabela "><thead><tr><th scope="col">Unidade</th><th scope="col">O que é</th></tr></thead><tbody><tr><td>USF</td><td>Unidade de Saúde Familiar. Equipa de médicos, enfermeiros e assistentes técnicos que se escolhe e se organiza a si própria, com lista de utentes e objetivos contratualizados.</td></tr><tr><td>UCSP</td><td>Unidade de Cuidados de Saúde Personalizados. Presta os mesmos cuidados à sua população, mas sem a autonomia nem o regime remuneratório da USF modelo B.</td></tr><tr><td>UCC</td><td>Unidade de Cuidados na Comunidade. Domicílio, saúde escolar, grupos vulneráveis. Inclui a ECCI (Equipa de Cuidados Continuados Integrados).</td></tr><tr><td>USP</td><td>Unidade de Saúde Pública. Vigilância epidemiológica, autoridade de saúde, planeamento em saúde.</td></tr><tr><td>URAP</td><td>Unidade de Recursos Assistenciais Partilhados. Nutrição, psicologia, serviço social, fisioterapia, saúde oral e outros, em apoio às restantes unidades.</td></tr></tbody></table></div>
+<p class="og-fonte">Fonte: Decreto-Lei n.º 28/2008</p></div></div><div class="mgf-dobra" id="og-d-modelos" data-tipo="organizacao">
+<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="og-d-modelos-c"><span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">USF modelo A, B e C</span><span class="mgf-dobra-sub">o que os distingue</span></span><svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="mgf-dobra-corpo og-corpo" id="og-d-modelos-c" hidden>
+<div class="mgf-tabela-caixa"><table class="mgf-tabela "><thead><tr><th scope="col">Modelo</th><th scope="col">Como funciona</th></tr></thead><tbody><tr><td>A</td><td>Fase de aprendizagem. Desde 2024 as USF com desempenho suficiente (IDG de 60 % ou mais) passaram ao regime do modelo B; as restantes ficaram no regime novo, sem a parte remuneratória.</td></tr><tr><td>B</td><td>É a regra atual. Remuneração base, suplementos e compensação pelo desempenho. É parte integrante da ULS.</td></tr><tr><td>C</td><td>Setor social ou privado, contratado para colmatar faltas numa ULS. Não segue a dimensão mínima de lista das outras.</td></tr></tbody></table></div><p>Uma USF tem entre 4 000 e 18 000 utentes, com exceções geográficas até mais ou menos um quarto. Funciona das 8 às 20 horas nos dias úteis e pode alargar o horário se isso for contratualizado.</p>
+<p class="og-fonte">Fonte: Decreto-Lei n.º 103/2023, anexo I, artigos 3.º, 8.º, 10.º e 36.º</p></div></div><div class="mgf-dobra" id="og-d-dentro" data-tipo="organizacao">
+<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="og-d-dentro-c"><span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Como se governa uma USF</span><span class="mgf-dobra-sub">coordenador, conselho geral e conselho técnico</span></span><svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="mgf-dobra-corpo og-corpo" id="og-d-dentro-c" hidden>
+<div class="mgf-tabela-caixa"><table class="mgf-tabela "><thead><tr><th scope="col">Órgão</th><th scope="col">Quem</th><th scope="col">O que faz</th><th scope="col">Reúne</th></tr></thead><tbody><tr><td>Coordenador</td><td>Um médico da equipa</td><td>Coordena a atividade, representa a USF, preside ao conselho geral, faz pelo menos duas reuniões por ano com a população</td><td>—</td></tr><tr><td>Conselho geral</td><td>Toda a equipa, com voto igual</td><td>Aprova o regulamento interno, a carta da qualidade, o plano de ação, o relatório de atividades, a carta de compromisso e as regras dos incentivos (maioria de dois terços)</td><td>Pelo menos de 4 em 4 meses</td></tr><tr><td>Conselho técnico</td><td>Um médico, um enfermeiro e um assistente técnico</td><td>Normas técnicas, manual de boas práticas, satisfação de utentes e profissionais, formação e investigação</td><td>Pelo menos uma vez por mês</td></tr></tbody></table></div><p>Nas ausências até duas semanas, os colegas do mesmo grupo asseguram o trabalho (intersubstituição). Acima disso, recorre-se a trabalho suplementar.</p>
+<p class="og-fonte">Fonte: Decreto-Lei n.º 103/2023, anexo I, artigos 11.º a 14.º e 24.º</p></div></div><div class="mgf-dobra" id="og-d-lista" data-tipo="organizacao">
+<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="og-d-lista-c"><span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Lista de utentes e unidades ponderadas (UP)</span><span class="mgf-dobra-sub">porque 1 550 utentes são 1 917 UP</span></span><svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="mgf-dobra-corpo og-corpo" id="og-d-lista-c" hidden>
+<p>As unidades ponderadas dão mais peso a quem precisa de mais cuidados. A lista mínima de cada médico e de cada enfermeiro é de <strong>1 917 UP</strong>, que correspondem em média a 1 550 utentes.</p><div class="mgf-tabela-caixa"><table class="mgf-tabela "><thead><tr><th scope="col">Idade</th><th scope="col">Cada utente conta</th></tr></thead><tbody><tr><td>0 a 6 anos</td><td>1,5</td></tr><tr><td>7 a 64 anos</td><td>1</td></tr><tr><td>65 a 74 anos</td><td>2</td></tr><tr><td>75 anos ou mais</td><td>2,5</td></tr></tbody></table></div><p>A dimensão da lista é atualizada de seis em seis meses.</p><p class="mgf-nota"><strong>ICU.</strong> A lei previa trocar a idade pelo índice de complexidade do utente (ICU) a partir de janeiro de 2025, depois de um diploma próprio. Não encontrámos esse diploma, e os documentos da contratualização para 2027 continuam a usar UP.</p>
+<p class="og-fonte">Fonte: Decreto-Lei n.º 103/2023, anexo I, artigos 9.º e 37.º</p></div></div><div class="mgf-dobra" id="og-d-plena" data-tipo="organizacao">
+<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="og-d-plena-c"><span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Dedicação plena</span><span class="mgf-dobra-sub">o regime de trabalho dos médicos da USF modelo B</span></span><svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="mgf-dobra-corpo og-corpo" id="og-d-plena-c" hidden>
+<p>É o regime que se aplica aos médicos das USF modelo B: 35 horas semanais de base, com mais horas conforme o aumento da lista, e tabela remuneratória própria.</p><p>Um médico fora de USF pode aderir individualmente, com uma lista de pelo menos <strong>1 750 utentes</strong> (em média 2 164 UP). Pode sair com 90 dias de aviso.</p>
+<p class="og-fonte">Fonte: Decreto-Lei n.º 103/2023, artigos 2.º a 10.º</p></div></div><div class="mgf-dobra" id="og-d-ena" data-tipo="organizacao">
+<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="og-d-ena-c"><span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">ENA, a equipa nacional de apoio</span><span class="mgf-dobra-sub">quem ajuda as USF</span></span><svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="mgf-dobra-corpo og-corpo" id="og-d-ena-c" hidden>
+<p>A Equipa Nacional de Apoio acompanha a criação e o desenvolvimento das USF e entra em cena quando o desempenho é baixo. Um IDE <strong>abaixo de 65 % em dois anos seguidos, ou abaixo de 70 % em três</strong>, conta como incumprimento reiterado da carta de compromisso e pode levar à extinção da USF.</p>
+<p class="og-fonte">Fonte: Decreto-Lei n.º 103/2023, anexo I, artigos 19.º e 40.º</p></div></div></div></section>
+<section class="mgf-seccao" data-sec="indicadores"><div class="mgf-seccao-titulo"><h3>Indicadores e índices</h3><span>o que mede o desempenho</span></div><div class="mgf-grelha"><div class="mgf-dobra" id="og-d-indicador" data-tipo="indicadores">
+<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="og-d-indicador-c"><span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">O que é um indicador</span><span class="mgf-dobra-sub">valor esperado e variação aceitável</span></span><svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="mgf-dobra-corpo og-corpo" id="og-d-indicador-c" hidden>
+<p>É uma medida calculada a partir dos registos clínicos, quase sempre uma proporção: quantos utentes de um grupo (denominador) cumprem uma condição (numerador). Cada um tem um número, um bilhete de identidade com as regras de cálculo e dois intervalos.</p><div class="mgf-tabela-caixa"><table class="mgf-tabela "><thead><tr><th scope="col">Onde cai o resultado</th><th scope="col">Pontos que dá</th></tr></thead><tbody><tr><td>Dentro do <strong>valor esperado</strong></td><td>100 % da ponderação</td></tr><tr><td>Na <strong>variação aceitável</strong></td><td>De 0 a 100 %, em linha reta</td></tr><tr><td>Fora dos dois</td><td>0 %</td></tr></tbody></table></div><p><strong>Exemplo.</strong> Hipertensão com pressão arterial controlada (indicador 20) vale 1,5 pontos, com esperado de 67 % e aceitável a partir de 45 %. Uma equipa com 56 % está a meio do caminho: recebe metade, 0,75 pontos.</p><p>Se não está registado no sítio certo, não conta, mesmo que tenha sido feito.</p>
+<p class="og-fonte">Fonte: Portaria n.º 411-A/2023, anexos I a III (valores do triénio 2024–2026)</p></div></div><div class="mgf-dobra" id="og-d-ide" data-tipo="indicadores">
+<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="og-d-ide-c"><span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">IDE, índice de desempenho da equipa</span><span class="mgf-dobra-sub">é o que entra no ordenado</span></span><svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="mgf-dobra-corpo og-corpo" id="og-d-ide-c" hidden>
+<p>Nota de 0 a 100 da equipa toda, para <strong>USF modelo B e UCSP</strong>. Soma os pontos de 43 indicadores em cinco dimensões. Nas USF modelo B define a compensação pelo desempenho.</p><div class="mgf-tabela-caixa"><table class="mgf-tabela "><thead><tr><th scope="col">Dimensão</th><th scope="col">Indicadores</th><th scope="col">Peso</th></tr></thead><tbody><tr><td>Acesso</td><td>5</td><td>20</td></tr><tr><td>Gestão da saúde</td><td>20</td><td>24</td></tr><tr><td>Gestão da doença</td><td>14</td><td>21</td></tr><tr><td>Qualificação da prescrição</td><td>2</td><td>18</td></tr><tr><td>Integração de cuidados</td><td>2</td><td>17</td></tr></tbody></table></div><p>Quatro indicadores valem 35 pontos: prescrição de MCDT (10), resolutividade na doença aguda (10), prescrição de medicamentos (8) e internamentos evitáveis (7).</p><p>O resultado do ano é apurado até <strong>31 de março</strong> do ano seguinte. Até lá recebe-se o mesmo que no mês anterior, e depois acerta-se com efeitos a 1 de janeiro.</p><p><a data-ferramenta="ferramentas/plataforma-de-indicadores/geral/plataforma-de-indicadores.html">Acompanhar os indicadores na Plataforma de indicadores</a></p>
+<p class="og-fonte">Fonte: Portaria n.º 411-A/2023, artigos 4.º a 7.º; Operacionalização 2027</p></div></div><div class="mgf-dobra" id="og-d-idg" data-tipo="indicadores">
+<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="og-d-idg-c"><span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">IDG e IDS, os índices global e setorial</span><span class="mgf-dobra-sub">hoje usam-se nas UCC</span></span><svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="mgf-dobra-corpo og-corpo" id="og-d-idg-c" hidden>
+<p><strong>IDG</strong> é o Índice de Desempenho Global. Era a nota que contava até 2023. Nas USF e UCSP foi substituído pelo IDE; continua a ser usado nas <strong>UCC</strong>.</p><p><strong>IDS</strong> é o Índice de Desempenho Setorial: a nota de cada parte que compõe o IDG.</p><div class="mgf-tabela-caixa"><table class="mgf-tabela "><thead><tr><th scope="col">Área do IDG das UCC (2027)</th><th scope="col">Peso</th></tr></thead><tbody><tr><td>Desempenho assistencial</td><td>80</td></tr><tr><td>Qualidade organizacional</td><td>9</td></tr><tr><td>Formação profissional</td><td>5</td></tr><tr><td>Serviços</td><td>5</td></tr><tr><td>Atividade científica</td><td>1</td></tr></tbody></table></div>
+<p class="og-fonte">Fonte: Operacionalização da Contratualização Interna 2027</p></div></div><div class="mgf-dobra" id="og-d-institucionais" data-tipo="indicadores">
+<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="og-d-institucionais-c"><span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Incentivos institucionais</span><span class="mgf-dobra-sub">dinheiro para a unidade, não para as pessoas</span></span><svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="mgf-dobra-corpo og-corpo" id="og-d-institucionais-c" hidden>
+<p>Verba para a USF modelo B ou a UCSP gastar em formação, equipamento, investigação ou melhoria do espaço. Depende de oito indicadores negociados com a ULS: satisfação dos utentes (20 %), satisfação dos profissionais (20 %) e seis de melhoria contínua (10 % cada).</p><div class="mgf-tabela-caixa"><table class="mgf-tabela "><thead><tr><th scope="col">Resultado</th><th scope="col">Recebe</th></tr></thead><tbody><tr><td>Menos de 60</td><td>Nada</td></tr><tr><td>60 a menos de 95</td><td>Uma parte, em linha reta</td></tr><tr><td>95 ou mais</td><td>100 %</td></tr></tbody></table></div><div class="mgf-tabela-caixa"><table class="mgf-tabela "><thead><tr><th scope="col">Tamanho da unidade</th><th scope="col">Valor máximo por ano</th></tr></thead><tbody><tr><td>Menos de 8 500 UP</td><td>9 600 €</td></tr><tr><td>8 500 a 15 500 UP</td><td>15 200 €</td></tr><tr><td>15 500 UP ou mais</td><td>20 000 €</td></tr></tbody></table></div><p>Se o IDE da equipa for inferior a 60 %, não há incentivos, seja qual for o resultado. A unidade diz como quer gastar no <strong>PAII</strong> (Plano de Aplicação dos Incentivos Institucionais).</p>
+<p class="og-fonte">Fonte: Portaria n.º 411-A/2023, artigos 8.º a 11.º e anexos IV a VII</p></div></div></div></section>
+<section class="mgf-seccao" data-sec="contratualizacao"><div class="mgf-seccao-titulo"><h3>Contratualização e documentos</h3><span>o que se acorda e o que se produz</span></div><div class="mgf-grelha"><div class="mgf-dobra" id="og-d-contrat" data-tipo="contratualizacao">
+<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="og-d-contrat-c"><span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">O que é a contratualização</span><span class="mgf-dobra-sub">externa e interna</span></span><svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="mgf-dobra-corpo og-corpo" id="og-d-contrat-c" hidden>
+<p>É o processo em que se acordam metas e os recursos para as cumprir. No dia a dia também se ouve «contratação», mas não tem que ver com contratar pessoas.</p><ul><li><strong>Externa:</strong> entre a ULS e a tutela. Dá origem ao contrato-programa.</li><li><strong>Interna:</strong> entre a ULS e cada unidade funcional. Dá origem à carta de compromisso.</li></ul><p>As regras de cada ano vêm em dois documentos da ACSS: os <strong>Termos de Referência</strong> (princípios e financiamento) e a <strong>Operacionalização</strong> (como se faz, passo a passo).</p>
+<p class="og-fonte">Fonte: Termos de Referência e Operacionalização 2027</p></div></div><div class="mgf-dobra" id="og-d-calendario" data-tipo="contratualizacao">
+<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="og-d-calendario-c"><span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Calendário do ano</span><span class="mgf-dobra-sub">prazos que a equipa tem de conhecer</span></span><svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="mgf-dobra-corpo og-corpo" id="og-d-calendario-c" hidden>
+<div class="mgf-tabela-caixa"><table class="mgf-tabela og-cal"><thead><tr><th scope="col">Quando</th><th scope="col">O quê</th><th scope="col">Quem</th></tr></thead><tbody><tr><td>Até 31 de março</td><td>Apuramento do IDE do ano anterior</td><td>ACSS</td></tr><tr><td>Até 31 de março</td><td><strong>Submeter o relatório de atividades</strong> do ano anterior</td><td>Unidade</td></tr><tr><td>Até 31 de março</td><td>Apurar os incentivos institucionais</td><td>ULS</td></tr><tr><td>Até 15 de abril</td><td>Concluir a auditoria, se houver</td><td>ULS</td></tr><tr><td>Até 30 de abril</td><td>Comunicar a decisão sobre os incentivos</td><td>ULS</td></tr><tr><td>Até 15 de julho</td><td>Divulgar os termos de referência do ano seguinte</td><td>DE-SNS</td></tr><tr><td>De novembro a 20 de dezembro</td><td><strong>Preparar e negociar</strong> o ano seguinte (datas do processo de 2027)</td><td>Unidade e ULS</td></tr><tr><td>Até 31 de dezembro</td><td><strong>Assinar a carta de compromisso</strong></td><td>Unidade e ULS</td></tr><tr><td>De 3 em 3 meses</td><td>Acompanhar o desempenho e os planos de melhoria</td><td>ULS e unidade</td></tr></tbody></table></div><p>Os prazos são os da portaria. Na prática, a publicação dos termos de referência pode atrasar: os de 2027 saíram em outubro de 2026.</p>
+<p class="og-fonte">Fonte: Portaria n.º 411-A/2023, artigos 6.º e 10.º a 13.º; Operacionalização 2027</p></div></div><div class="mgf-dobra" id="og-d-pauf" data-tipo="contratualizacao">
+<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="og-d-pauf-c"><span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">PAUF, o plano de ação da unidade</span><span class="mgf-dobra-sub">um plano e também uma plataforma</span></span><svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="mgf-dobra-corpo og-corpo" id="og-d-pauf-c" hidden>
+<p>A sigla usa-se para duas coisas: o <strong>Plano de Ação da Unidade Funcional</strong> e a plataforma onde ele se escreve, se negoceia e se acompanha. É para três anos, com planos de melhoria revistos todos os anos.</p><p>O plano de ação inclui o compromisso assistencial (objetivos, indicadores e metas), o plano de formação e o plano de aplicação dos incentivos.</p><p><strong>Planos de melhoria mínimos numa USF modelo B ou UCSP:</strong></p><ul><li>um de satisfação dos utentes;</li><li>um de satisfação dos profissionais;</li><li>um de segurança dos utentes;</li><li>um de participação do cidadão;</li><li>dois de desempenho assistencial.</li></ul><p>Cada um diz qual é o problema, o objetivo, as atividades, o cronograma e como se avalia.</p>
+<p class="og-fonte">Fonte: Decreto-Lei n.º 103/2023, anexo I, artigo 6.º; Operacionalização 2027</p></div></div><div class="mgf-dobra" id="og-d-carta" data-tipo="contratualizacao">
+<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="og-d-carta-c"><span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Carta de compromisso</span><span class="mgf-dobra-sub">o acordo assinado com a ULS</span></span><svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="mgf-dobra-corpo og-corpo" id="og-d-carta-c" hidden>
+<p>É gerada na plataforma PAUF e assinada até 31 de dezembro. O compromisso assistencial é para três anos, com ajustes anuais. Leva:</p><ul><li>a equipa e a população inscrita;</li><li>o horário e a carteira de serviços, básica e adicional;</li><li>o plano de ação, com melhoria, formação, recursos e aplicação dos incentivos;</li><li>o regulamento interno e o manual de articulação;</li><li>nas USF modelo B, a declaração de inexistência de incompatibilidades.</li></ul><p><strong>Carteira básica</strong> é o que todas as USF fazem. <strong>Carteira adicional</strong> é o que a equipa se propõe fazer a mais e que, se for contratualizado, é pago à parte.</p>
+<p class="og-fonte">Fonte: Decreto-Lei n.º 103/2023, anexo I, artigo 6.º; Operacionalização 2027</p></div></div><div class="mgf-dobra" id="og-d-documentos" data-tipo="contratualizacao">
+<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="og-d-documentos-c"><span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">O que uma USF modelo B tem de produzir</span><span class="mgf-dobra-sub">documentos e trabalho regular</span></span><svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="mgf-dobra-corpo og-corpo" id="og-d-documentos-c" hidden>
+<h4>Previstos na lei</h4><div class="mgf-tabela-caixa"><table class="mgf-tabela "><thead><tr><th scope="col">Documento</th><th scope="col">Para que serve</th><th scope="col">Quem aprova</th></tr></thead><tbody><tr><td>Plano de ação</td><td>Programa da USF: compromisso, formação e incentivos</td><td>Conselho geral; negociado com a ULS</td></tr><tr><td>Carta de compromisso</td><td>Acordo com a ULS</td><td>Proposta aprovada no conselho geral; assinada com a ULS</td></tr><tr><td>Regulamento interno</td><td>Missão, estrutura, horário, marcação de consultas, renovação de receitas, intersubstituição, formação</td><td>Conselho geral; aprovado pela ULS</td></tr><tr><td>Carta da qualidade</td><td>Compromissos de qualidade com os utentes. Faz parte do regulamento interno</td><td>Conselho geral</td></tr><tr><td>Relatório de atividades</td><td>O que se fez no ano. Submete-se até 31 de março</td><td>Conselho geral</td></tr><tr><td>Regulamento dos incentivos institucionais</td><td>Como se distribuem e aplicam</td><td>Conselho geral</td></tr><tr><td>PAII</td><td>O que se vai comprar com os incentivos. Só se houver direito a eles</td><td>Entra no plano de ação</td></tr><tr><td>Manual de articulação</td><td>Como a USF e a ULS se articulam e que apoio é dado</td><td>Acordado com a ULS</td></tr><tr><td>Manual de boas práticas</td><td>Normas técnicas seguidas pela equipa</td><td>Elaborado pelo conselho técnico</td></tr><tr><td>Horários, planos de trabalho e férias</td><td>Organização do trabalho</td><td>Horários: conselho geral e homologação da ULS. Férias: coordenador</td></tr></tbody></table></div><h4>Trabalho regular</h4><ul><li>Atas do conselho geral e do conselho técnico. <a data-ferramenta="ferramentas/documentacao/modelos/modelo-de-ata.html">Modelo no site</a>.</li><li>Avaliação da satisfação dos utentes e dos profissionais.</li><li>Duas reuniões por ano com a população ou com os seus representantes.</li><li>Autoavaliação e revisão da qualidade organizacional de dois em dois anos, na plataforma E-qualidade.</li><li>Acompanhamento trimestral dos indicadores e dos planos de melhoria.</li></ul><h4>Manuais de procedimentos</h4><p>Dizem quem faz o quê, quando e como em cada processo: consulta aberta, receituário, resultados de exames, vacinas, material, resíduos, emergência, reclamações. O regime das USF não os nomeia um a um, mas são a forma habitual de mostrar que a unidade está organizada, na autoavaliação da qualidade (DiOr-CSP) e numa acreditação. Cada um deve ter autor, data, versão e data de revisão. <a data-ferramenta="ferramentas/documentacao/modelos/manual-de-procedimentos.html">Modelo no site</a>.</p>
+<p class="og-fonte">Fonte: Decreto-Lei n.º 103/2023, anexo I, artigos 6.º, 10.º, 12.º a 14.º, 18.º, 23.º e 25.º; Portaria n.º 411-A/2023, artigo 11.º</p></div></div></div></section>
+<section class="mgf-seccao" data-sec="remuneracao"><div class="mgf-seccao-titulo"><h3>Remuneração na USF modelo B</h3><span>base, lista e desempenho</span></div><div class="og-calc" id="og-calc">
+<h4 class="og-calc-titulo">Simulador do ordenado bruto</h4>
+<div class="mgf-filtros og-grupos" id="og-grupo" role="group" aria-label="Grupo profissional"><button type="button" data-g="med" aria-pressed="true">Médico</button><button type="button" data-g="enf" aria-pressed="false">Enfermeiro</button><button type="button" data-g="at" aria-pressed="false">Assistente técnico</button></div>
+<div class="mgf-campos">
+<label class="mgf-campo" for="og-cat">Categoria (1.ª posição, 2026)<select id="og-cat"></select></label>
+<label class="mgf-campo " for="og-base">Remuneração base (€)<input type="text" inputmode="decimal" autocomplete="off" id="og-base" value=""><small>Muda para a tua posição</small></label>
+<label class="mgf-campo og-c-ut" for="og-ut">Utentes na lista<input type="text" inputmode="decimal" autocomplete="off" id="og-ut" value="1750"></label>
+<label class="mgf-campo og-c-up" for="og-up">Unidades ponderadas (UP)<input type="text" inputmode="decimal" autocomplete="off" id="og-up" value="2137"></label>
+<label class="mgf-campo " for="og-ide">IDE da equipa (0 a 100)<input type="text" inputmode="decimal" autocomplete="off" id="og-ide" value="76"></label>
+<label class="mgf-campo " for="og-hu">Alargamento: horas por semana, dias úteis<input type="text" inputmode="decimal" autocomplete="off" id="og-hu" value="0"><small>Total contratualizado da USF</small></label>
+<label class="mgf-campo " for="og-hf">Alargamento: horas por semana, fim de semana e feriados<input type="text" inputmode="decimal" autocomplete="off" id="og-hf" value="0"><small>Total contratualizado da USF</small></label>
+<label class="mgf-campo " for="og-n">Profissionais do grupo na USF<input type="text" inputmode="decimal" autocomplete="off" id="og-n" value="7"><small>Para dividir o alargamento</small></label>
+<label class="mgf-campo og-so-med" for="og-dom">Domicílios por mês<input type="text" inputmode="decimal" autocomplete="off" id="og-dom" value="0"></label>
+</div>
+<div class="og-checks og-so-med"><label class="mgf-opcao"><input type="checkbox" id="og-coord"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Coordenador da USF</span></label><label class="mgf-opcao"><input type="checkbox" id="og-orient"><span class="mgf-opcao-marca" aria-hidden="true"></span><span class="mgf-opcao-texto">Orientador de formação</span></label></div>
+<p class="mgf-mensagem" id="og-erro" role="alert"></p>
+<div id="og-res" aria-live="polite"></div>
+<p class="mgf-nota"><strong>Estimativa.</strong> Os números que aparecem ao abrir são só um exemplo. Valores brutos, antes de IRS, Segurança Social ou CGA e ADSE. As bases são as da tabela de 2026: confirma a de 2027 quando for publicada. Não inclui subsídio de refeição, trabalho suplementar nem carteira adicional.</p>
+<details class="og-up"><summary>Não sabes as tuas UP? Calcula pela idade dos utentes</summary>
+<div class="mgf-campos"><label class="mgf-campo " for="og-i1">0 a 6 anos<input type="text" inputmode="decimal" autocomplete="off" id="og-i1" value=""></label><label class="mgf-campo " for="og-i2">7 a 64 anos<input type="text" inputmode="decimal" autocomplete="off" id="og-i2" value=""></label><label class="mgf-campo " for="og-i3">65 a 74 anos<input type="text" inputmode="decimal" autocomplete="off" id="og-i3" value=""></label><label class="mgf-campo " for="og-i4">75 anos ou mais<input type="text" inputmode="decimal" autocomplete="off" id="og-i4" value=""></label></div>
+<p id="og-up-res" aria-live="polite">Escreve quantos utentes tens em cada idade.</p>
+<div class="mgf-botoes"><button type="button" class="mgf-botao" id="og-up-usar" disabled>Usar no simulador</button></div></details>
+</div><div class="mgf-grelha"><div class="mgf-dobra" id="og-d-como" data-tipo="remuneracao">
+<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="og-d-como-c"><span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Como se forma o ordenado</span><span class="mgf-dobra-sub">base + lista + desempenho + outros suplementos</span></span><svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="mgf-dobra-corpo og-corpo" id="og-d-como-c" hidden>
+<div class="mgf-tabela-caixa"><table class="mgf-tabela "><thead><tr><th scope="col">Parcela</th><th scope="col">De que depende</th></tr></thead><tbody><tr><td><strong>Remuneração base</strong></td><td>Da carreira, da categoria e da posição na tabela. Sobe com a progressão (ver SIADAP).</td></tr><tr><td><strong>Suplemento da lista</strong></td><td>Do número de aumentos de UP acima do mínimo. São as «UC de lista».</td></tr><tr><td><strong>Compensação pelo desempenho</strong></td><td>Do IDE da equipa. É igual em proporção para todos.</td></tr><tr><td><strong>Outros suplementos</strong></td><td>Alargamento de horário e, só para médicos, domicílios, coordenação e orientação de internos.</td></tr><tr><td><strong>Carteira adicional</strong></td><td>Do que for contratualizado à parte.</td></tr></tbody></table></div><p><strong>UC, unidade contratualizada:</strong> cada degrau de aumento da lista. Para médicos e enfermeiros, uma UC são 55 UP acima de 1 917. Só contam degraus completos e há um máximo de nove. Nos assistentes técnicos, cada degrau são 71 UP acima de 2 474.</p><p>A lista e o desempenho somados têm um teto por grupo. A base, a lista, o desempenho e o alargamento contam para os subsídios de férias e de Natal; a coordenação, a orientação e os domicílios não.</p>
+<p class="og-fonte">Fonte: Decreto-Lei n.º 103/2023, anexo I, artigos 27.º a 33.º</p></div></div><div class="mgf-dobra" id="og-d-tabelas" data-tipo="remuneracao">
+<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="og-d-tabelas-c"><span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Valores por grupo profissional</span><span class="mgf-dobra-sub">médicos, enfermeiros e assistentes técnicos</span></span><svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="mgf-dobra-corpo og-corpo" id="og-d-tabelas-c" hidden>
+<div class="mgf-tabela-caixa"><table class="mgf-tabela og-valores"><thead><tr><th scope="col">Por mês, bruto</th><th scope="col">Médico</th><th scope="col">Enfermeiro</th><th scope="col">Assistente técnico</th></tr></thead><tbody><tr><td>Mínimo para ter suplemento de lista</td><td>1 550 utentes</td><td>1 550 utentes</td><td>2 000 utentes por profissional, em média</td></tr><tr><td>Degraus de lista</td><td>55 UP acima de 1 917</td><td>55 UP acima de 1 917</td><td>71 UP acima de 2 474</td></tr><tr><td>Valor de cada degrau</td><td>234 € nos primeiros seis, 130 € nos três seguintes</td><td>100 €</td><td>60 €</td></tr><tr><td>Máximo da lista</td><td>1 794 € (2 412 UP)</td><td>900 € (2 412 UP)</td><td>540 € (3 113 UP)</td></tr><tr><td>Máximo do desempenho</td><td>2 860 €</td><td>460 €</td><td>147 €</td></tr><tr><td><strong>Teto da lista com o desempenho</strong></td><td><strong>3 484 €</strong></td><td><strong>1 360 €</strong></td><td><strong>687 €</strong></td></tr><tr><td>Alargamento, por hora semanal: dias úteis</td><td>180 €</td><td>89 €</td><td>50 €</td></tr><tr><td>Alargamento, por hora semanal: fim de semana e feriados</td><td>235 €</td><td>115 €</td><td>65 €</td></tr><tr><td>Domicílio médico</td><td>30 € cada, até 20 por mês</td><td>—</td><td>—</td></tr><tr><td>Coordenador</td><td>910 €</td><td>—</td><td>—</td></tr><tr><td>Orientador de formação</td><td>520 €</td><td>—</td><td>—</td></tr></tbody></table></div><p>O alargamento é pago ao grupo e dividido em partes iguais. Nos enfermeiros e nos assistentes técnicos, o suplemento da lista também é dividido em partes iguais.</p><h4>Desempenho conforme o IDE</h4><p>Abaixo de 50 não se recebe. De 50 a 90 sobe em linha reta: máximo × (IDE − 50) ÷ 40. A partir de 90 recebe-se o máximo.</p><div class="mgf-tabela-caixa"><table class="mgf-tabela "><thead><tr><th scope="col">IDE</th><th scope="col">Médico</th><th scope="col">Enfermeiro</th><th scope="col">Assistente técnico</th></tr></thead><tbody><tr><td>50</td><td>0 €</td><td>0 €</td><td>0 €</td></tr><tr><td>60</td><td>715 €</td><td>115 €</td><td>36,75 €</td></tr><tr><td>70</td><td>1 430 €</td><td>230 €</td><td>73,50 €</td></tr><tr><td>75</td><td>1 787,50 €</td><td>287,50 €</td><td>91,88 €</td></tr><tr><td>80</td><td>2 145 €</td><td>345 €</td><td>110,25 €</td></tr><tr><td>85</td><td>2 502,50 €</td><td>402,50 €</td><td>128,62 €</td></tr><tr><td>90</td><td>2 860 €</td><td>460 €</td><td>147 €</td></tr></tbody></table></div>
+<p class="og-fonte">Fonte: Decreto-Lei n.º 103/2023, anexo I, artigos 28.º a 34.º e tabela I</p></div></div></div></section>
+<section class="mgf-seccao" data-sec="siadap"><div class="mgf-seccao-titulo"><h3>SIADAP</h3><span>avaliação individual</span></div><div class="mgf-grelha"><div class="mgf-dobra" id="og-d-siadap" data-tipo="siadap">
+<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="og-d-siadap-c"><span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">O que é o SIADAP</span><span class="mgf-dobra-sub">e porque não é o IDE</span></span><svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="mgf-dobra-corpo og-corpo" id="og-d-siadap-c" hidden>
+<p>É o Sistema Integrado de Gestão e Avaliação do Desempenho na Administração Pública. Tem três partes: SIADAP 1 avalia os serviços, SIADAP 2 os dirigentes e <strong>SIADAP 3 os trabalhadores</strong>.</p><div class="mgf-tabela-caixa"><table class="mgf-tabela "><thead><tr><th scope="col"></th><th scope="col">SIADAP 3</th><th scope="col">IDE</th></tr></thead><tbody><tr><td>Avalia</td><td>A pessoa</td><td>A equipa toda</td></tr><tr><td>Baseia-se em</td><td>Objetivos e competências acordados com o avaliador</td><td>43 indicadores nacionais</td></tr><tr><td>Serve para</td><td>Subir de posição na tabela: mexe na <strong>base</strong></td><td>Compensação pelo <strong>desempenho</strong></td></tr><tr><td>Quando</td><td>Ciclo anual, sobre o ano anterior</td><td>Ciclo anual, apurado até 31 de março</td></tr></tbody></table></div>
+<p class="og-fonte">Fonte: Lei n.º 66-B/2007, na redação do Decreto-Lei n.º 12/2024; Portaria n.º 411-A/2023</p></div></div><div class="mgf-dobra" id="og-d-mencoes" data-tipo="siadap">
+<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="og-d-mencoes-c"><span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Menções, pontos e progressão</span><span class="mgf-dobra-sub">8 pontos para subir de posição</span></span><svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="mgf-dobra-corpo og-corpo" id="og-d-mencoes-c" hidden>
+<div class="mgf-tabela-caixa"><table class="mgf-tabela "><thead><tr><th scope="col">Menção</th><th scope="col">Nota final</th><th scope="col">Pontos por ano</th></tr></thead><tbody><tr><td>Excelente</td><td>Reconhecido entre os Muito bom</td><td>3</td></tr><tr><td>Muito bom</td><td>4 a 5</td><td>2</td></tr><tr><td>Bom</td><td>3,500 a 3,999</td><td>1,5</td></tr><tr><td>Regular</td><td>2 a 3,499</td><td>1</td></tr><tr><td>Inadequado</td><td>1 a 1,999</td><td>0</td></tr></tbody></table></div><p>Com <strong>8 pontos</strong> acumulados há subida obrigatória de posição remuneratória. Há percentagens máximas (quotas) para as menções mais altas: em regra 30 % para Muito bom e 30 % para Bom.</p>
+<p class="og-fonte">Fonte: Decreto-Lei n.º 12/2024</p></div></div><div class="mgf-dobra" id="og-d-grupos" data-tipo="siadap">
+<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="og-d-grupos-c"><span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Como se aplica a cada grupo</span><span class="mgf-dobra-sub">médicos, enfermeiros e assistentes técnicos</span></span><svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="mgf-dobra-corpo og-corpo" id="og-d-grupos-c" hidden>
+<h4>Médicos</h4><p>Desde 2026 avalia o superior hierárquico direto ou, se o médico preferir, uma equipa de três médicos. Quem não puder ser avaliado por objetivos pode pedir ponderação curricular até 31 de dezembro do ano anterior à avaliação. O conselho coordenador da avaliação é presidido pelo diretor clínico.</p><h4>Enfermeiros</h4><p>Portaria nova desde 30 de junho de 2026. Pelo menos quatro objetivos (no mínimo 70 % da nota) e cinco competências (no máximo 30 %), pontuados com 5, 3 ou 1. Na USF, o avaliador é o enfermeiro do conselho técnico, se for especialista ou de categoria superior.</p><h4>Assistentes técnicos</h4><p>Seguem o SIADAP 3 geral, sem adaptação própria da saúde.</p>
+<p class="og-fonte">Fonte: Portarias n.º 209/2011, 130-B/2026/1 e 282-A/2026/1; Decreto-Lei n.º 103/2023, anexo I, artigo 25.º</p></div></div></div></section>
+<section class="mgf-seccao" data-sec="plataformas"><div class="mgf-seccao-titulo"><h3>Plataformas</h3><span>onde se vê e onde se escreve</span></div><div class="mgf-grelha"><div class="mgf-dobra" id="og-d-gestao" data-tipo="plataformas">
+<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="og-d-gestao-c"><span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Plataformas de gestão</span><span class="mgf-dobra-sub">SDM, BI-CSP, MIM@UF, PAUF, E-qualidade, SICA</span></span><svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="mgf-dobra-corpo og-corpo" id="og-d-gestao-c" hidden>
+<div class="mgf-tabela-caixa"><table class="mgf-tabela og-plat"><thead><tr><th scope="col">Plataforma</th><th scope="col">O que é</th><th scope="col">Para que a usas</th></tr></thead><tbody><tr><td><strong>SDM</strong><br><small>Sistema de Dados Mestre</small></td><td>Base com os dados das unidades, dos profissionais e dos horários. Alimenta o BI-CSP, o PAUF e a E-qualidade</td><td>Confirmar a equipa, os horários e as listas. Se estiver errado aqui, fica errado nas outras. <a href="https://sdm.min-saude.pt/" target="_blank" rel="noopener">sdm.min-saude.pt</a></td></tr><tr><td><strong>BI-CSP</strong><br><small>Bilhete de Identidade dos CSP</small></td><td>Portal com relatórios e painéis</td><td>Ver o IDE, os indicadores e a caracterização da unidade, e comparar com outras. <a href="https://bicsp.min-saude.pt/" target="_blank" rel="noopener">bicsp.min-saude.pt</a></td></tr><tr><td><strong>MIM@UF</strong></td><td>Sistema de monitorização das unidades funcionais</td><td>Tirar resultados por médico e listas nominais: quem falta vacinar, rastrear ou controlar</td></tr><tr><td><strong>PAUF</strong></td><td>Plataforma do plano de ação</td><td>Escrever e negociar o plano, gerar a carta de compromisso, acompanhar os trimestres</td></tr><tr><td><strong>E-qualidade</strong></td><td>Plataforma da qualidade organizacional</td><td>Candidatura e acompanhamento das USF, autoavaliação pela matriz DiOr-CSP</td></tr><tr><td><strong>SIARS</strong> e <strong>SIM@SNS</strong></td><td>Sistemas de informação e monitorização de nível regional e nacional</td><td>Usados sobretudo pela ULS e pela tutela</td></tr><tr><td><strong>SICA</strong><br><small>Sistema de Informação para a Contratualização e Acompanhamento</small></td><td>Suporte da contratualização da ULS</td><td>Usado sobretudo pela ULS</td></tr></tbody></table></div>
+<p class="og-fonte">Fonte: Operacionalização da Contratualização Interna 2027; PAUF, lista de siglas (BI-CSP)</p></div></div><div class="mgf-dobra" id="og-d-qual" data-tipo="plataformas">
+<button type="button" class="mgf-dobra-topo" aria-expanded="false" aria-controls="og-d-qual-c"><span class="mgf-dobra-texto"><span class="mgf-dobra-titulo">Qual uso para quê?</span><span class="mgf-dobra-sub">três perguntas frequentes</span></span><svg class="mgf-dobra-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="mgf-dobra-corpo og-corpo" id="og-d-qual-c" hidden>
+<ul><li><strong>«Como está o nosso IDE?»</strong> BI-CSP.</li><li><strong>«Que utentes me faltam para este indicador?»</strong> Listas do MIM@UF. Podes trabalhá-las na <a data-ferramenta="ferramentas/recursos-medicos/registo-e-vigilancia/vigilancia-mgf.html">Vigilância MGF</a>.</li><li><strong>«Mudou alguém na equipa ou um horário?»</strong> SDM primeiro.</li></ul><p class="mgf-nota" data-nivel="atencao"><strong>Dados de utentes.</strong> As listas nominais têm dados clínicos. Guarda-as só em locais seguros e apaga-as quando já não precisares.</p>
+</div></div></div></section>
+<section class="mgf-seccao" data-sec="glossario"><div class="mgf-seccao-titulo"><h3>Glossário</h3><span>siglas de A a Z</span></div><dl class="og-glos" id="og-glos"><div data-termo><dt>ACES</dt><dd>Agrupamento de Centros de Saúde. Extinto; hoje integrado na ULS. <button type="button" data-abre="og-d-quem">Ver mais</button></dd></div><div data-termo><dt>ACSS</dt><dd>Administração Central do Sistema de Saúde. <button type="button" data-abre="og-d-quem">Ver mais</button></dd></div><div data-termo><dt>BI-CSP</dt><dd>Bilhete de Identidade dos Cuidados de Saúde Primários. Portal de relatórios. <button type="button" data-abre="og-d-gestao">Ver mais</button></dd></div><div data-termo><dt>Carta de compromisso</dt><dd>Acordo assinado entre a unidade e a ULS. <button type="button" data-abre="og-d-carta">Ver mais</button></dd></div><div data-termo><dt>Carteira de serviços</dt><dd>O que a unidade faz: a básica é comum a todas, a adicional é contratualizada à parte. <button type="button" data-abre="og-d-carta">Ver mais</button></dd></div><div data-termo><dt>CG e CT</dt><dd>Conselho geral e conselho técnico da USF. <button type="button" data-abre="og-d-dentro">Ver mais</button></dd></div><div data-termo><dt>Contratualização</dt><dd>Negociação de metas e recursos entre a ULS e a unidade. <button type="button" data-abre="og-d-contrat">Ver mais</button></dd></div><div data-termo><dt>DE-SNS</dt><dd>Direção Executiva do Serviço Nacional de Saúde. <button type="button" data-abre="og-d-quem">Ver mais</button></dd></div><div data-termo><dt>Dedicação plena</dt><dd>Regime de trabalho dos médicos das USF modelo B. <button type="button" data-abre="og-d-plena">Ver mais</button></dd></div><div data-termo><dt>DiOr-CSP</dt><dd>Matriz de avaliação da qualidade organizacional das unidades. <button type="button" data-abre="og-d-documentos">Ver mais</button></dd></div><div data-termo><dt>ECCI</dt><dd>Equipa de Cuidados Continuados Integrados, da UCC. <button type="button" data-abre="og-d-unidades">Ver mais</button></dd></div><div data-termo><dt>ENA</dt><dd>Equipa Nacional de Apoio às USF. <button type="button" data-abre="og-d-ena">Ver mais</button></dd></div><div data-termo><dt>ICU</dt><dd>Índice de complexidade do utente. Previsto para substituir as UP. <button type="button" data-abre="og-d-lista">Ver mais</button></dd></div><div data-termo><dt>IDE</dt><dd>Índice de desempenho da equipa, de 0 a 100. USF e UCSP. <button type="button" data-abre="og-d-ide">Ver mais</button></dd></div><div data-termo><dt>IDG</dt><dd>Índice de desempenho global. Hoje nas UCC. <button type="button" data-abre="og-d-idg">Ver mais</button></dd></div><div data-termo><dt>IDS</dt><dd>Índice de desempenho setorial, parte do IDG. <button type="button" data-abre="og-d-idg">Ver mais</button></dd></div><div data-termo><dt>Indicador</dt><dd>Medida com valor esperado e variação aceitável. <button type="button" data-abre="og-d-indicador">Ver mais</button></dd></div><div data-termo><dt>MCDT</dt><dd>Meios complementares de diagnóstico e terapêutica. <button type="button" data-abre="og-d-ide">Ver mais</button></dd></div><div data-termo><dt>MIM@UF</dt><dd>Monitorização das unidades funcionais, com listas nominais. <button type="button" data-abre="og-d-gestao">Ver mais</button></dd></div><div data-termo><dt>PAII</dt><dd>Plano de Aplicação dos Incentivos Institucionais. <button type="button" data-abre="og-d-institucionais">Ver mais</button></dd></div><div data-termo><dt>PAUF</dt><dd>Plano de Ação da Unidade Funcional, e a plataforma onde se escreve. <button type="button" data-abre="og-d-pauf">Ver mais</button></dd></div><div data-termo><dt>SDM</dt><dd>Sistema de Dados Mestre. <button type="button" data-abre="og-d-gestao">Ver mais</button></dd></div><div data-termo><dt>SIADAP</dt><dd>Avaliação do desempenho na Administração Pública. <button type="button" data-abre="og-d-siadap">Ver mais</button></dd></div><div data-termo><dt>SICA</dt><dd>Sistema de Informação para a Contratualização e Acompanhamento. <button type="button" data-abre="og-d-gestao">Ver mais</button></dd></div><div data-termo><dt>SPMS</dt><dd>Serviços Partilhados do Ministério da Saúde. <button type="button" data-abre="og-d-quem">Ver mais</button></dd></div><div data-termo><dt>UC</dt><dd>Unidade contratualizada: cada aumento de 55 UP na lista. <button type="button" data-abre="og-d-como">Ver mais</button></dd></div><div data-termo><dt>UCC</dt><dd>Unidade de Cuidados na Comunidade. <button type="button" data-abre="og-d-unidades">Ver mais</button></dd></div><div data-termo><dt>UCSP</dt><dd>Unidade de Cuidados de Saúde Personalizados. <button type="button" data-abre="og-d-unidades">Ver mais</button></dd></div><div data-termo><dt>ULS</dt><dd>Unidade Local de Saúde. <button type="button" data-abre="og-d-quem">Ver mais</button></dd></div><div data-termo><dt>UP</dt><dd>Unidade ponderada: utente contado conforme a idade. <button type="button" data-abre="og-d-lista">Ver mais</button></dd></div><div data-termo><dt>URAP</dt><dd>Unidade de Recursos Assistenciais Partilhados. <button type="button" data-abre="og-d-unidades">Ver mais</button></dd></div><div data-termo><dt>USF</dt><dd>Unidade de Saúde Familiar. <button type="button" data-abre="og-d-unidades">Ver mais</button></dd></div><div data-termo><dt>USP</dt><dd>Unidade de Saúde Pública. <button type="button" data-abre="og-d-unidades">Ver mais</button></dd></div></dl><div class="mgf-grelha"></div></section>
+<p class="mgf-vazio" id="og-vazio" hidden>Nenhum termo encontrado. Falta algum? Envia feedback.</p>
+</div>
+</div>
+</main>
+
+<script data-mgf="ferramenta">
+(function () {
+  "use strict";
+  var raiz = document.getElementById("ferramenta"), $ = function (x) { return document.getElementById(x); };
+  /* ligações a outras ferramentas: relativas no site, para mgfplural.pt na versão descarregada */
+  var base = document.documentElement.getAttribute("data-raiz");
+  raiz.querySelectorAll("a[data-ferramenta]").forEach(function (a) { a.href = (base === null ? "https://mgfplural.pt/" : base) + a.dataset.ferramenta; });
+
+  /* ---------- pesquisa e filtros ---------- */
+  function semAcentos(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+  var dobras = [].slice.call(raiz.querySelectorAll(".mgf-dobra")), termos = [].slice.call(raiz.querySelectorAll("[data-termo]"));
+  var tipo = "", pesquisa = $("og-pesquisa");
+  dobras.concat(termos).forEach(function (d) { d._t = semAcentos(d.textContent); });
+  MGF.dobras(raiz);
+  function filtrar() {
+    var t = semAcentos(pesquisa.value.trim()), total = 0, vis = [];
+    dobras.forEach(function (d) { d.hidden = !((!tipo || d.dataset.tipo === tipo) && (!t || d._t.indexOf(t) > -1)); if (!d.hidden) { total++; vis.push(d); } });
+    termos.forEach(function (d) { d.hidden = !((!tipo || tipo === "glossario") && (!t || d._t.indexOf(t) > -1)); if (!d.hidden) total++; });
+    $("og-calc").hidden = !!t && !/ordenad|salari|vencimento|remunera|simulador/.test(t);
+    if (!$("og-calc").hidden && (!tipo || tipo === "remuneracao")) total++;
+    raiz.querySelectorAll("section[data-sec]").forEach(function (s) {
+      s.hidden = (!!tipo && s.dataset.sec !== tipo) || !s.querySelector(".mgf-dobra:not([hidden]), [data-termo]:not([hidden]), .og-calc:not([hidden])");
+    });
+    $("og-vazio").hidden = total > 0;
+    if (t && vis.length === 1) MGF.abrir(vis[0], true);
+    raiz.querySelectorAll("#og-filtros button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.tipo === tipo)); });
+  }
+  $("og-filtros").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { tipo = b.dataset.tipo; filtrar(); } });
+  pesquisa.addEventListener("input", filtrar);
+  raiz.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-abre]"); if (!b) return;
+    tipo = ""; pesquisa.value = ""; filtrar();
+    var d = $(b.dataset.abre); MGF.abrir(d, true); d.scrollIntoView({ block: "start" }); d.querySelector(".mgf-dobra-topo").focus({ preventScroll: true });
+  });
+
+  /* ---------- simulador (Decreto-Lei n.º 103/2023, anexo I, artigos 28.º a 34.º) ---------- */
+  var G = {
+    med: { cats: [["Assistente", 3538.86], ["Assistente graduado", 4000.45], ["Assistente graduado sénior", 4865.94]], min: 1550, up0: 1917, passo: 55, max: 9, ide: 2860, teto: 3484, hu: 180, hf: 235, n: 7, ex: [1750, 2137],
+      lista: function (k) { return Math.min(k, 6) * 234 + Math.max(k - 6, 0) * 130; } },
+    enf: { cats: [["Enfermeiro", 1657.04], ["Enfermeiro especialista", 1920.20]], min: 1550, up0: 1917, passo: 55, max: 9, ide: 460, teto: 1360, hu: 89, hf: 115, n: 7, ex: [1750, 2137], lista: function (k) { return k * 100; } },
+    at: { cats: [["Assistente técnico", 1035.63]], min: 2000, up0: 2474, passo: 71, max: 9, ide: 147, teto: 687, hu: 50, hf: 65, n: 5, ex: [2300, 2800], lista: function (k) { return k * 60; } }
+  };
+  var g = "med";
+  function num(id) { var t = $(id).value.replace(/[\s\u00a0]/g, "").replace(",", "."); return t === "" ? 0 : /^\d+(\.\d+)?$/.test(t) ? parseFloat(t) : NaN; }
+  function eur(n) { var p = (Math.round(n * 100) / 100).toFixed(2).split("."); return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + "," + p[1] + "\u00a0€"; }
+  function rotulo(classe, texto) { raiz.querySelector(classe).firstChild.nodeValue = texto; }
+  function grupo(novo) {
+    g = novo; var c = G[g];
+    raiz.querySelectorAll("#og-grupo button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.g === g)); });
+    $("og-cat").innerHTML = c.cats.map(function (x, i) { return '<option value="' + i + '">' + x[0] + "</option>"; }).join("");
+    $("og-ut").value = c.ex[0]; $("og-up").value = c.ex[1]; $("og-n").value = c.n;
+    rotulo(".og-c-ut", g === "med" ? "Utentes na lista" : "Utentes por profissional, em média");
+    rotulo(".og-c-up", g === "med" ? "Unidades ponderadas (UP)" : "UP por profissional, em média");
+    raiz.querySelectorAll(".og-so-med").forEach(function (x) { x.hidden = g !== "med"; });
+    categoria();
+  }
+  function categoria() { $("og-base").value = G[g].cats[+$("og-cat").value][1].toFixed(2).replace(".", ","); calcular(); }
+  function calcular() {
+    var c = G[g], v = {}, mau = false;
+    ["base", "ut", "up", "ide", "hu", "hf", "n", "dom"].forEach(function (k) { v[k] = num("og-" + k); if (isNaN(v[k])) mau = true; });
+    var erro = mau ? "Escreve só números, com vírgula nas décimas." : v.ide > 100 ? "O IDE vai de 0 a 100." : (v.hu || v.hf) && v.n < 1 ? "Diz quantos profissionais do grupo há na USF." : v.ut && v.up && v.up < v.ut ? "As UP não podem ser menos do que os utentes." : "";
+    $("og-erro").textContent = erro;
+    if (erro) { $("og-res").innerHTML = ""; return; }
+    var k = v.ut >= c.min ? Math.max(0, Math.min(c.max, Math.floor((v.up - c.up0) / c.passo))) : 0;
+    var lista = c.lista(k), ide = v.ide < 50 ? 0 : v.ide >= 90 ? c.ide : c.ide * (v.ide - 50) / 40;
+    var var_ = Math.min(lista + ide, c.teto), corte = lista + ide - var_;
+    var alarg = (v.hu * c.hu + v.hf * c.hf) / (v.n || 1), med = g === "med";
+    var dom = med ? Math.min(v.dom, 20) * 30 : 0, co = med && $("og-coord").checked ? 910 : 0, ori = med && $("og-orient").checked ? 520 : 0;
+    var total = v.base + var_ + alarg + dom + co + ori, l = [];
+    l.push(["Remuneração base", v.base]);
+    l.push(["Lista: " + (v.ut < c.min ? "menos de " + c.min + " utentes, sem suplemento" : k + (k === 1 ? " degrau" : " degraus") + " de " + c.passo + " UP" + (k === c.max ? " (máximo)" : "")), lista]);
+    l.push(["Desempenho: IDE " + MGF.decimal(v.ide), ide]);
+    if (corte > 0) l.push(["Corte pelo teto de " + eur(c.teto), -corte]);
+    if (alarg) l.push(["Alargamento de horário, a tua parte", alarg]);
+    if (dom) l.push([(v.dom > 20 ? "20 domicílios (máximo)" : v.dom + (v.dom === 1 ? " domicílio" : " domicílios")), dom]);
+    if (co) l.push(["Coordenação", co]); if (ori) l.push(["Orientação de formação", ori]);
+    $("og-res").innerHTML = '<p class="og-total">' + eur(total) + '<small>por mês, bruto. ' + eur(v.base + var_ + alarg) + ' contam para os subsídios de férias e de Natal.</small></p><div class="mgf-tabela-caixa"><table class="mgf-tabela"><tbody>' +
+      l.map(function (x) { return "<tr><td>" + x[0] + "</td><td>" + (x[1] < 0 ? "−" + eur(-x[1]) : eur(x[1])) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+  }
+  $("og-grupo").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) grupo(b.dataset.g); });
+  $("og-cat").addEventListener("change", categoria);
+  ["base", "ut", "up", "ide", "hu", "hf", "n", "dom"].forEach(function (k) { $("og-" + k).addEventListener("input", calcular); });
+  ["og-coord", "og-orient"].forEach(function (x) { $(x).addEventListener("change", function () { MGF.marcar(raiz); calcular(); }); });
+
+  /* ---------- UP pela idade (artigo 9.º) ---------- */
+  var up = null;
+  function calcUp() {
+    var n = [1, 2, 3, 4].map(function (i) { return num("og-i" + i); }), s = n.reduce(function (a, b) { return a + b; }, 0);
+    up = isNaN(s) || !s ? null : { ut: s, up: n[0] * 1.5 + n[1] + n[2] * 2 + n[3] * 2.5 };
+    $("og-up-res").textContent = isNaN(s) ? "Escreve só números." : up ? s + " utentes = " + MGF.decimal(up.up) + " UP" : "Escreve quantos utentes tens em cada idade.";
+    $("og-up-usar").disabled = !up;
+  }
+  [1, 2, 3, 4].forEach(function (i) { $("og-i" + i).addEventListener("input", calcUp); });
+  $("og-up-usar").addEventListener("click", function () { $("og-ut").value = up.ut; $("og-up").value = MGF.decimal(up.up); calcular(); $("og-res").scrollIntoView({ block: "center" }); });
+
+  grupo("med"); filtrar();
+})();
+</script>
+</body>
+</html>
