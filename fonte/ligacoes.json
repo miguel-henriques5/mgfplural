@@ -19,5 +19,131 @@
    "GEco",
    "APMGF"
   ]
+ },
+ {
+  "id": "mgf-mais-barra",
+  "titulo": "MGF+",
+  "fonte": "mgfmais.pt",
+  "url": "https://mgfmais.pt/",
+  "area": "recursos-medicos",
+  "grupo": "recursos-externos",
+  "icone": "puzzle",
+  "descricao": "Barra gratuita para Windows que fica ao lado do SClínico e da PEM: medicação (PEMPal), indicadores, saúde infantil, gravidez, pedidos de exames e folhetos para o utente.",
+  "palavras": [
+   "MGF+",
+   "PEMPal",
+   "SClínico",
+   "PEM",
+   "barra de ferramentas",
+   "Windows"
+  ]
+ },
+ {
+  "id": "guidelines-pt",
+  "titulo": "Guidelines",
+  "fonte": "guidelines.pt",
+  "url": "https://guidelines.pt/",
+  "area": "recursos-medicos",
+  "grupo": "recursos-externos",
+  "icone": "livro",
+  "descricao": "Guidelines, normas da DGS, manuais e revisões arrumados por tema clínico, com calculadoras e escalas.",
+  "palavras": [
+   "guidelines",
+   "normas",
+   "DGS",
+   "manuais",
+   "calculadoras",
+   "desprescrição"
+  ]
+ },
+ {
+  "id": "mais-mgf",
+  "titulo": "+MGF",
+  "fonte": "maismgf.pt",
+  "url": "https://maismgf.pt/",
+  "area": "recursos-medicos",
+  "grupo": "recursos-externos",
+  "icone": "estetoscopio",
+  "descricao": "Ferramentas para apoio à consulta: fluxogramas, doses pediátricas, exercícios, scores, guia de prescrição e de referenciação, e um resumo semanal de artigos e alertas.",
+  "palavras": [
+   "+MGF",
+   "maismgf",
+   "fluxogramas",
+   "scores",
+   "referenciação",
+   "exercícios"
+  ]
+ },
+ {
+  "id": "a-rede-social",
+  "titulo": "a rede social",
+  "fonte": "aredesocial.pt",
+  "url": "https://aredesocial.pt/",
+  "area": "recursos-medicos",
+  "grupo": "recursos-externos",
+  "icone": "comunidade",
+  "descricao": "Pesquisa de atividades comunitárias, apoios, serviços e informação prática de saúde, por idade e localização. Útil para a prescrição social.",
+  "palavras": [
+   "prescrição social",
+   "apoios",
+   "atividades",
+   "comunidade",
+   "IPSS",
+   "autarquias"
+  ]
+ },
+ {
+  "id": "apmgf",
+  "titulo": "APMGF",
+  "fonte": "Associação Portuguesa de Medicina Geral e Familiar",
+  "url": "https://apmgf.pt/",
+  "area": "recursos-medicos",
+  "grupo": "recursos-externos",
+  "icone": "familia",
+  "descricao": "Site da associação: atualidade, agenda, formação, grupos de estudos e publicações, com guias práticos para descarregar.",
+  "palavras": [
+   "APMGF",
+   "associação",
+   "grupos de estudos",
+   "congressos",
+   "RPMGF",
+   "guias"
+  ]
+ },
+ {
+  "id": "mgfamiliar",
+  "titulo": "MGFamiliar",
+  "fonte": "mgfamiliar.net",
+  "url": "https://www.mgfamiliar.net/",
+  "area": "recursos-medicos",
+  "grupo": "recursos-externos",
+  "icone": "formacao",
+  "descricao": "Portal para médicos e estudantes de Medicina: cursos, ciclos de webinars, artigos de opinião e aplicações móveis.",
+  "palavras": [
+   "MGFamiliar",
+   "webinars",
+   "cursos",
+   "formação",
+   "opinião"
+  ]
+ },
+ {
+  "id": "intranet-usf",
+  "titulo": "Intranet USF",
+  "fonte": "intranetusf.com",
+  "url": "https://www.intranetusf.com/",
+  "area": "recursos-medicos",
+  "grupo": "recursos-externos",
+  "icone": "equipa",
+  "descricao": "Intranet para USF e UCSP: avisos, tarefas, escalas, reuniões, formação, normas, auditorias e indicadores. Gratuita para uso interno no SNS.",
+  "palavras": [
+   "intranet",
+   "USF",
+   "UCSP",
+   "tarefas",
+   "reuniões",
+   "auditorias",
+   "gestão"
+  ]
  }
 ]
