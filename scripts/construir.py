@@ -282,6 +282,7 @@ def rodape(prefixo):
 </div>
 <div class="rodape-fim">
 <span class="rodape-aviso">As ferramentas apoiam, não substituem, o juízo clínico. O que escreves nelas não sai do teu computador; mesmo assim, não escrevas dados que identifiquem doentes, porque o computador e o browser podem ser usados por outras pessoas.</span>
+<span>Ilustrações de <a href="{prefixo}acerca.html#ilustracoes">Eduarda Costa</a></span>
 <span class="mono">licença MIT · site v{SITE["versao"]} · {HOJE}</span>
 </div>
 </div></footer>
@@ -645,8 +646,10 @@ def texto_js(h):
 def embutir_ferramentas(f, ferramentas, css, fontes=None):
     def troca(m):
         alvo = [x for x in ferramentas if x["id"] == m.group(1)]
-        if not alvo or alvo[0]["layout"] == "completa":
-            erro(f"{f['id']}: não há ferramenta normal com o id «{m.group(1)}» para embutir")
+        if not alvo or ligacao(alvo[0]) or "{{FERRAMENTA:" in alvo[0]["script"]:
+            erro(f"{f['id']}: não há ferramenta com o id «{m.group(1)}» que se possa embutir")
+        if alvo[0]["layout"] == "completa":   # ex.: Ficha de domicílio dentro da Saúde do idoso; vai sem a barra
+            return texto_js(pagina_completa(alvo[0], ferramentas, css, fontes=fontes, embutida=True))
         csp = CSP_AUTONOMO if fontes is None else CSP_AUTONOMO.replace("font-src data:", "font-src 'self' data:")
         return texto_js(pagina_autonoma(alvo[0], css, csp))
     return re.sub(r'"\{\{FERRAMENTA:([a-z0-9-]+)\}\}"', troca, f["script"])
@@ -727,15 +730,18 @@ JS_BARRA = r"""(function () {
 SVG_SETA_FORA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>'
 
 
-def pagina_completa(f, ferramentas, css=None):
-    """Página completa: no site (css=None) ou a versão autónoma para descarregar (css = CSS com as letras embutidas)."""
+def pagina_completa(f, ferramentas, css=None, fontes=None, embutida=False):
+    """Página completa: no site (css=None) ou a versão autónoma para descarregar (css = CSS com as letras embutidas).
+    embutida=True: para um <iframe srcdoc> dentro de um programa, sem a barra (fontes: caminho das letras do site)."""
     autonomo = css is not None
     prefixo = "../../../"
     estilo = f"\n{f['estilo']}\n" if tem_estilo(f) else ""
     completa = (ASSETS / "css" / "completa.css").read_text(encoding="utf-8")
     if autonomo:
         csp = csp_ferramenta(CSP_AUTONOMO, f)
-        cabeca_css = f"<style>\n{tokens_css()}\n{completa}{bibliotecas_css(f, prefixo, True)}{estilo}</style>"
+        if fontes is not None:
+            csp = csp.replace("font-src data:", "font-src 'self' data:")
+        cabeca_css = f"<style>\n{tokens_css(fontes)}\n{completa}{bibliotecas_css(f, prefixo, True)}{estilo}</style>"
         script = embutir_ferramentas(f, ferramentas, css)
         url = SITE["url"] + f["caminho"]
         comentario = f"""<!--
@@ -756,6 +762,11 @@ def pagina_completa(f, ferramentas, css=None):
                       + (f"<style>{estilo}</style>" if estilo else ""))
         script = embutir_ferramentas(f, ferramentas, css_autonomo(fontes=prefixo), fontes=prefixo)
         comentario = ""
+    barra = "" if embutida else f"""{barra_completa(f, prefixo, autonomo)}
+<script data-mgf="barra">
+{JS_BARRA}
+</script>
+"""
     return f"""<!doctype html>
 <html lang="pt-PT">
 <head>
@@ -769,11 +780,7 @@ def pagina_completa(f, ferramentas, css=None):
 </head>
 <body class="pagina-completa" data-ferramenta="{e(f["id"])}" data-titulo="{e(f["titulo"])}"{'' if autonomo else ' data-recentes'}>
 {f["conteudo"]}
-{barra_completa(f, prefixo, autonomo)}
-{bibliotecas_js(f, prefixo, autonomo)}<script data-mgf="barra">
-{JS_BARRA}
-</script>
-{'' if autonomo or f.get("workers") else f'<script data-mgf="pwa" src="{prefixo}assets/js/pwa.js"></script>' + chr(10)}<script>
+{barra}{bibliotecas_js(f, prefixo, autonomo)}{'' if autonomo or f.get("workers") else f'<script data-mgf="pwa" src="{prefixo}assets/js/pwa.js"></script>' + chr(10)}<script>
 {script}
 </script>
 </body>
@@ -1087,6 +1094,14 @@ ESCALAS_NAO_INCLUIDAS = [
     ("Mini-Cog", "Só a calculadora de pontuação. Uso clínico livre, mas não pode ser modificado.", "https://mini-cog.com/", "Site oficial"),
     ("GDS-15 (Escala de Depressão Geriátrica de Yesavage)", "Só a calculadora de pontuação, com o tema de cada pergunta. A escala original é de domínio público, mas a tradução portuguesa validada pede contacto com o autor.", "https://www.esenfc.pt/en/download/21420/VbWTs3Y6e0mnQEXCH9DZ", "Formulário português (ESEnfC)"),
     ("MNA (Mini Nutritional Assessment)", "Só a calculadora de pontuação, com o tema de cada pergunta. Marca registada da Nestlé: os clínicos podem usar o formulário original, mas não o alterar.", "https://mna-elderly.com/mna-forms", "Formulários oficiais"),
+    ("Zarit (Sobrecarga do Cuidador)", "Só a calculadora de pontuação, com o tema de cada pergunta. O uso precisa de autorização (Mapi Research Trust).", "https://eprovide.mapi-trust.org/instruments/zarit-burden-interview", "Condições de uso"),
+    ("ICIQ-UI SF (incontinência urinária)", "Só a calculadora de pontuação. As versões oficiais pedem-se ao grupo ICIQ.", "https://iciq.net/iciq-ui-sf", "Site oficial"),
+    ("Escala de Braden", "Só a calculadora de pontuação, com o nome de cada subescala. O texto dos níveis está na Orientação 017/2011 da DGS.", "https://www.spp.pt/UserFiles/file/EVIDENCIAS%20EM%20PEDIATRIA/ORIENTACAO%20DGS_017.2011%20DE%20MAIO.2011.pdf", "Orientação da DGS"),
+    ("Escala de Quedas de Morse", "Só a calculadora, com os itens resumidos. O uso é gratuito, mas pede autorização da autora. O formulário português está na Norma 008/2019 da DGS.", "https://normas.dgs.min-saude.pt/wp-content/uploads/2019/12/prevencao-e-intervencao-na-queda-do-adulto-em-cuidados-hospitalares.pdf", "Norma da DGS"),
+    ("Clinical Frailty Scale (Rockwood)", "Só o registo do nível, de 1 a 9, sem as descrições. A Universidade de Dalhousie dá as autorizações de uso.", "https://www.dal.ca/sites/gmr/our-tools/clinical-frailty-scale.html", "Site oficial"),
+    ("PPS v2 (Palliative Performance Scale)", "Só o registo da percentagem, sem a tabela. O uso profissional precisa de autorização do Victoria Hospice.", "https://victoriahospice.org/how-we-can-help/clinical-tools/", "Site oficial"),
+    ("PAINAD", "Só a calculadora de pontuação, com o tema de cada item.", "https://www.redalyc.org/pdf/3882/388239967003.pdf", "Validação portuguesa"),
+    ("SPICT e NECPAL", "Não incluídos: só a ligação para o SPICT em português. Os formulários não podem ser alterados.", "https://medicine.st-andrews.ac.uk/spict/wp-content/uploads/sites/74/2025/05/20250519-SPICT-2019-PT.pdf", "SPICT-PT"),
     ("IIFE-5 (Índice Internacional de Função Erétil)", "Só a calculadora de pontuação, com o tema de cada pergunta. Não encontrámos autorização para reproduzir o texto.", "https://www.elsevier.es/es-revista-revista-internacional-andrologia-262-pdf-download-X1698031X1103052X", "Validação portuguesa"),
     ("M-CHAT", "Só a indicação de quando aplicar e a contagem das falhas (por número de item, na Saúde infantil e juvenil). O texto das perguntas não é reproduzido: a reprodução eletrónica precisa de autorização.", "https://mchatscreen.com/", "Site oficial (versão M-CHAT-R/F)"),
 ]
@@ -1115,6 +1130,11 @@ def pagina_acerca(ferramentas):
 <span>{e(SITE["contacto_funcao"])}</span>
 <div class="feedback-linha"><a href="mailto:{SITE["email"]}">Escrever por email</a><code>{SITE["email"]}</code><button type="button" class="botao-texto" data-copiar="{SITE["email"]}">Copiar endereço</button></div>
 </div>
+</section>
+
+<section class="contentor seccao" id="ilustracoes">
+<div class="seccao-cabeca"><h2>Ilustrações</h2></div>
+<p style="margin:0;max-width:760px;color:var(--cor-texto-2)">As ilustrações e figuras do site são de <strong>Eduarda Costa</strong>, médica de Psiquiatria da Infância e da Adolescência. As fotografias e as figuras que vêm de outras fontes têm a origem indicada na própria ferramenta.</p>
 </section>
 
 <section class="circulo" id="contribuir" style="margin-top:40px"><div class="contentor">
